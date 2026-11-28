@@ -27,17 +27,25 @@ on:
       - "robots.txt"
       - "scripts/**"
       - ".github/workflows/seo-audit.yml"
+  # Generated HTML is committed by another workflow using GITHUB_TOKEN,
+  # so its push does not start push-triggered workflows automatically.
+  workflow_run:
+    workflows: ["Build literary pages"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
   seo-audit:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
