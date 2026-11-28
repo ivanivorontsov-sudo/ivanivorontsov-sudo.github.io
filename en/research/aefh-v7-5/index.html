@@ -269,16 +269,51 @@ $$
 <p class="small">The Russian v7.5 page is the full-text manuscript. This English v7.5 page is a structured research overview with the central formulas and proof architecture, not a line-by-line translation. A test is not a theorem, a model is not an observation, and a green badge is not a Fields Medal.</p>
 </main><footer>AEFH v7.5 · Ivan Vorontsov · 24 November 2026 · Independent research programme</footer></div>
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-  if (typeof renderMathInElement !== "function") return;
-  renderMathInElement(document.querySelector("main"), {
-    delimiters: [
-      { left: "$", right: "$", display: true },
-      { left: "\\[", right: "\\]", display: true },
-      { left: "\\(", right: "\\)", display: false }
-    ],
-    throwOnError: false
-  });
-});
+(function () {
+  "use strict";
+  let attempts = 0;
+  let finished = false;
+
+  function renderFormulaBlocks() {
+    if (finished) return;
+    if (!window.katex || typeof window.katex.render !== "function") {
+      attempts += 1;
+      if (attempts < 80) window.setTimeout(renderFormulaBlocks, 250);
+      return;
+    }
+
+    document.querySelectorAll("main .math").forEach(function (element) {
+      if (element.dataset.katexRendered === "true") return;
+      const wrapped = element.textContent.trim();
+      const source = wrapped
+        .replace(/^\\$\\$\\s*/, "")
+        .replace(/\\s*\\$\\$/, "")
+        .trim();
+      if (!source) return;
+
+      try {
+        window.katex.render(source, element, {
+          displayMode: true,
+          throwOnError: false,
+          strict: "ignore",
+          trust: false,
+          output: "htmlAndMathml"
+        });
+        element.dataset.katexRendered = "true";
+        element.setAttribute("aria-label", "Rendered mathematical formula");
+      } catch (error) {
+        element.classList.add("math-render-error");
+      }
+    });
+    finished = true;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderFormulaBlocks, { once: true });
+  } else {
+    renderFormulaBlocks();
+  }
+  window.addEventListener("load", renderFormulaBlocks, { once: true });
+})();
 </script>
 </body></html>
