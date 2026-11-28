@@ -285,10 +285,8 @@ $$
     document.querySelectorAll("main .math").forEach(function (element) {
       if (element.dataset.katexRendered === "true") return;
       const wrapped = element.textContent.trim();
-      const source = wrapped
-        .replace(/^\\$\\$\\s*/, "")
-        .replace(/\\s*\\$\\$/, "")
-        .trim();
+      const hasDisplayDelimiters = wrapped.startsWith("$$") && wrapped.endsWith("$$");
+      const source = (hasDisplayDelimiters ? wrapped.slice(2, -2) : wrapped).trim();
       if (!source) return;
 
       try {
