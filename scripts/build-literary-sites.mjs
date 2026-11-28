@@ -14,5 +14,7 @@ function updateIndex(site,works){const file=path.join(ROOT,site.dir,'index.html'
 function updateSitemap(urls){const file=path.join(ROOT,'sitemap.xml');if(!fs.existsSync(file))throw new Error('Root sitemap.xml missing');let xml=fs.readFileSync(file,'utf8');const root=xml.match(/<urlset[^>]*>([\s\S]*?)<\/urlset>/);if(!root)throw new Error('Invalid sitemap XML');const old=root[1].replace(/\s*<url>[\s\S]*?<\/url>/g,function(item){return item.includes('/proizvedeniya/')||item.includes('/ii-proizvedeniya/')?'':item;});const date=new Date().toISOString().slice(0,10);const entries=urls.map(function(url){return '  <url><loc>'+url+'</loc><lastmod>'+date+'</lastmod></url>';}).join('\n');xml=xml.replace(root[0],'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+old+'\n'+entries+'\n</urlset>');fs.writeFileSync(file,xml);}
 const sitemapUrls=[];
 SITES.forEach(function(site){const works=getWorks(site);updateIndex(site,works);sitemapUrls.push(BASE+site.dir+'/');const output=path.join(ROOT,site.dir,'works');fs.mkdirSync(output,{recursive:true});works.forEach(function(work){const target=path.join(output,work.slug,'index.html');fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,renderPage(work,site));sitemapUrls.push(BASE+site.dir+'/works/'+encodeURIComponent(work.slug)+'/');});});
+// Keep the hand-maintained editorial comparison page in the generated sitemap.
+sitemapUrls.push(BASE+'proizvedeniya/sverka/');
 updateSitemap(sitemapUrls);
 console.log('Literary pages generated:',sitemapUrls.length);
