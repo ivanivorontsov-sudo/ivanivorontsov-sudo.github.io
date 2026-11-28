@@ -25,6 +25,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"AEFH v7.5: Mathematical Core and Research Programme","inLanguage":"en","author":{"@type":"Person","name":"Ivan Vorontsov","url":"https://ivanivorontsov-sudo.github.io/vizitka/en/"},"mainEntityOfPage":"https://ivanivorontsov-sudo.github.io/en/research/aefh-v7-5/","dateModified":"2026-11-24","isAccessibleForFree":true}
 </script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <style>
 :root{color-scheme:light dark;--bg:#f7f8fb;--fg:#202536;--mut:#5d6679;--card:#fff;--bd:#dfe4ed;--acc:#4658a8;--warn:#9a5b16;--good:#087f70}
 [data-theme=dark]{--bg:#171b27;--fg:#eef1fa;--mut:#aeb8cc;--card:#232a3a;--bd:#3b455d;--acc:#9daeff;--warn:#f1bd70;--good:#5eead4}
@@ -41,7 +44,7 @@ h2{font-size:1.65rem;line-height:1.2;margin:36px 0 12px}h3{font-size:1.1rem;marg
 .panel.warning{border-left:5px solid var(--warn)}.panel.good{border-left:5px solid var(--good)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{margin:0}
 .tag{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);font-weight:750}
-.math{overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:12px 0;font-family:ui-monospace,monospace;font-size:.9rem;white-space:pre-wrap}
+.math{min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:12px 0;font-family:inherit;font-size:.98rem;white-space:normal}.math .katex-display{margin:.3em 0;text-align:left}.math .katex-display>.katex{white-space:nowrap}
 .small{color:var(--mut);font-size:.92rem}.actions,.links{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
 .button{display:inline-block;padding:10px 15px;border-radius:99px;background:var(--acc);color:white;text-decoration:none;font-weight:750}
 .button.alt{background:var(--card);border:1px solid var(--bd);color:var(--fg)}
@@ -89,68 +92,158 @@ main{width:100%;min-width:0}
 </section>
 <h2>1. The operator functional</h2>
 <p>For normal states ρ and σ, the programme studies</p>
-<div class="math">Iα(ρ, σ) = SAraki(ρ ‖ σ) + α · (1 − F1/2(ρ, σ))
-J̃γ = I−γ</div>
+<div class="math" role="group" aria-label="Mathematical formula">
+$$
+\begin{aligned}
+I_\alpha(\rho,\sigma)
+  &= S_{\mathrm{Araki}}(\rho\Vert\sigma)
+     +\alpha\left(1-F_{1/2}(\rho,\sigma)\right),\\
+\widetilde J_\gamma &= I_{-\gamma}.
+\end{aligned}
+$$
+</div>
 <p>where S<sub>Araki</sub> is Araki relative entropy and F<sub>1/2</sub>(ρ,σ) = Tr(ρ<sup>1/2</sup>σ<sup>1/2</sup>) is the Petz–Hellinger affinity. In finite dimensions the trace convention is normalized; in type II<sub>∞</sub> the states are normalized with respect to a normal semifinite trace.</p>
 <h2>2. Mathematical thresholds</h2>
 <div class="grid">
-<article class="card"><div class="tag">A.1 · Local stability</div><h3>Local Hessian threshold 4</h3><div class="math">KBKM(a,b) / KH(a,b)
-= 2(r + 1) ln(r) / (r − 1) ≥ 4
-r = √(a/b)</div><p>For the sign across both r&lt;1 and r&gt;1, set ψ(r)=ln r−2(r−1)/(r+1). Then ψ(1)=0 and ψ′(r)=(r−1)²/[r(r+1)²]≥0, so ψ has the sign of r−1. Since K<sub>BKM</sub>/K<sub>H</sub>−4=2(r+1)ψ(r)/(r−1), the bound follows, with equality only at r=1. The value 4 is a Hessian threshold, not a guarantee of a local minimum: at the critical value a specific commuting path has a negative quartic term −7t⁴/96 + O(t⁶).</p></article>
-<article class="card"><div class="tag">A.2 · Global inequality</div><h3>Universal global threshold 2</h3><div class="math">SAraki(ρ ‖ σ) ≥ −2 ln F1/2(ρ,σ)
-                 ≥ 2(1 − F1/2(ρ,σ))</div><p>The first inequality is the order-1/2 to order-1 relative Rényi comparison; the second follows from −ln x ≥ 1−x. The constant 2 is sharp as a universal infimum.</p></article>
-<article class="card"><div class="tag">A.3 · Finite dimension</div><h3>Exact threshold γN for σ = IN</h3><div class="math">γN = ln(N/(N−1)) / (1 − √((N−1)/N))
-   = 2 + 1/(2N) + 7/(24N²) + 5/(24N³) + 313/(1920N⁴) + O(N⁻⁵)</div><p>This is the exact threshold for the fixed maximally mixed reference state in the stated simplex problem.</p></article>
+<article class="card"><div class="tag">A.1 · Local stability</div><h3>Local Hessian threshold 4</h3><div class="math" role="group" aria-label="Mathematical formula">
+$$
+\begin{aligned}
+\frac{K_{\mathrm{BKM}}(a,b)}{K_{\mathrm H}(a,b)}
+  &= \frac{2(r+1)\ln r}{r-1}\geq 4,\\
+r&=\sqrt{\frac ab}.
+\end{aligned}
+$$
+</div><p>For the sign across both r&lt;1 and r&gt;1, set ψ(r)=ln r−2(r−1)/(r+1). Then ψ(1)=0 and ψ′(r)=(r−1)²/[r(r+1)²]≥0, so ψ has the sign of r−1. Since K<sub>BKM</sub>/K<sub>H</sub>−4=2(r+1)ψ(r)/(r−1), the bound follows, with equality only at r=1. The value 4 is a Hessian threshold, not a guarantee of a local minimum: at the critical value a specific commuting path has a negative quartic term −7t⁴/96 + O(t⁶).</p></article>
+<article class="card"><div class="tag">A.2 · Global inequality</div><h3>Universal global threshold 2</h3><div class="math" role="group" aria-label="Mathematical formula">
+$$
+S_{\mathrm{Araki}}(\rho\Vert\sigma)
+\geq -2\ln F_{1/2}(\rho,\sigma)
+\geq 2\left(1-F_{1/2}(\rho,\sigma)\right).
+$$
+</div><p>The first inequality is the order-1/2 to order-1 relative Rényi comparison; the second follows from −ln x ≥ 1−x. The constant 2 is sharp as a universal infimum.</p></article>
+<article class="card"><div class="tag">A.3 · Finite dimension</div><h3>Exact threshold γN for σ = IN</h3><div class="math" role="group" aria-label="Mathematical formula">
+$$
+\gamma_N
+=\frac{\ln\!\left(\frac{N}{N-1}\right)}
+       {1-\sqrt{\frac{N-1}{N}}}
+=2+\frac{1}{2N}+\frac{7}{24N^2}
+ +\frac{5}{24N^3}+\frac{313}{1920N^4}
+ +O(N^{-5}).
+$$
+</div><p>This is the exact threshold for the fixed maximally mixed reference state in the stated simplex problem.</p></article>
 <article class="card"><div class="tag">A.4 · Data processing</div><h3>DPI iff α ≥ 0</h3><p>For α ≥ 0, monotonicity follows from the data-processing inequalities for relative entropy and Petz affinity. For α &lt; 0, an explicit trace-preserving CP construction gives a strict violation for every N,K ≥ 2.</p></article>
 <article class="card"><div class="tag">A.5 · Semifinite setting</div><h3>Type II∞ extension</h3><p>The expanded appendix treats comparable, possibly unbounded densities, resolvent representations, local second variations, the global bound, and the channel contraction argument. A separate finite-matrix test is described as a regression check only.</p></article>
 <article class="card"><div class="tag">Numerical audit</div><h3>21-test master bench</h3><p>The same suite runs in standard Python and with <code>python3 -O</code>. Tests cover selected matrix identities and examples; they are not machine proofs of the infinite-dimensional theorems.</p></article>
 </div>
 <h2>3. Appendix A.4 · Explicit finite-dimensional necessity witness</h2>
 <p>For N,K ≥ 2, define Θ:M<sub>N</sub>→M<sub>K</sub> through Kraus operators</p>
-<div class="math">A0 = √(K/N) |1K⟩⟨1N|
-Arj = √(K/[N(K−1)]) |rK⟩⟨jN|,  2≤r≤K, 2≤j≤N
-Θ(X) = Σℓ Aℓ X Aℓ*</div>
+<div class="math" role="group" aria-label="Mathematical formula">
+$$
+\begin{aligned}
+A_0&=\sqrt{\frac KN}\,|1_K\rangle\langle 1_N|,\\
+A_{rj}&=\sqrt{\frac{K}{N(K-1)}}\,|r_K\rangle\langle j_N|,
+\quad 2\leq r\leq K,\;2\leq j\leq N,\\
+\Theta(X)&=\sum_\ell A_\ell X A_\ell^{*}.
+\end{aligned}
+$$
+</div>
 <p>Then ΣAℓ*Aℓ = (K/N)IN and the normalized traces are preserved: τK(Θ(X)) = τN(X). The strictly positive state σK = Θ(IN) is</p>
-<div class="math">σK = (K/N) diag(1, (N−1)/(K−1), …, (N−1)/(K−1)).</div>
+<div class="math" role="group" aria-label="Mathematical formula">
+$$
+\sigma_K=\frac KN\,
+\operatorname{diag}\!\left(
+1,\frac{N-1}{K-1},\ldots,\frac{N-1}{K-1}
+\right).
+$$
+</div>
 <p>Set Ψt(Y) = (1−t)Y + t τK(Y)σK and Φt = Ψt∘Θ. For ρN(x)=diag(x,(N−x)/(N−1),…), the output is exactly Θ(ρN(u)), where u=x+t(1−x). With γ=−α&gt;0, the functional reduces to</p>
-<div class="math">J̃γ(ρN(x), IN) = gN(x)/N
-
-gN(x) = x ln x + (N−x) ln((N−x)/(N−1))
-        − γ[N − √x − √((N−1)(N−x))]
-
-lim(x→0+) √x · gN'(x) = γ/2 &gt; 0.</div>
+<div class="math" role="group" aria-label="Mathematical formula">
+$$
+\begin{aligned}
+\widetilde J_\gamma(\rho_N(x),I_N)&=\frac{g_N(x)}{N},\\
+g_N(x)&=x\ln x+(N-x)\ln\!\left(\frac{N-x}{N-1}\right)\\
+&\quad-\gamma\left[N-\sqrt{x}
+-\sqrt{(N-1)(N-x)}\right],\\
+\lim_{x\to0^+}\sqrt{x}\,g_N'(x)&=\frac{\gamma}{2}>0.
+\end{aligned}
+$$
+</div>
 <p>Thus gN is strictly increasing on some interval (0,δ]. Choosing x=δ/2 and t=δ/[2(1−δ/2)] gives u=δ and a strict increase of the functional, contradicting DPI. The type II<sub>1</sub> construction uses three equal-trace projections and a channel that averages a swap of two output sectors.</p>
 <h2>4. Appendix A.5 · Resolvents and the type II∞ extension</h2>
 <h3>Comparable densities and resolvent identity</h3>
 <p>Assume ρ,σ ∈ L<sup>1</sup>(M,Tr)<sub>+,1</sub> and λ<sub>1</sub>σ ≤ ρ ≤ λ<sub>2</sub>σ as quadratic forms, with 0&lt;λ<sub>1</sub>≤λ<sub>2</sub>&lt;∞. The form comparison yields a bounded K∈M such that</p>
-<div class="math">ρ1/2 = K σ1/2
-X = ρ − σ = σ1/2(K*K − I)σ1/2
-
-Rρ(t) = (ρ+t)−1,  Rσ(t) = (σ+t)−1
-
-Rσ(t) X Rρ(t) = Rσ(t) − Rρ(t)
-             = Rρ(t) X Rσ(t),  t &gt; 0.</div>
+<div class="math" role="group" aria-label="Mathematical formula">
+$$
+\begin{aligned}
+\rho^{1/2}&=K\sigma^{1/2},\\
+X&=\rho-\sigma
+=\sigma^{1/2}(K^{*}K-I)\sigma^{1/2},\\
+R_\rho(t)&=(\rho+t)^{-1},
+\qquad R_\sigma(t)=(\sigma+t)^{-1},\\
+R_\sigma(t)XR_\rho(t)
+&=R_\sigma(t)-R_\rho(t)\\
+&=R_\rho(t)XR_\sigma(t),
+\qquad t>0.
+\end{aligned}
+$$
+</div>
 <h3>Two non-negative integral representations</h3>
-<div class="math">SAraki(ρ ‖ σ) =
-∫₀∞ t · Tr(Rσ X Rρ X Rσ) dt
-
-1 − F1/2(ρ,σ) =
-(1/π) ∫₀∞ √t · I2(t) dt
-
-I2(t) = Tr(σ1/2 Rσ X Rρ X Rσ) ≥ 0</div>
+<div class="math" role="group" aria-label="Mathematical formula">
+$$
+\begin{aligned}
+S_{\mathrm{Araki}}(\rho\Vert\sigma)
+&=\int_0^\infty
+t\,\operatorname{Tr}\!\left(R_\sigma X R_\rho X R_\sigma\right)\,dt,\\
+1-F_{1/2}(\rho,\sigma)
+&=\frac1\pi\int_0^\infty \sqrt t\,I_2(t)\,dt,\\
+I_2(t)
+&=\operatorname{Tr}\!\left(
+\sigma^{1/2}R_\sigma X R_\rho X R_\sigma
+\right)\geq0.
+\end{aligned}
+$$
+</div>
 <p>Positivity is expressed as a quadratic form: with A<sub>t</sub>=XR<sub>σ</sub>(t), the first integrand is Tr(A<sub>t</sub>*R<sub>ρ</sub>A<sub>t</sub>)≥0. With C<sub>t</sub>=R<sub>σ</sub>σ<sup>1/2</sup>R<sub>σ</sub>≥0, the second is Tr((XC<sub>t</sub><sup>1/2</sup>)*R<sub>ρ</sub>(XC<sub>t</sub><sup>1/2</sup>))≥0. The limiting arguments use spectral truncation, a joint spectral measure for left and right multiplication, integrable logarithmic bounds, and L² convergence of the square-root functional calculus.</p>
 <h3>Local and global comparisons</h3>
-<div class="math">KBKM(a,b) = (ln a − ln b)/(a−b),   KBKM(a,a)=1/a
-KH(a,b) = 1/(√a+√b)²
-KBKM/KH = 2(r+1)ln(r)/(r−1) ≥ 4</div>
+<div class="math" role="group" aria-label="Mathematical formula">
+$$
+\begin{aligned}
+K_{\mathrm{BKM}}(a,b)
+&=\frac{\ln a-\ln b}{a-b},
+&K_{\mathrm{BKM}}(a,a)&=\frac1a,\\
+K_{\mathrm H}(a,b)&=\frac1{(\sqrt a+\sqrt b)^2},\\
+\frac{K_{\mathrm{BKM}}}{K_{\mathrm H}}
+&=\frac{2(r+1)\ln r}{r-1}\geq4.
+\end{aligned}
+$$
+</div>
 <p>The ratio gives the local Hessian comparison; the equality case is the commuting diagonal. The global type II<sub>∞</sub> inequality is</p>
-<div class="math">SAraki(ρ ‖ σ) ≥ −2 ln F1/2(ρ,σ) ≥ 2(1 − F1/2(ρ,σ)).</div>
+<div class="math" role="group" aria-label="Mathematical formula">
+$$
+S_{\mathrm{Araki}}(\rho\Vert\sigma)
+\geq -2\ln F_{1/2}(\rho,\sigma)
+\geq 2\left(1-F_{1/2}(\rho,\sigma)\right).
+$$
+</div>
 <h3>Data processing through the Petz contraction</h3>
 <p>For a normal trace-preserving channel Φ<sub>*</sub>, let A=Φ<sub>*</sub>(ρ), B=Φ<sub>*</sub>(σ), H<sub>1</sub>=Δ<sub>ρ,σ</sub>, and H<sub>2</sub>=Δ<sub>A,B</sub>. The Petz contraction V, obtained from Kadison–Schwarz, satisfies the form inequality</p>
-<div class="math">‖H1 1/2 Vξ‖₂ ≤ ‖H2 1/2 ξ‖₂.</div>
+<div class="math" role="group" aria-label="Mathematical formula">
+$$
+\left\|H_1^{1/2}V\xi\right\|_2
+\leq
+\left\|H_2^{1/2}\xi\right\|_2.
+$$
+</div>
 <p>The resolvent dilation</p>
-<div class="math">Ws = [ (H1+s)1/2 V(H2+s)−1/2
-       s1/2(I−V*V)1/2(H2+s)−1/2 ]ᵀ</div>
+<div class="math" role="group" aria-label="Mathematical formula">
+$$
+W_s=
+\begin{bmatrix}
+(H_1+s)^{1/2}V(H_2+s)^{-1/2}\\
+s^{1/2}(I-V^{*}V)^{1/2}(H_2+s)^{-1/2}
+\end{bmatrix}.
+$$
+</div>
 <p>is contractive. Integrating the associated resolvent inequality with the fractional-power weight yields monotonicity of Q<sub>p</sub>(ρ,σ)=Tr(ρ<sup>p</sup>σ<sup>1−p</sup>) for 0&lt;p&lt;1. The choice p=1/2 gives affinity DPI; the limit p↑1 gives Araki entropy DPI, including support-mismatch cases.</p>
 <p class="small">For α&lt;0 in type II∞, a three-projection counterexample gives a strict increase of the functional. In σ-finite factors, a common strictly positive bounded tail strengthens the example to faithful bounded input and output states. The matrix test suite checks finite-dimensional surrogates; it does not replace the operator-algebraic proof.</p>
 <h2>5. Ten conditional physical constructions</h2>
@@ -175,4 +268,17 @@ KBKM/KH = 2(r+1)ln(r)/(r−1) ≥ 4</div>
 </div>
 <p class="small">The Russian v7.5 page is the full-text manuscript. This English v7.5 page is a structured research overview with the central formulas and proof architecture, not a line-by-line translation. A test is not a theorem, a model is not an observation, and a green badge is not a Fields Medal.</p>
 </main><footer>AEFH v7.5 · Ivan Vorontsov · 24 November 2026 · Independent research programme</footer></div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderMathInElement !== "function") return;
+  renderMathInElement(document.querySelector("main"), {
+    delimiters: [
+      { left: "$", right: "$", display: true },
+      { left: "\\[", right: "\\]", display: true },
+      { left: "\\(", right: "\\)", display: false }
+    ],
+    throwOnError: false
+  });
+});
+</script>
 </body></html>
