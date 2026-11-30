@@ -1,0 +1,1 @@
+(()=>{const n=document.getElementById('ai-notice');if(!n)return;try{if(localStorage.getItem('robonovosti-ai-notice-hidden')==='1')n.hidden=true}catch{}const b=document.getElementById('ai-notice-close');if(b)b.addEventListener('click',()=>{n.hidden=true;try{localStorage.setItem('robonovosti-ai-notice-hidden','1')}catch{}})})();
