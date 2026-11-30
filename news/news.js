@@ -11,7 +11,7 @@
   const topicBox=document.getElementById('topics'),grid=document.getElementById('articles'),featured=document.getElementById('featured'),search=document.getElementById('search'),empty=document.getElementById('empty');
   let active='Все темы';
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function bodyBlock(a){const sources=(a.sources||[]).map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title||s.url)+'</a></li>').join('');return '<div class="body">'+esc(a.body).replace(/\n/g,'<br>')+(sources?'<h4>Источники</h4><ul>'+sources+'</ul>':'')+'</div>'}
+  function articleUrl(a){return '/news/articles/'+encodeURIComponent(a.id)+'/'}
   function topicButton(name){const b=document.createElement('button');b.className='topic'+(active===name?' active':'');b.type='button';b.textContent=name;b.addEventListener('click',()=>{active=name;render()});topicBox.append(b)}
   function render(){
     topicBox.replaceChildren();topicButton('Все темы');topics.forEach(topicButton);
