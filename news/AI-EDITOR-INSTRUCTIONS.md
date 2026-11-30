@@ -2,7 +2,7 @@
 
 Эта инструкция обязательна для ChatGPT, Gemini, Claude, Grok, локальных моделей и любых агентов, меняющих репозиторий.
 
-1. Прочитай README.md, EDITORIAL-RULES.md, LEGAL-PREPUBLICATION-CHECKLIST.md, ARTICLE-TEMPLATE.html, articles.js, rss.xml и index.html.
+1. Прочитай README.md, EDITORIAL-RULES.md, LEGAL-PREPUBLICATION-CHECKLIST.md, BUSINESS-LEGAL-CHECKLIST.md, ARTICLE-TEMPLATE.html, articles.js, rss.xml и index.html.
 2. Для каждой новости создай отдельный статический файл `news/articles/SLUG/index.html`. Карточки, якоря, модальные окна и JS-вставки не заменяют отдельную HTML-страницу.
 3. Скопируй ARTICLE-TEMPLATE.html целиком. Замени ВСЕ плейсхолдеры, сохрани структуру, стили, баннер и юридические ссылки. Не придумывай новый дизайн.
 4. Создай уникальный slug lowercase латиницей через дефисы. Не меняй URL после публикации без необходимости.
