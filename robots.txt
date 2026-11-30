@@ -1,8 +1,34 @@
 User-agent: *
 Allow: /
-Sitemap: https://ivanivorontsov-sudo.github.io/sitemap.xml
+Disallow: /news/README.md
+Disallow: /news/EDITORIAL-RULES.md
+Disallow: /news/AI-EDITOR-INSTRUCTIONS.md
+Disallow: /news/ARTICLE-TEMPLATE.html
 
 User-agent: Yandex
 Allow: /
 Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid /
+Sitemap: https://ivanivorontsov-sudo.github.io/sitemap.xml
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 Sitemap: https://ivanivorontsov-sudo.github.io/sitemap.xml
