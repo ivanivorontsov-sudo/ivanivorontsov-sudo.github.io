@@ -2,8 +2,8 @@
 <rss version="2.0"><channel>
 <title>Робоновости</title>
 <link>https://ivanivorontsov-sudo.github.io/news/</link>
-<description>Новости без шума. Факты — отдельно, мнения — отдельно.</description>
+<description>Новости с применением ИИ. Факты — отдельно, мнения — отдельно.</description>
 <language>ru</language>
 <lastBuildDate>Tue, 01 Dec 2026 09:00:00 GMT</lastBuildDate>
-<item><title>Робоновости начинают вещание</title><link>https://ivanivorontsov-sudo.github.io/news/#article-start</link><guid isPermaLink="true">https://ivanivorontsov-sudo.github.io/news/#article-start</guid><pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate><description>Запускается независимая новостная площадка: без регистрации, навязчивой рекламы и публикаций ради кликов.</description></item>
+<item><title>Робоновости начинают вещание</title><link>https://ivanivorontsov-sudo.github.io/news/articles/start/</link><guid isPermaLink="true">https://ivanivorontsov-sudo.github.io/news/articles/start/</guid><pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate><description>Запускается независимая новостная площадка: без регистрации, навязчивой рекламы и публикаций ради кликов.</description><category>Редакция</category></item>
 </channel></rss>
