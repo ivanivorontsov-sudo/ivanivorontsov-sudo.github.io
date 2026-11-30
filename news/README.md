@@ -8,6 +8,7 @@
 - Инструкция ИИ-редакторам: `AI-EDITOR-INSTRUCTIONS.md`.
 - Редакционный стандарт: `EDITORIAL-RULES.md`.
 - Обязательная юридическая проверка РФ перед публикацией: `LEGAL-PREPUBLICATION-CHECKLIST.md`.
+- Дополнительная проверка бизнес-материалов: `BUSINESS-LEGAL-CHECKLIST.md`. 
 - Карточки: `articles.js`; RSS: `rss.xml`; sitemap — корневой `../sitemap.xml`.
 - Политика данных: `privacy.html`; условия: `terms.html`.
 - Контакт редакции: ivanivorontsov@gmail.com.
