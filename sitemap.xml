@@ -305,7 +305,7 @@
   <url><loc>https://ivanivorontsov-sudo.github.io/ii-proizvedeniya/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://ivanivorontsov-sudo.github.io/ii-proizvedeniya/works/chuzhoi-mir/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://ivanivorontsov-sudo.github.io/proizvedeniya/sverka/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://ivanivorontsov-sudo.github.io/news/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ivanivorontsov-sudo.github.io/news/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ivanivorontsov-sudo.github.io/news/articles/start/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://ivanivorontsov-sudo.github.io/news/privacy.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://ivanivorontsov-sudo.github.io/news/terms.html</loc><lastmod>2026-12-01</lastmod></url>
@@ -324,5 +324,9 @@
   <url>
     <loc>https://ivanivorontsov-sudo.github.io/news/articles/tsifrovizatsiya-malogo-biznesa-metriki/</loc>
     <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://ivanivorontsov-sudo.github.io/news/articles/120hz-ekran-ryvki-chastota-kadrov/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
 </urlset>
