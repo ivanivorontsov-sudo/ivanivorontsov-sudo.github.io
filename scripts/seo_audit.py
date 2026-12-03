@@ -164,6 +164,8 @@ def check_page(path: Path, seen_canonicals: dict[str, Path]) -> None:
         return
 
     rel = path.relative_to(ROOT).as_posix()
+    if path.name.startswith("yandex_") and path.suffix.lower() == ".html":
+        return  # Search-engine ownership verification files are service files, not landing pages.
     if rel == "404.html":
         if "noindex" not in ",".join(parser.metas.get("robots", [])).lower():
             error("404.html: missing robots noindex")
@@ -307,7 +309,8 @@ def main() -> int:
     noindex: set[str] = set()
     for path in html_files:
         check_page(path, seen)
-        if path.name != "404.html":
+        is_yandex_verification = path.name.startswith("yandex_") and path.suffix.lower() == ".html"
+        if path.name != "404.html" and not is_yandex_verification:
             parser = PageParser()
             parser.feed(path.read_text(encoding="utf-8"))
             robots = ",".join(parser.metas.get("robots", [])).lower()
