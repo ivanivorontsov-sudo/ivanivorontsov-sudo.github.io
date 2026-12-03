@@ -73,7 +73,7 @@ def build() -> str:
             entries[url] = modified or date.today().isoformat()
     for page in sorted(ROOT.rglob("*.html")):
         rel = page.relative_to(ROOT)
-        if any(part in SKIP_PARTS for part in rel.parts) or page.name == "404.html" or "tools-audit/workshop/converters/" in rel.as_posix():
+        if any(part in SKIP_PARTS for part in rel.parts) or page.name == "404.html" or (page.name.startswith("yandex_") and page.suffix.lower() == ".html") or "tools-audit/workshop/converters/" in rel.as_posix():
             continue
         parser = MetaParser()
         try:
