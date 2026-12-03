@@ -28,8 +28,20 @@
 <style>.game-info{max-width:720px;margin:22px auto 0;text-align:left}.game-info h2{font-size:1.15rem;color:#f4c96c;margin:18px 0 6px}.game-info p{line-height:1.65}</style>
 <link rel="stylesheet" href="/assets/site-support.css">
 <script src="/assets/site-support.js" defer></script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114858216', 'ym');
+    ym(114858216, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
 </head>
-<body><main><h1>⚒ DUNGEON GNOME ⚒</h1><p>THE GOBLIN HOLD · 16-BIT ROGUELIKE</p><canvas id="c" width="640" height="448" role="img" aria-label="Игровое поле Dungeon Gnome: The Goblin Hold. Гном исследует подземелье и сражается с гоблинами."><p>Для отображения игрового поля требуется поддержка HTML Canvas.</p></canvas><p id="info">Найди три руны, открой ворота и не дай гоблинам сделать из тебя паштет.</p><div class="buttons"><button data-k="ArrowUp">▲</button><button data-k="ArrowLeft">◀</button><button data-k="ArrowDown">▼</button><button data-k="ArrowRight">▶</button><button data-k="Space">A · Удар</button><button data-k="KeyX">B · Бомба</button><button data-k="KeyC">C · Зелье</button><button id="start">Новый забег</button></div><small>WASD / стрелки — ходьба · Space — удар · X — бомба · C — зелье · Enter — новый забег</small><section class="game-info" aria-labelledby="game-info-title"><h2 id="game-info-title">О Dungeon Gnome: The Goblin Hold</h2><p>Исследуйте процедурно создаваемые этажи подземелья, найдите три руны, собирайте полезные предметы и откройте ворота. На пути встретятся гоблины, а ресурсы — бомбы и зелья — помогут пережить схватки.</p><h2>Управление</h2><p>Перемещение — WASD или стрелки. Удар — Space. Бомба — X. Зелье — C. Enter начинает новый забег. На сенсорных экранах используйте кнопки под игровым полем.</p></section></main>
+<body>
+<noscript><div><img src="https://mc.yandex.ru/watch/114858216" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter --><main><h1>⚒ DUNGEON GNOME ⚒</h1><p>THE GOBLIN HOLD · 16-BIT ROGUELIKE</p><canvas id="c" width="640" height="448" role="img" aria-label="Игровое поле Dungeon Gnome: The Goblin Hold. Гном исследует подземелье и сражается с гоблинами."><p>Для отображения игрового поля требуется поддержка HTML Canvas.</p></canvas><p id="info">Найди три руны, открой ворота и не дай гоблинам сделать из тебя паштет.</p><div class="buttons"><button data-k="ArrowUp">▲</button><button data-k="ArrowLeft">◀</button><button data-k="ArrowDown">▼</button><button data-k="ArrowRight">▶</button><button data-k="Space">A · Удар</button><button data-k="KeyX">B · Бомба</button><button data-k="KeyC">C · Зелье</button><button id="start">Новый забег</button></div><small>WASD / стрелки — ходьба · Space — удар · X — бомба · C — зелье · Enter — новый забег</small><section class="game-info" aria-labelledby="game-info-title"><h2 id="game-info-title">О Dungeon Gnome: The Goblin Hold</h2><p>Исследуйте процедурно создаваемые этажи подземелья, найдите три руны, собирайте полезные предметы и откройте ворота. На пути встретятся гоблины, а ресурсы — бомбы и зелья — помогут пережить схватки.</p><h2>Управление</h2><p>Перемещение — WASD или стрелки. Удар — Space. Бомба — X. Зелье — C. Enter начинает новый забег. На сенсорных экранах используйте кнопки под игровым полем.</p></section></main>
 <footer class="site-footer"><a href="/">← Все проекты и веб-инструменты</a> · <a href="/tools-audit/">Каталог 100 инструментов</a></footer><script>
 (()=>{const c=document.querySelector('#c'),x=c.getContext('2d'),info=document.querySelector('#info'),N=20,M=14,S=32;let map,p,en,items,runes,hp,bombs,potions,floor,mode='title',score=0,seed=12345;
 const rand=n=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)%n},dirs=[[0,-1],[1,0],[0,1],[-1,0]];
