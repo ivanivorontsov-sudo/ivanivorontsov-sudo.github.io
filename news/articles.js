@@ -8,7 +8,7 @@ window.ROBONOVOSTI_ARTICLES = [
     title: "Товарные запасы без догадок: как наладить учёт и пополнение",
     summary: "Практическое руководство для малого бизнеса: единые карточки товаров, фиксация движений, ABC/XYZ-анализ, контроль расхождений и осторожное планирование пополнения.",
     body: "Разбираем справочник номенклатуры, историю складских движений, оперативный и бухгалтерский контуры, инвентаризацию, показатели точности и планирование пополнения.",
-    sources: ["https://journals.vsu.ru/econ/ru/article/view/3456", "https://www.vestnik-vsuet.ru/index.php/vguit/ru/article/view/1438", "https://base.garant.ru/73798403/", "https://minjust.gov.ru/ru/documents/7616/"],
+    sources: ["https://base.garant.ru/73798403/", "https://minjust.gov.ru/ru/documents/7616/"],
     featured: true
   },
   {
