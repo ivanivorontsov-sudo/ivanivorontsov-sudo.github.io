@@ -1,6 +1,17 @@
 /* Публикации Робоновостей. Новые материалы добавляются редакцией в этот массив. */
 window.ROBONOVOSTI_ARTICLES = [
   {
+    id: "upravlenie-tovarnymi-zapasami-malyy-biznes",
+    date: "2026-12-04",
+    dateLabel: "4 декабря 2026",
+    category: "Бизнес",
+    title: "Товарные запасы без догадок: как наладить учёт и пополнение",
+    summary: "Практическое руководство для малого бизнеса: единые карточки товаров, фиксация движений, ABC/XYZ-анализ, контроль расхождений и осторожное планирование пополнения.",
+    body: "Разбираем справочник номенклатуры, историю складских движений, оперативный и бухгалтерский контуры, инвентаризацию, показатели точности и планирование пополнения.",
+    sources: ["https://journals.vsu.ru/econ/ru/article/view/3456", "https://www.vestnik-vsuet.ru/index.php/vguit/ru/article/view/1438", "https://base.garant.ru/73798403/", "https://minjust.gov.ru/ru/documents/7616/"],
+    featured: true
+  },
+  {
     id: "zachem-saytu-vash-telefon-izbytochnye-dannye",
     date: "2026-12-04",
     dateLabel: "4 декабря 2026",
