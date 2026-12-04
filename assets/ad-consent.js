@@ -108,12 +108,12 @@
       '.site-cookie-panel *{box-sizing:border-box}.site-cookie-title{margin:0 0 7px;font-size:19px;line-height:1.25;font-weight:800}' +
       '.site-cookie-copy{margin:0 0 10px}.site-cookie-links{margin:0 0 14px;font-size:13px}.site-cookie-panel a{color:#8d4a25;text-decoration:underline;text-underline-offset:2px}' +
       '.site-cookie-actions{display:flex;flex-wrap:wrap;gap:8px}.site-cookie-btn{min-height:42px;padding:9px 13px;border:1px solid #a99a88;border-radius:10px;background:#fffdf9;color:#29231d;font:inherit;font-weight:700;cursor:pointer}' +
-      '.site-cookie-btn:focus-visible,.site-cookie-settings:focus-visible{outline:3px solid #c68e4c;outline-offset:2px}.site-cookie-btn-primary{background:#874a2c;border-color:#874a2c;color:#fff}' +
+      '.site-cookie-btn:focus-visible,.site-cookie-settings:focus-visible{outline:3px solid #c68e4c;outline-offset:2px}.site-cookie-btn-primary{background:#fffdf9;border-color:#a99a88;color:#29231d}' +
       '.site-cookie-settings{position:fixed;z-index:2147482999;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:36px;padding:7px 11px;border:1px solid #b9aa98;border-radius:999px;background:#fffdf9;color:#29231d;box-shadow:0 3px 14px rgba(0,0,0,.17);font:12px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;cursor:pointer}' +
       '.site-cookie-advanced{display:grid;gap:10px;margin:14px 0;padding:12px;border:1px solid #e1d8cd;border-radius:12px}.site-cookie-option{display:flex;align-items:flex-start;gap:9px}' +
       '.site-cookie-option input{width:18px;height:18px;margin:2px 0 0;accent-color:#874a2c;flex:0 0 auto}.site-cookie-option strong,.site-cookie-option small{display:block}.site-cookie-option small{color:#685f55;font-size:12px}' +
       '@media(max-width:560px){.site-cookie-panel{left:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:calc(100vw - 16px);padding:15px}.site-cookie-actions{display:grid;grid-template-columns:1fr}.site-cookie-btn{width:100%}.site-cookie-settings{right:8px;bottom:calc(8px + env(safe-area-inset-bottom))}}' +
-      '@media(prefers-color-scheme:dark){.site-cookie-panel,.site-cookie-settings{background:#29231e;color:#f5eee6;border-color:#655748}.site-cookie-panel a{color:#efb27b}.site-cookie-btn{background:#342c25;color:#f5eee6;border-color:#766756}.site-cookie-btn-primary{background:#ae7048;border-color:#ae7048;color:#fff}.site-cookie-option small{color:#c9bbaa}.site-cookie-advanced{border-color:#5b4e41}}';
+      '@media(prefers-color-scheme:dark){.site-cookie-panel,.site-cookie-settings{background:#29231e;color:#f5eee6;border-color:#655748}.site-cookie-panel a{color:#efb27b}.site-cookie-btn{background:#342c25;color:#f5eee6;border-color:#766756}.site-cookie-btn-primary{background:#342c25;border-color:#766756;color:#f5eee6}.site-cookie-option small{color:#c9bbaa}.site-cookie-advanced{border-color:#5b4e41}}';
     document.head.appendChild(style);
   };
 
