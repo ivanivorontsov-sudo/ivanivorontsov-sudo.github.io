@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111827">
+<title>Проверенные полезные веб-инструменты — каталог</title>
+<meta name="description" content="Подборка полезных интернет-инструментов для файлов, изображений, диаграмм, разработки и проверки сайтов. Сравнение открытых лицензий, локальной обработки и передачи данных.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ivanivorontsov-sudo.github.io/tools-audit/open-tools.html">
+<link rel="stylesheet" href="/assets/site-support.css">
+<script src="/assets/site-support.js" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Проверенные полезные веб-инструменты">
+<meta property="og:description" content="Каталог веб-сервисов с описанием лицензий, локальной обработки, внешних запросов и рисков передачи данных.">
+<meta property="og:url" content="https://ivanivorontsov-sudo.github.io/tools-audit/open-tools.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Полезные веб-инструменты и открытые библиотеки">
+<meta name="twitter:description" content="Каталог полезных веб-инструментов и открытых библиотек с лицензиями, сетевыми рисками и российскими правовыми ограничениями.">
+
+
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131b2e;--panel2:#19243a;--line:#2a3852;--text:#edf2ff;--muted:#aab7cf;--accent:#8ab4ff;--green:#83d6b0;--amber:#f2c879;--red:#ff9f9f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 480px at 8% -12%,#1b2c50 0,transparent 65%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:auto;padding:24px 18px 70px}a{color:var(--accent);overflow-wrap:anywhere}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.04em;margin:12px 0}h2{font-size:1.25rem;margin:0 0 10px}.lead{color:var(--muted);max-width:78ch}.notice{padding:17px 19px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:15px;background:var(--panel);margin:18px 0}
+.search{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);font:inherit;margin:12px 0 18px}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.group{min-width:0}.cards{display:grid;gap:10px}.tool{min-width:0;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,var(--panel),var(--panel2));padding:16px}
+.tool h3{font-size:1.05rem;margin:0 0 6px}.tool p{margin:7px 0;color:var(--muted);overflow-wrap:anywhere}.tool .meta{font-size:.82rem}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}.links a{font-weight:650}.pill{display:inline-flex;border-radius:999px;padding:3px 9px;font-size:.75rem;font-weight:750;margin:0 5px 5px 0;border:1px solid var(--line)}.local{color:var(--green);border-color:#34775c}.mixed{color:var(--amber);border-color:#806538}.remote{color:var(--red);border-color:#7f4545}
+.sources{margin-top:30px;padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}.sources li{margin:7px 0;color:var(--muted)}.empty{display:none;color:var(--muted);padding:18px}.count{color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.groups{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+<!-- Яндекс.Метрика и РСЯ загружаются только после согласия в настройках cookie. -->
+<script src="/assets/ad-consent.js" defer></script>
+</head>
+<body>
+
+<main>
+<p><a href="/">← Главный сайт</a> · <a href="./web-tools.html">Мастерская из 1000 браузерных инструментов</a> · <a href="./privacy.html">Политика конфиденциальности</a></p>
+<h1>Полезные веб-инструменты и открытые библиотеки</h1>
+<p class="lead">Кураторский каталог сервисов для работы с изображениями, данными, диаграммами, разработкой и проверкой сайтов. Сведения сверены с документацией проектов и официальными страницами лицензий. Обращай внимание не только на то, что умеет сервис, но и на то, куда он отправляет данные.</p>
+<div class="notice"><strong>Как читать статусы</strong><p><span class="pill local">Локально</span> основные операции выполняются в браузере или на устройстве. Это не исключает сетевые запросы за кодом, шрифтами, аналитикой или синхронизацией.</p><p><span class="pill mixed">Смешанный режим</span> локальные функции сочетаются с опциональными облачными функциями или технической телеметрией.</p><p><span class="pill remote">Внешняя обработка</span> содержимое, URL или тестовые данные передаются выбранному внешнему сервису. Не используй его для секретных документов или закрытых исходников без отдельной оценки.</p><p>Ни одна карточка не является гарантией безопасности или юридической рекомендацией. Ссылки и политики внешних поставщиков могут меняться.</p></div>
+<label for="search"><strong>Поиск по названию, назначению и приватности</strong></label>
+<input class="search" id="search" type="search" placeholder="Например: ZIP, OCR, диаграммы, HTML, локально…" autocomplete="off">
+<p class="count" id="count">Показаны все инструменты</p>
+<p class="empty" id="empty">Ничего не найдено.</p>
+
+<div class="groups" id="catalog">
+<section class="group" data-group>
+<h2>Изображения, OCR и обработка файлов</h2>
+<div class="cards">
+<article class="tool" data-search="squoosh изображения конвертация сжатие avif webp png jpeg локально аналитика google apache">
+<h3>Squoosh</h3><span class="pill local">Обработка в браузере</span><span class="pill mixed">Есть аналитика</span>
+<p>Сжатие и перекодирование изображений в WebP, AVIF, MozJPEG и другие форматы с визуальным сравнением качества. Открытый проект Apache-2.0; опубликованная документация описывает локальную обработку изображения, но сайт может собирать технические метрики и сведения об использовании. Не путай метрики с отправкой самого изображения.</p>
+<p class="meta">Подходит: подготовка изображений для сайтов, уменьшение размера, сравнение кодеков.</p>
+<div class="links"><a href="https://squoosh.app/" target="_blank" rel="noopener noreferrer">Открыть Squoosh</a><a href="https://github.com/GoogleChromeLabs/squoosh" target="_blank" rel="noopener noreferrer">Исходный код и лицензия</a></div>
+</article>
+<article class="tool" data-search="tesseract.js ocr распознавание текста изображений сканы pdf javascript apache локально worker language data">
+<h3>Tesseract.js</h3><span class="pill local">Распознавание локально</span><span class="pill mixed">Нужно загрузить языковые данные</span>
+<p>Открытая JavaScript-библиотека OCR на базе WebAssembly. Можно распознавать текст в изображениях и сканах в браузере. При стандартной настройке worker и языковые модели загружаются отдельно; их можно разместить на собственном сервере. Перед использованием проверь конфигурацию источника языковых данных.</p>
+<p class="meta">Подходит: извлечение текста из фото, сканов и изображений.</p>
+<div class="links"><a href="https://tesseract.projectnaptha.com/" target="_blank" rel="noopener noreferrer">Демо OCR</a><a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener noreferrer">Исходный код</a></div>
+</article>
+<article class="tool" data-search="photopea редактор изображений psd фото браузер проприетарный онлайн файлы приватность">
+<h3>Photopea</h3><span class="pill mixed">Проверяй настройки сети</span>
+<p>Мощный браузерный редактор растровой графики и PSD. Это не открытая библиотека и не полностью открытый проект. Сервис заявляет локальную обработку файлов в браузере, но загружает собственный код и внешние ресурсы; для конфиденциальных изображений сначала изучи актуальную политику сервиса.</p>
+<p class="meta">Подходит: PSD, слои, маски, быстрое редактирование без установки.</p>
+<div class="links"><a href="https://www.photopea.com/" target="_blank" rel="noopener noreferrer">Открыть Photopea</a><a href="https://www.photopea.com/privacy.html" target="_blank" rel="noopener noreferrer">Политика сервиса</a></div>
+</article>
+</div>
+</section>
+
+<section class="group" data-group>
+<h2>Диаграммы, доски и заметки</h2>
+<div class="cards">
+<article class="tool" data-search="excalidraw диаграмма whiteboard доска рисунок collaboration share локально MIT">
+<h3>Excalidraw</h3><span class="pill local">Локальный режим</span><span class="pill mixed">Совместная работа — сеть</span>
+<p>Открытый редактор блок-схем, последовательностей и Gantt-диаграмм. Можно экспортировать SVG или создать ссылку для просмотра/совместного редактирования; ссылка предназначена для передачи диаграммы другим людям, поэтому не используй её для закрытых схем. Официальный README указывает MIT-лицензию и сообщает, что аналитика в конфигурации сборки по умолчанию отключена. Встроенные в опубликованную сборку функции экспорта PNG/SVG могут обращаться к renderer (по умолчанию mermaid.ink) или Kroki (по умолчанию kroki.io), которым для рендеринга передаётся спецификация диаграммы. При самостоятельном развёртывании можно настроить эти endpoints или отключить функции. Аналитика зависит от конфигурации развёртывания.</p>
+<p class="meta">Подходит: архитектура проектов, схемы, мозговые штурмы.</p>
+<div class="links"><a href="https://excalidraw.com/" target="_blank" rel="noopener noreferrer">Открыть Excalidraw</a><a href="https://github.com/excalidraw/excalidraw" target="_blank" rel="noopener noreferrer">Исходный код и лицензия</a></div>
+</article>
+<article class="tool" data-search="diagrams.net draw.io diagram flowchart схемы uml локально облако github apache">
+<h3>diagrams.net (draw.io)</h3><span class="pill local">Можно хранить локально</span><span class="pill mixed">Облако по выбору</span>
+<p>Редактор блок-схем, сетевых схем, UML и архитектуры. Можно работать с локальными файлами; при выборе Google Drive, OneDrive, GitHub или другого хранилища данные диаграммы передаются выбранному поставщику. Приложение открыто под Apache-2.0.</p>
+<p class="meta">Подходит: технические схемы и документация.</p>
+<div class="links"><a href="https://app.diagrams.net/" target="_blank" rel="noopener noreferrer">Открыть diagrams.net</a><a href="https://github.com/jgraph/drawio" target="_blank" rel="noopener noreferrer">Исходный код</a></div>
+</article>
+<article class="tool" data-search="cryptpad документы таблицы презентации совместная работа end-to-end encryption open source">
+<h3>CryptPad</h3><span class="pill mixed">Шифрование и облачный сервис</span>
+<p>Открытая платформа совместного редактирования документов, таблиц, презентаций и досок с клиентским шифрованием. При использовании публичного сервера зашифрованные данные всё равно хранятся у выбранного оператора, а сетевые метаданные обрабатываются хостингом. Для максимального контроля можно развернуть собственный экземпляр.</p>
+<p class="meta">Подходит: совместные документы, когда требуется защита содержимого.</p>
+<div class="links"><a href="https://cryptpad.fr/" target="_blank" rel="noopener noreferrer">Открыть CryptPad</a><a href="https://github.com/cryptpad/cryptpad" target="_blank" rel="noopener noreferrer">Исходный код</a><a href="https://docs.cryptpad.org/" target="_blank" rel="noopener noreferrer">Документация</a></div>
+</article>
+</div>
+</section>
+
+<section class="group" data-group>
+<h2>Разработка, тесты и ошибки</h2>
+<div class="cards">
+<article class="tool" data-search="cyberchef анализ данных кодирование декодирование криптография текст локально offline apache gchq">
+<h3>CyberChef</h3><span class="pill local">Локальные операции</span><span class="pill mixed">Есть сетевые операции</span>
+<p>Набор операций для кодирования, декодирования, преобразования, хеширования и анализа данных. Основная обработка выполняется в браузере; отдельные операции вроде HTTP-запросов, DNS-over-HTTPS и отображения на карте обращаются к внешним адресам. Проект Apache-2.0; доступна загрузка для офлайн-работы.</p>
+<p class="meta">Подходит: Base64, URL, хеши, преобразования и анализ строк.</p>
+<div class="links"><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">Открыть CyberChef</a><a href="https://github.com/gchq/CyberChef" target="_blank" rel="noopener noreferrer">Исходный код</a></div>
+</article>
+<article class="tool" data-search="regex101 регулярные выражения regex тестирование сохранение текст тест кейс внешний сервис">
+<h3>Regex101</h3><span class="pill local">Тестирование в браузере</span><span class="pill remote">Сохранение отправляет данные</span>
+<p>Интерактивный тестер регулярных выражений с объяснением совпадений и подсветкой. Обычное редактирование выполняется в браузере; сохранение, публикация или отправка workspace передаёт шаблон и тестовый текст сервису. Не вставляй секретные строки, токены и персональные данные.</p>
+<p class="meta">Подходит: отладка регулярных выражений и обучение.</p>
+<div class="links"><a href="https://regex101.com/" target="_blank" rel="noopener noreferrer">Открыть Regex101</a><a href="https://regex101.com/privacy" target="_blank" rel="noopener noreferrer">Политика сервиса</a></div>
+</article>
+<article class="tool" data-search="w3c nu html checker валидатор html разметка исходный код отправка сервера">
+<h3>W3C Nu HTML Checker</h3><span class="pill remote">Проверяемый код отправляется</span>
+<p>Проверяет HTML на ошибки разметки, некорректную структуру и предупреждения. При отправке исходного кода или URL сервис получает переданное содержимое; используй публичную страницу или локальный экземпляр валидатора, если код закрытый.</p>
+<p class="meta">Подходит: диагностика HTML и поиск структурных ошибок.</p>
+<div class="links"><a href="https://validator.w3.org/nu/" target="_blank" rel="noopener noreferrer">Открыть валидатор</a><a href="https://github.com/validator/validator" target="_blank" rel="noopener noreferrer">Исходный код</a></div>
+</article>
+<article class="tool" data-search="pagespeed insights производительность lighthouse core web vitals seo url google">
+<h3>Google PageSpeed Insights</h3><span class="pill remote">URL передаётся Google</span>
+<p>Проверяет производительность страницы, Core Web Vitals, доступность и SEO-рекомендации. Внешний сервис получает адрес страницы и выполняет анализ; не отправляй приватные URL, ссылки с одноразовыми токенами или внутренние адреса.</p>
+<p class="meta">Подходит: аудит публичных сайтов и оптимизация загрузки.</p>
+<div class="links"><a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">Открыть PageSpeed Insights</a><a href="https://developers.google.com/speed/docs/insights/v5/about" target="_blank" rel="noopener noreferrer">Документация API</a></div>
+</article>
+<article class="tool" data-search="axe core accessibility wcag доступность веб сайт локально javascript mit">
+<h3>axe-core</h3><span class="pill local">Проверка в браузере</span><span class="pill mixed">Нужна интеграция</span>
+<p>Открытая библиотека автоматической проверки доступности: нарушения контрастности, имен элементов, структуры и другие типовые проблемы. Её можно подключить к тестам Playwright или CI. Автоматическая проверка не заменяет ручную клавиатурную и экранную проверку.</p>
+<p class="meta">Подходит: автоматический аудит доступности сайтов в CI.</p>
+<div class="links"><a href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">Исходный код и правила</a><a href="https://www.deque.com/axe/" target="_blank" rel="noopener noreferrer">Документация Deque</a></div>
+</article>
+</div>
+</section>
+
+<section class="group" data-group>
+<h2>API, диагностика и безопасность сайтов</h2>
+<div class="cards">
+<article class="tool" data-search="hoppscotch api client rest graphql websocket sse mqtt тестирование запросов oauth open source mit cloud self-host">
+<h3>Hoppscotch</h3><span class="pill local">Можно работать локально / self-host</span><span class="pill mixed">Облачная синхронизация и proxy по выбору</span>
+<p>Открытая среда для отправки HTTP-запросов, тестирования REST и GraphQL API, WebSocket, SSE и MQTT. Community Edition распространяется под MIT. Запросы отправляются на указанный пользователем endpoint; при входе и включённой синхронизации истории, коллекции и рабочие пространства могут передаваться в Hoppscotch Cloud или self-hosted instance. Секретные переменные в Desktop App отмечены как локальные, но обычные данные и коллекции нужно проверять перед синхронизацией. Proxy Mode использует внешний relay Hoppscotch — тогда через него проходят запросы и заголовки. Для чувствительных API предпочитай Desktop/offline или собственный self-host.</p>
+<p class="meta">Подходит: проверка API, заголовков, авторизации, JSON-ответов, WebSocket и GraphQL.</p>
+<div class="links"><a href="https://hoppscotch.io/" target="_blank" rel="noopener noreferrer">Открыть Hoppscotch</a><a href="https://github.com/hoppscotch/hoppscotch" target="_blank" rel="noopener noreferrer">Исходный код</a><a href="https://docs.hoppscotch.io/documentation/self-host/getting-started" target="_blank" rel="noopener noreferrer">Self-host и MIT Community Edition</a><a href="https://github.com/hoppscotch/hoppscotch/security" target="_blank" rel="noopener noreferrer">Модель безопасности</a></div>
+</article>
+<article class="tool" data-search="owasp zap zaproxy security scanner dast proxy passive active scan тестирование безопасности веб приложений apache 2">
+<h3>OWASP ZAP</h3><span class="pill local">Локальный инструмент</span><span class="pill remote">Сканирует выбранный сайт запросами</span>
+<p>Открытый DAST-инструмент для тестирования веб-приложений: прокси, просмотр HTTP-трафика, пассивный анализ, spider и автоматизация в CI. Лицензия основного проекта — Apache-2.0. Пассивный анализ изучает проходящие через ZAP запросы и ответы; активное сканирование посылает специально сформированные тестовые запросы, может повлиять на работу сайта и считается атакующим тестом. Используй активное сканирование только против собственных систем или при явном разрешении владельца. Для закрытых сайтов запускай ZAP локально; он видит трафик, проходящий через прокси.</p>
+<p class="meta">Подходит: проверка собственных сайтов на распространённые веб-уязвимости и регрессии безопасности.</p>
+<div class="links"><a href="https://www.zaproxy.org/" target="_blank" rel="noopener noreferrer">Сайт OWASP ZAP</a><a href="https://github.com/zaproxy/zaproxy" target="_blank" rel="noopener noreferrer">Исходный код и Apache-2.0</a><a href="https://www.zaproxy.org/getting-started/" target="_blank" rel="noopener noreferrer">Руководство</a><a href="https://www.zaproxy.org/docs/desktop/start/features/ascan/" target="_blank" rel="noopener noreferrer">Правила активного сканирования</a></div>
+</article>
+</div>
+</section>
+
+<section class="group" data-group>
+<h2>Документация и совместимость</h2>
+<div class="cards">
+<article class="tool" data-search="mdn web docs javascript html css api документация mozilla browser">
+<h3>MDN Web Docs</h3><span class="pill local">Справочник</span>
+<p>Техническая документация по HTML, CSS, JavaScript, Web API, HTTP и браузерным ошибкам. Это справочник, а не сервис для загрузки файлов. Для диагностики смотри API, исключения, коды HTTP и совместимость.</p>
+<p class="meta">Подходит: выяснить поведение браузерных API и причины ошибок.</p>
+<div class="links"><a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">MDN</a><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors" target="_blank" rel="noopener noreferrer">JavaScript errors</a><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Status" target="_blank" rel="noopener noreferrer">HTTP status codes</a></div>
+</article>
+<article class="tool" data-search="caniuse браузер совместимость css javascript html features">
+<h3>Can I use</h3><span class="pill local">Справочник</span>
+<p>База совместимости HTML, CSS и JavaScript-функций с версиями браузеров. Используй перед внедрением API, которые могут отсутствовать в старых браузерах или мобильных версиях.</p>
+<p class="meta">Подходит: оценить поддержку функций в браузерах.</p>
+<div class="links"><a href="https://caniuse.com/" target="_blank" rel="noopener noreferrer">Открыть Can I use</a></div>
+</article>
+<article class="tool" data-search="chrome devtools lighthouse network performance memory javascript debugging">
+<h3>Chrome DevTools</h3><span class="pill local">Локальная диагностика</span>
+<p>Инструменты разработчика для просмотра ошибок Console, сетевых запросов Network, производительности Performance, памяти и доступности. Анализ локальной страницы можно выполнять без отправки пользовательских файлов на сторонний валидатор.</p>
+<p class="meta">Подходит: найти 404, ошибки JS, долгие задачи, утечки памяти.</p>
+<div class="links"><a href="https://developer.chrome.com/docs/devtools/" target="_blank" rel="noopener noreferrer">Официальная документация</a><a href="https://developer.chrome.com/docs/lighthouse/overview/" target="_blank" rel="noopener noreferrer">Lighthouse</a></div>
+</article>
+</div>
+</section>
+<section class="group" data-group>
+<h2>Открытые библиотеки для аудита сайтов и кода</h2>
+<div class="cards">
+<article class="tool" data-search="playwright автоматизация браузера тесты chromium firefox webkit ci apache 2.0 локальные тесты">
+<h3>Playwright</h3><span class="pill local">Тесты запускаются локально</span><span class="pill mixed">Установка скачивает браузеры</span>
+<p>Открытая библиотека автоматизации браузеров для Chromium, Firefox и WebKit. Подходит для проверки форм, поиска, адаптивности, навигации, загрузок и регрессионных ошибок в CI. Тестовые запросы идут к проверяемому сайту; исходники проекта не требуется отправлять разработчику Playwright. Установка пакета и браузеров использует npm и загрузку браузерных сборок. Лицензия — Apache-2.0.</p>
+<p class="meta">Подходит: сквозные браузерные тесты и автоматическая проверка после каждого коммита.</p>
+<div class="links"><a href="https://playwright.dev/" target="_blank" rel="noopener noreferrer">Документация</a><a href="https://github.com/microsoft/playwright" target="_blank" rel="noopener noreferrer">Исходный код и лицензия</a></div>
+</article>
+<article class="tool" data-search="osv scanner зависимости уязвимости cve аудит лицензии osv.dev deps.dev apache 2.0 offline">
+<h3>OSV-Scanner</h3><span class="pill local">Сканирует локальный проект</span><span class="pill mixed">Запрашивает базы уязвимостей</span>
+<p>Открытый сканер уязвимых зависимостей и лицензий. При онлайн-проверке он отправляет в OSV.dev и deps.dev имена пакетов, версии, экосистему и некоторые хеши файлов, но не исходный код проекта. После загрузки локальной базы возможен офлайн-режим. Лицензия — Apache-2.0.</p>
+<p class="meta">Подходит: npm, Python, Go, Java, Rust, контейнеры и проверка лицензий зависимостей.</p>
+<div class="links"><a href="https://google.github.io/osv-scanner/" target="_blank" rel="noopener noreferrer">Документация</a><a href="https://github.com/google/osv-scanner" target="_blank" rel="noopener noreferrer">Исходный код и лицензия</a><a href="https://osv.dev/" target="_blank" rel="noopener noreferrer">База OSV</a></div>
+</article>
+
+<article class="tool" data-search="dompurify xss sanitization html svg mathml javascript apache mpl open source">
+<h3>DOMPurify</h3><span class="pill local">Работает локально</span><span class="pill local">Защита от XSS при выводе HTML</span>
+<p>Открытая библиотека очистки HTML, SVG и MathML от опасной разметки перед вставкой в DOM. Подходит как дополнительный уровень защиты при выводе пользовательского HTML; она не заменяет textContent, контекстное экранирование, CSP и безопасные шаблоны. Двойная лицензия: Apache-2.0 или MPL-2.0.</p>
+<p class="meta">Подходит: редакторы Markdown/HTML, предпросмотры и пользовательский форматированный ввод.</p>
+<div class="links"><a href="https://github.com/cure53/DOMPurify" target="_blank" rel="noopener noreferrer">Исходный код и лицензии</a></div>
+</article>
+<article class="tool" data-search="trivy сканер уязвимостей конфигураций контейнеров secrets лицензий apache 2.0">
+<h3>Trivy</h3><span class="pill local">CLI сканирует локальные файлы</span><span class="pill mixed">Обновляет базы и метаданные</span>
+<p>Открытый сканер уязвимостей, ошибочных конфигураций, секретов и лицензий для репозиториев, образов и контейнеров. Для актуальных баз он обращается к внешним источникам уязвимостей и реестрам; исходный код не требуется отправлять в веб-форму. Лицензия — Apache-2.0. Результаты требуют ручной оценки: возможны ложные срабатывания.</p>
+<p class="meta">Подходит: аудит Docker, зависимостей, инфраструктурных конфигураций и секретов в репозитории.</p>
+<div class="links"><a href="https://www.trivy.dev/" target="_blank" rel="noopener noreferrer">Документация</a><a href="https://github.com/aquasecurity/trivy" target="_blank" rel="noopener noreferrer">Исходный код и лицензия</a></div>
+</article>
+<article class="tool" data-search="lighthouse audit performance accessibility seo best practices apache 2.0 chrome cli local">
+<h3>Lighthouse</h3><span class="pill local">Можно запускать локально</span><span class="pill mixed">Онлайн PageSpeed отправляет URL Google</span>
+<p>Открытый инструмент аудита производительности, доступности, SEO и типовых практик для веб-страниц. Можно запускать из Chrome DevTools или CLI против локального стенда. Отдельно от локального Lighthouse существует Google PageSpeed Insights: при его использовании URL публичной страницы отправляется внешнему сервису. Лицензия Lighthouse — Apache-2.0.</p>
+<p class="meta">Подходит: Core Web Vitals, загрузка страниц, доступность и SEO.</p>
+<div class="links"><a href="https://developer.chrome.com/docs/lighthouse/" target="_blank" rel="noopener noreferrer">Документация</a><a href="https://github.com/GoogleChrome/lighthouse" target="_blank" rel="noopener noreferrer">Исходный код и лицензия</a></div>
+</article>
+</div>
+</section>
+</div>
+
+<section class="group" data-group>
+<h2>Дополнительные редакторы и базы данных</h2>
+<div class="cards">
+<article class="tool" data-search="sqlime sqlite sql браузер wasm база данных локально github gist mit">
+<h3>Sqlime</h3><span class="pill local">SQL выполняется в браузере</span><span class="pill mixed">Сохранение отправляет gist в GitHub</span>
+<p>Открытый SQL-playground для SQLite на WebAssembly. База и запросы исполняются в браузере; можно открыть локальный файл или удалённый источник. При сохранении/публикации данные превращаются в SQL-дамп и отправляются в GitHub Gist. Дополнительная интеграция с OpenAI включается отдельно. Лицензия исходного кода — MIT.</p>
+<p class="meta">Подходит: тестирование SQL, просмотр SQLite, индексы, представления и транзакции.</p>
+<div class="links"><a href="https://sqlime.org/" target="_blank" rel="noopener noreferrer">Открыть Sqlime</a><a href="https://github.com/nalgeon/sqlime" target="_blank" rel="noopener noreferrer">Исходный код и MIT</a><a href="https://sqlime.org/about.html" target="_blank" rel="noopener noreferrer">Описание обработки данных</a></div>
+</article>
+<article class="tool" data-search="mermaid live editor блок схемы sequence диаграммы gantt графики диаграммы browser MIT localstorage url hash">
+<h3>Mermaid Live Editor</h3><span class="pill local">Редактор в браузере</span><span class="pill mixed">Ссылки содержат исходный текст диаграммы</span>
+<p>Редактор блок-схем, последовательностей, Gantt, ER-диаграмм и других схем по текстовому описанию. Исходный код редактора открыт под MIT. Официальная security-страница сообщает, что черновик хранится в браузере и URL; аналитика собирает обезличенные события использования. При создании ссылки для совместного доступа исходный текст оказывается в URL, а внешние экспорты или сохранение в отдельном сервисе передают его выбранному поставщику.</p>
+<p class="meta">Подходит: документация архитектуры, последовательности API, схемы процессов.</p>
+<div class="links"><a href="https://mermaid.live/" target="_blank" rel="noopener noreferrer">Открыть Mermaid Live</a><a href="https://github.com/mermaid-js/mermaid-live-editor" target="_blank" rel="noopener noreferrer">Исходный код и MIT</a><a href="https://next.git.mermaid.live/" target="_blank" rel="noopener noreferrer">Новая версия и сведения о безопасности</a></div>
+</article>
+<article class="tool" data-search="vega editor vega lite визуализация графики диаграммы json spec browser bsd">
+<h3>Vega Editor</h3><span class="pill mixed">Внешний сервис для GitHub Gist</span>
+<p>Редактор спецификаций Vega и Vega-Lite для интерактивной визуализации данных. Исходный редактор открыт под BSD-3-Clause. Обычный просмотр спецификации выполняется в веб-приложении; вход через GitHub для доступа к Gist обращается к внешнему backend на Vercel и передаёт спецификацию/учётный контекст. Не помещай в Gist секретные данные.</p>
+<p class="meta">Подходит: графики из JSON-данных, интерактивные визуализации, прототипы дашбордов.</p>
+<div class="links"><a href="https://vega.github.io/editor/" target="_blank" rel="noopener noreferrer">Открыть Vega Editor</a><a href="https://github.com/vega/editor" target="_blank" rel="noopener noreferrer">Исходный код и BSD-3-Clause</a></div>
+</article>
+<article class="tool" data-search="svgomg svgo svg оптимизация графики иконки оптимизация размера svg browser mit google analytics">
+<h3>SVGOMG</h3><span class="pill local">Оптимизация в браузере</span><span class="pill mixed">Сайт загружает Google Analytics</span>
+<p>Графический интерфейс к SVGO для уменьшения размера SVG и настройки оптимизации. Исходный код SVGOMG и оптимизатора SVGO открыт под MIT. В исходной странице присутствует Google Analytics; не следует считать сервис полностью сетево-изолированным. Для закрытых SVG лучше использовать локальную сборку или заранее проверить сетевые запросы.</p>
+<p class="meta">Подходит: очистка SVG-иконок и графики, удаление лишней разметки.</p>
+<div class="links"><a href="https://jakearchibald.github.io/svgomg/" target="_blank" rel="noopener noreferrer">Открыть SVGOMG</a><a href="https://github.com/jakearchibald/svgomg" target="_blank" rel="noopener noreferrer">Исходный код и MIT</a><a href="https://github.com/svg/svgo" target="_blank" rel="noopener noreferrer">SVGO и лицензия</a></div>
+</article>
+</div>
+</section>
+
+<section class="sources">
+<h2>О ссылках и правовом статусе сервисов</h2>
+<p>Каталог ссылается на сторонние сервисы и открытые проекты. Ссылка — не рекомендация и не означает связи с владельцем сервиса. Названия и знаки принадлежат их правообладателям. Если вы заметили ссылку на ресурс, запрещённый в России, или неточность в описании, напишите на <a href="mailto:ivanivorontsov@gmail.com">ivanivorontsov@gmail.com</a>, и я исправлю.</p>
+<p>Meta Platforms Inc. (Facebook, Instagram) — организация, деятельность которой запрещена на территории Российской Федерации (признана экстремистской). Решение суда не распространяется на мессенджер WhatsApp. Источник: <a href="https://minjust.gov.ru/ru/documents/7822/" target="_blank" rel="noopener noreferrer">перечень Минюста, пункт 96</a>. Статус любого другого сервиса проверяйте по официальным спискам: <a href="https://minjust.gov.ru/ru/pages/reestr-inostryannykh-agentov/" target="_blank" rel="noopener noreferrer">реестр иностранных агентов</a>, <a href="https://minjust.gov.ru/ru/extremist-materials/" target="_blank" rel="noopener noreferrer">федеральный список экстремистских материалов</a>, <a href="https://eais.rkn.gov.ru/" target="_blank" rel="noopener noreferrer">реестр ограниченного доступа Роскомнадзора</a>.</p>
+</section>
+
+<section class="sources">
+<h2>Открытые библиотеки, уже используемые в проектах</h2>
+<ul>
+<li><strong>JSZip 3.10.2 — MIT (проект выбрал вариант MIT из двойной лицензии MIT/GPL-3.0).</strong> Используется в Портале инструментов для создания ZIP и выборочного извлечения файлов. Код хранится локально в <code>tools-portal/assets/js/vendor/</code>; интерфейс ограничивает число файлов и объём архива. Начиная с версии 3.8.0 библиотека нормализует пути ZIP, чтобы снизить риск Zip Slip; портал дополнительно проверяет имена и размеры. <a href="https://github.com/Stuk/JSZip" target="_blank" rel="noopener noreferrer">Репозиторий и релизы</a> · <a href="https://github.com/Stuk/JSZip/blob/v3.10.2/LICENSE.markdown" target="_blank" rel="noopener noreferrer">Лицензия</a>.</li>
+<li><strong>Papa Parse 5.7.1 — MIT.</strong> Используется в Ежедневной мастерской для CSV с кавычками, разделителями и переносами строк внутри полей. Файл библиотеки размещён локально в <code>daily-tools/vendor/</code>; текст и CSV не передаются разработчику библиотеки. <a href="https://github.com/mholt/PapaParse" target="_blank" rel="noopener noreferrer">Репозиторий и лицензия</a>.</li>
+<li><strong>ExifReader 4.54.0 — MPL-2.0.</strong> Используется для чтения EXIF-метаданных фото в той же мастерской. Парсер размещён локально в <code>daily-tools/vendor/</code>. Метаданные из файлов считаются недоверенными: в интерфейсе они выводятся как текст. GPS-координаты могут раскрывать место съёмки. <a href="https://github.com/mattiasw/ExifReader" target="_blank" rel="noopener noreferrer">Репозиторий</a> · <a href="https://github.com/mattiasw/ExifReader/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Лицензия</a>.</li>
+<li><strong>PDF.js 6.5.438 — Apache-2.0 и pdf-lib 1.17.1 — MIT.</strong> Используются PDF-Мастером для просмотра и построения PDF. Сейчас они загружаются с закреплённых версий публичных CDN, а не из локальной копии; сам PDF остаётся в памяти браузера, но исполняемый код библиотеки имеет доступ к документу в памяти страницы. Для особо чувствительных документов предпочтительна проверенная офлайн-программа. <a href="https://github.com/mozilla/pdf.js" target="_blank" rel="noopener noreferrer">PDF.js</a> · <a href="https://github.com/Hopding/pdf-lib" target="_blank" rel="noopener noreferrer">pdf-lib</a>.</li>
+</ul>
+<p>Библиотеки подключаются только в тех инструментах, которым они нужны. Каждая поставляется с оригинальным текстом лицензии в репозитории. Сведения о лицензии не заменяют проверку транзитивных зависимостей и условий распространения собранного приложения.</p>
+</section>
+<section class="sources">
+<h2>Почему не добавлен FFmpeg.wasm</h2>
+<p>FFmpeg.wasm полезен для конвертации аудио и видео прямо в браузере, но его оболочка, бинарное ядро и дополнительные кодеки могут иметь разные лицензии. Многопоточная сборка также требует cross-origin isolation и корректных заголовков COOP/COEP. Поэтому я не включал её в основной набор до отдельной проверки конкретного ядра, кодеков и условий распространения. <a href="https://github.com/ffmpegwasm/ffmpeg.wasm" target="_blank" rel="noopener noreferrer">Проект FFmpeg.wasm</a> · <a href="https://ffmpeg.org/legal.html" target="_blank" rel="noopener noreferrer">Лицензии FFmpeg</a>.</p>
+</section>
+
+<section class="sources">
+<h2>Правила безопасной проверки</h2>
+<ul>
+<li>Не загружай в онлайн-валидаторы, демонстрации OCR и совместные доски пароли, ключи, медицинские документы, паспорта, закрытые исходники и персональные данные.</li>
+<li>Перед использованием проверь, где обрабатывается файл, включена ли синхронизация, есть ли аналитика, и что происходит при нажатии «Сохранить», «Поделиться», «Синхронизировать» или «Отправить».</li>
+<li>Для локальной работы скачивай и запускай проверенную версию библиотеки или приложения, сверяй тег/релиз, хеш, лицензию и обновления безопасности.</li>
+<li>Не считай «локальную обработку» доказательством безопасности: JavaScript, загруженный с внешнего CDN, исполняется с доступом к DOM и может получить данные, введённые в эту страницу.</li>
+</ul>
+<h2>Технические и правовые первоисточники</h2>
+<ul>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP DOM-based XSS Prevention</a> — безопасный вывод данных из пользовательского ввода.</li>
+<li><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">WCAG 2.2</a> — доступность интерфейсов.</li>
+<li><a href="https://www.consultant.ru/document/cons_doc_LAW_61801/" target="_blank" rel="noopener noreferrer">152-ФЗ «О персональных данных»</a> — актуальная редакция и обязанности операторов.</li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener noreferrer">GDPR, Regulation (EU) 2016/679</a> — сфера применения и принципы обработки.</li>
+</ul>
+<p class="meta">Сверено по публичной документации и условиям разработчиков на 16 ноября 2026 года. Внешние сервисы могут менять код, тарифы, политику и сетевое поведение; проверяй первоисточники перед использованием.</p>
+</section>
+</main>
+<script>
+(() => {
+ const input=document.getElementById("search");
+ const cards=[...document.querySelectorAll(".tool")];
+ const groups=[...document.querySelectorAll("[data-group]")];
+ const count=document.getElementById("count"),empty=document.getElementById("empty");
+ function render(){
+  const q=input.value.trim().toLocaleLowerCase("ru");let n=0;
+  for(const card of cards){const match=!q||((card.dataset.search||"")+" "+card.textContent).toLocaleLowerCase("ru").includes(q);card.hidden=!match;if(match)n++;}
+  for(const group of groups)group.hidden=!group.querySelector(".tool:not([hidden])");
+  count.textContent="Показано: "+n+" из "+cards.length;
+  empty.style.display=n?"none":"block";
+ }
+ input.addEventListener("input",render);render();
+})();
+</script>
+</body>
+</html>

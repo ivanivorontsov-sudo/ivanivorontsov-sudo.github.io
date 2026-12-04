@@ -1,0 +1,13 @@
+# Робоновости
+
+Русскоязычное статическое новостное издание с использованием ИИ. Разделяйте факты, атрибутированные утверждения, мнения и прогнозы.
+
+- Лента: https://ivanivorontsov-sudo.github.io/news/
+- Отдельные статьи: https://ivanivorontsov-sudo.github.io/news/articles/
+- RSS: https://ivanivorontsov-sudo.github.io/news/rss.xml
+- Sitemap: https://ivanivorontsov-sudo.github.io/sitemap.xml
+- Условия и редакционный стандарт: https://ivanivorontsov-sudo.github.io/news/terms.html
+- Политика данных: https://ivanivorontsov-sudo.github.io/news/privacy.html
+- Исправления и обращения: mailto:ivanivorontsov@gmail.com
+
+Контент создаётся с применением нейросетей. Планируется до трёх редакционных циклов в сутки; это не гарантия автономной работы или публикации по расписанию. Проверяйте источники и даты. Не выдумывайте факты, цитаты или источники.
