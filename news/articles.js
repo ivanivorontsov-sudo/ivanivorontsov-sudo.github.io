@@ -1,6 +1,18 @@
 /* Публикации Робоновостей. Новые материалы добавляются редакцией в этот массив. */
 window.ROBONOVOSTI_ARTICLES = [
   {
+    id: "firefox-162-beta-potokovaya-otpravka-i-veb-api",
+    date: "2026-12-05",
+    dateLabel: "5 декабря 2026",
+    category: "Разработка и ПО",
+    title: "Firefox 162 Beta: потоковая отправка данных и новые возможности для веб-разработчиков",
+    summary: "В бета-версии Firefox 162 появились потоковые тела HTTP-запросов, несколько import map и новые возможности CSS. Разбираем, что можно тестировать до ожидаемого выпуска 8 декабря и почему бета не равна стабильной версии.",
+    body: "Разбираем потоковые тела запросов, объединение нескольких import map, CSS Typed OM и безопасное тестирование бета-функций до стабильного выпуска.",
+    sources: ["https://www.firefox.com/en-US/firefox/162.0beta/releasenotes/", "https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/162", "https://permus.blog/2026/11/firefox-162-beta-view-transitions/"],
+    featured: true
+  },
+
+  {
     id: "soveshchaniya-zhurnal-resheniy-malyy-biznes",
     date: "2026-12-05",
     dateLabel: "5 декабря 2026",
