@@ -40,7 +40,7 @@ window.ROBONOVOSTI_ARTICLES = [
     "summary": "Опрос взрослых в России назвал быструю разрядку одной из самых частых жалоб на смартфоны. Разбираем, что подтверждают исследования, как отделить износ батареи от фоновой нагрузки и каких инструментов диагностики не хватает.",
     "body": "Опрос взрослых в России назвал быструю разрядку одной из самых частых жалоб на смартфоны. Разбираем, что подтверждают исследования, как отделить износ батареи от фоновой нагрузки и каких инструментов диагностики не хватает.",
     "sources": [
-      "https://www.cnews.ru/news/line/2025-06-26_rossiyane_nazvali_samye_chastye",
+      "https://hi-tech.mail.ru/news/150949-rossiyane-boyatsya-razryazhennogo-smartfona-bolshe-nehvatki-deneg/",
       "https://services.google.com/fh/files/misc/mobile_device_security_scorecard_2025.pdf?pubDate=20260826#page=18",
       "https://developer.android.com/topic/performance/background-optimization"
     ],
