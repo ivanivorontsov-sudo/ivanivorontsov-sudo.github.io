@@ -9,7 +9,7 @@ window.ROBONOVOSTI_ARTICLES = [
     "summary": "МЧД — не просто XML-файл, а часть контроля доступа к электронным действиям компании. Разбираем выдачу, проверку, изменение ролей, отзыв и внутренний реестр полномочий.",
     "body": "МЧД — не просто XML-файл, а часть контроля доступа к электронным действиям компании. Разбираем выдачу, проверку, изменение ролей, отзыв и внутренний реестр полномочий.",
     "sources": [
-      "https://www.nalog.gov.ru/rn78/news/activities_fts/16637893/",
+      "https://service.nalog.ru/dovel/",
       "https://www.consultant.ru/document/cons_doc_LAW_112701/e051fd84282463756121b8992b8fa4df155f2886/",
       "https://www.consultant.ru/document/cons_doc_LAW_112701/4e9a53e2ea407998d03c02d52bba20fd6237a714/"
     ],
@@ -41,7 +41,7 @@ window.ROBONOVOSTI_ARTICLES = [
     "body": "Опрос взрослых в России назвал быструю разрядку одной из самых частых жалоб на смартфоны. Разбираем, что подтверждают исследования, как отделить износ батареи от фоновой нагрузки и каких инструментов диагностики не хватает.",
     "sources": [
       "https://hi-tech.mail.ru/news/150949-rossiyane-boyatsya-razryazhennogo-smartfona-bolshe-nehvatki-deneg/",
-      "https://services.google.com/fh/files/misc/mobile_device_security_scorecard_2025.pdf?pubDate=20260826#page=18",
+      "https://omdia.tech.informa.com/om143090/mobile-device-security-scorecard--2025-report","https://services.google.com/fh/files/misc/mobile_device_security_scorecard_2025.pdf?pubDate=20260826#page=18",
       "https://developer.android.com/topic/performance/background-optimization"
     ],
     "featured": true
