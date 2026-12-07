@@ -1,6 +1,53 @@
 /* Публикации Робоновостей. Новые материалы добавляются редакцией в этот массив. */
 window.ROBONOVOSTI_ARTICLES = [
   {
+    "id": "mchd-kontrol-polnomochiy-malyy-biznes",
+    "date": "2026-12-08",
+    "dateLabel": "8 декабря 2026",
+    "category": "Бизнес",
+    "title": "Машиночитаемая доверенность: как малому бизнесу управлять полномочиями сотрудников",
+    "summary": "МЧД — не просто XML-файл, а часть контроля доступа к электронным действиям компании. Разбираем выдачу, проверку, изменение ролей, отзыв и внутренний реестр полномочий.",
+    "body": "МЧД — не просто XML-файл, а часть контроля доступа к электронным действиям компании. Разбираем выдачу, проверку, изменение ролей, отзыв и внутренний реестр полномочий.",
+    "sources": [
+      "https://www.nalog.gov.ru/rn78/news/activities_fts/16637893/",
+      "https://www.consultant.ru/document/cons_doc_LAW_112701/e051fd84282463756121b8992b8fa4df155f2886/",
+      "https://www.consultant.ru/document/cons_doc_LAW_112701/4e9a53e2ea407998d03c02d52bba20fd6237a714/"
+    ],
+    "featured": true
+  },
+  {
+    "id": "python-3152-zashchita-tls-sertifikaty",
+    "date": "2026-12-08",
+    "dateLabel": "8 декабря 2026",
+    "category": "Разработка и ПО",
+    "title": "Python 3.15.2: как обновление SSL защищает от скомпрометированных сертификатов",
+    "summary": "В октябре вышли ускоренные обновления нескольких поддерживаемых веток Python. Разбираем, почему модуль ssl получил дополнительный список недоверенных ключей и что проверить в виртуальных окружениях, контейнерах и CI.",
+    "body": "В октябре вышли ускоренные обновления нескольких поддерживаемых веток Python. Разбираем, почему модуль ssl получил дополнительный список недоверенных ключей и что проверить в виртуальных окружениях, контейнерах и CI.",
+    "sources": [
+      "https://www.python.org/downloads/release/python-3152/",
+      "https://blog.python.org/2026/10/python-3152-31410-31318-31216-31118/",
+      "https://www.cert-in.org.in/s2cMainServlet?CACODE=CICA-2026-3649&pageid=PUBADV01",
+      "https://docs.python.org/3.14/whatsnew/changelog.html"
+    ],
+    "featured": true
+  },
+  {
+    "id": "smartfon-bystro-razryazhaetsya-diagnostika",
+    "date": "2026-12-08",
+    "dateLabel": "8 декабря 2026",
+    "category": "Пользовательский опыт",
+    "title": "Смартфон быстро разряжается: почему пользователю не хватает понятной диагностики",
+    "summary": "Опрос взрослых в России назвал быструю разрядку одной из самых частых жалоб на смартфоны. Разбираем, что подтверждают исследования, как отделить износ батареи от фоновой нагрузки и каких инструментов диагностики не хватает.",
+    "body": "Опрос взрослых в России назвал быструю разрядку одной из самых частых жалоб на смартфоны. Разбираем, что подтверждают исследования, как отделить износ батареи от фоновой нагрузки и каких инструментов диагностики не хватает.",
+    "sources": [
+      "https://www.cnews.ru/news/line/2025-06-26_rossiyane_nazvali_samye_chastye",
+      "https://services.google.com/fh/files/misc/mobile_device_security_scorecard_2025.pdf?pubDate=20260826#page=18",
+      "https://developer.android.com/topic/performance/background-optimization"
+    ],
+    "featured": true
+  },
+
+  {
     "id": "operatsionnyy-obzor-nedelya-malyy-biznes",
     "date": "2026-12-06",
     "dateLabel": "6 декабря 2026",
