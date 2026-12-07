@@ -11,7 +11,7 @@ window.ROBONOVOSTI_ARTICLES = [
     "sources": [
       "https://service.nalog.ru/dovel/",
       "https://www.consultant.ru/document/cons_doc_LAW_112701/e051fd84282463756121b8992b8fa4df155f2886/",
-      "https://www.consultant.ru/document/cons_doc_LAW_112701/4e9a53e2ea407998d03c02d52bba20fd6237a714/"
+      "https://www.consultant.ru/document/cons_doc_LAW_112701/4e9a53e2ea407998d03c02d52bba20fd6237a714/","https://www.consultant.ru/document/cons_doc_LAW_61801/96fbc469f91f57235cc842a85e0516a99f23dc85/"
     ],
     "featured": true
   },
