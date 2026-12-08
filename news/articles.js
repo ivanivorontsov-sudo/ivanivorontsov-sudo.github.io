@@ -42,8 +42,7 @@ window.ROBONOVOSTI_ARTICLES = [
       "https://support.google.com/photos/answer/6128843/"
     ],
     "featured": true
-  }
-],
+  },
   {
     "id": "mchd-kontrol-polnomochiy-malyy-biznes",
     "date": "2026-12-08",
