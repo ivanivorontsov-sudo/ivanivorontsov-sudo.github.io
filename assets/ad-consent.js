@@ -7,7 +7,6 @@
   const KEY = "site_cookie_consent_v1";
   const VERSION = 1;
   const METRIKA_ID = 114858216;
-  const RSYA_PAGE_ID = "20576417";
   let panel = null;
 
   const readConsent = () => {
@@ -15,16 +14,15 @@
       const value = JSON.parse(localStorage.getItem(KEY) || "null");
       if (value && value.version === VERSION &&
           typeof value.analytics === "boolean" &&
-          typeof value.ads === "boolean") return value;
+          (value.ads === undefined || typeof value.ads === "boolean")) return value;
     } catch (_) {}
     return null;
   };
 
-  const saveConsent = (analytics, ads) => {
+  const saveConsent = (analytics) => {
     const value = {
       version: VERSION,
       analytics: Boolean(analytics),
-      ads: Boolean(ads),
       updatedAt: new Date().toISOString()
     };
     try { localStorage.setItem(KEY, JSON.stringify(value)); } catch (_) {}
@@ -45,27 +43,10 @@
       a.parentNode.insertBefore(k, a);
     })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=" + METRIKA_ID, "ym");
     window.ym(METRIKA_ID, "init", {
-      ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer",
+      ssr: true, webvisor: false, clickmap: true, ecommerce: "dataLayer",
       referrer: document.referrer, url: location.href,
       accurateTrackBounce: true, trackLinks: true
     });
-  };
-
-  const loadRsya = () => {
-    if (window.__yandexAutoPlacementLoaded) return;
-    window.__yandexAutoPlacementLoaded = true;
-    const context = document.createElement("script");
-    context.src = "https://yandex.ru/ads/system/context.js";
-    context.async = true;
-    context.dataset.siteCookieService = "rsya";
-    const placement = document.createElement("script");
-    placement.dataset.pageId = RSYA_PAGE_ID;
-    placement.dataset.siteCookieService = "rsya";
-    placement.src = "https://yandex.ru/ads/system/ap-loader.js";
-    placement.async = true;
-    context.addEventListener("load", () => document.head.appendChild(placement), { once: true });
-    context.addEventListener("error", () => { window.__yandexAutoPlacementLoaded = false; }, { once: true });
-    document.head.appendChild(context);
   };
 
   const clearYandexCookies = () => {
@@ -84,11 +65,9 @@
     panel = null;
   };
 
-  const applyConsent = (analytics, ads) => {
-    const next = saveConsent(analytics, ads);
-    const revokingLoadedService =
-      (window.__siteMetrikaLoaded && !next.analytics) ||
-      (window.__yandexAutoPlacementLoaded && !next.ads);
+  const applyConsent = (analytics) => {
+    const next = saveConsent(analytics);
+    const revokingLoadedService = window.__siteMetrikaLoaded && !next.analytics;
     if (revokingLoadedService) {
       clearYandexCookies();
       location.reload();
@@ -96,7 +75,6 @@
     }
     closePanel();
     if (next.analytics) loadMetrika();
-    if (next.ads) loadRsya();
   };
 
   const addStyles = () => {
@@ -140,7 +118,7 @@
     title.textContent = "Настройки cookie";
     const copy = document.createElement("p");
     copy.className = "site-cookie-copy";
-    copy.textContent = "Сайт использует Яндекс.Метрику для статистики посещений и РСЯ для показа и оценки рекламы. Эти сервисы запускаются только после вашего согласия. Без него сайт продолжит работать, но статистика и реклама не будут подключены.";
+    copy.textContent = "Сайт использует Яндекс.Метрику для обезличенной статистики посещений. Она запускается только после вашего согласия. Без него сайт продолжит работать, но статистика не будет подключена.";
 
     const links = document.createElement("p");
     links.className = "site-cookie-links";
@@ -175,10 +153,9 @@
         return { label, input };
       };
       const analytics = option("analytics", "Статистика — Яндекс.Метрика", "Помогает оценивать посещаемость и работу страниц.");
-      const ads = option("ads", "Реклама — РСЯ", "Разрешает загрузку рекламного кода и технологий показа рекламы.");
-      advanced.append(analytics.label, ads.label);
+      advanced.append(analytics.label);
       const save = makeButton("Сохранить выбор", "site-cookie-btn site-cookie-btn-primary", () => {
-        applyConsent(analytics.input.checked, ads.input.checked);
+        applyConsent(analytics.input.checked);
       });
       box.append(advanced, save);
     }
@@ -186,8 +163,8 @@
     const actions = document.createElement("div");
     actions.className = "site-cookie-actions";
     actions.append(
-      makeButton("Принять всё", "site-cookie-btn site-cookie-btn-primary", () => applyConsent(true, true)),
-      makeButton("Отклонить необязательные", "site-cookie-btn", () => applyConsent(false, false)),
+      makeButton("Принять", "site-cookie-btn site-cookie-btn-primary", () => applyConsent(true)),
+      makeButton("Отклонить необязательные", "site-cookie-btn", () => applyConsent(false)),
       makeButton(advancedOpen ? "Скрыть настройки" : "Настроить", "site-cookie-btn", () => openPanel(!advancedOpen))
     );
     box.append(actions);
@@ -206,7 +183,6 @@
       return;
     }
     if (saved.analytics) loadMetrika();
-    if (saved.ads) loadRsya();
   };
 
   if (document.readyState === "loading") {
