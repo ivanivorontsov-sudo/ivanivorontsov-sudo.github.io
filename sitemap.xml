@@ -297,7 +297,7 @@
     <loc>https://ivanivorontsov-sudo.github.io/kniga/</loc>
     <lastmod>2026-11-28</lastmod>
   </url>
-  <url><loc>https://ivanivorontsov-sudo.github.io/news/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ivanivorontsov-sudo.github.io/news/</loc><lastmod>2026-12-11</lastmod></url>
   <url>
     <loc>https://ivanivorontsov-sudo.github.io/news/articles/operatsionnyy-obzor-nedelya-malyy-biznes/</loc>
     <lastmod>2026-12-06</lastmod>
@@ -362,4 +362,16 @@
 <url><loc>https://ivanivorontsov-sudo.github.io/news/articles/adaptatsiya-novogo-sotrudnika-30-dney/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://ivanivorontsov-sudo.github.io/news/articles/sumo-1-29-0-simulyatsiya-dvizheniya/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://ivanivorontsov-sudo.github.io/news/articles/mobilnye-prilozheniya-dostupnost-skrinrider/</loc><lastmod>2026-12-10</lastmod></url>
+  <url>
+    <loc>https://ivanivorontsov-sudo.github.io/news/articles/dogovor-s-tsifrovoy-platformoy-proverka-usloviy-2026/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://ivanivorontsov-sudo.github.io/news/articles/neovim-0-13-multikursor-async-izmeneniya-konfiguratsii/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://ivanivorontsov-sudo.github.io/news/articles/posle-knopki-kupit-chto-dolzhno-ostatsya-online-zakaz/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
 </urlset>

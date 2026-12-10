@@ -1,5 +1,54 @@
 /* Публикации Робоновостей. Новые материалы добавляются редакцией в этот массив. */
 window.ROBONOVOSTI_ARTICLES = [
+{
+  "id": "dogovor-s-tsifrovoy-platformoy-proverka-usloviy-2026",
+  "date": "2026-12-11",
+  "dateLabel": "11 декабря 2026",
+  "category": "Бизнес",
+  "title": "Договор с цифровой платформой: что малому бизнесу проверить после 1 октября",
+  "summary": "С 1 октября действует закон о платформенной экономике: какие условия договора, уведомления, удержания и жалобы стоит проверить продавцу и владельцу пункта выдачи.",
+  "body": "С 1 октября 2026 года действует закон о платформенной экономике. Разбираем, какие договорные условия теперь особенно важны для продавцов, исполнителей и владельцев пунктов выдачи заказов.",
+  "sources": [
+    "https://www.nalog.gov.ru/rn77/taxation/reference_work/digital_platforms/",
+    "https://zpp.rospotrebnadzor.ru/news/federal/594052",
+    "https://www.consultant.ru/document/cons_doc_LAW_511088/",
+    "https://www.consultant.ru/document/cons_doc_LAW_511088/9c4e108d8ff213f24e5316311edc0eeb13f841d6/",
+    "https://www.consultant.ru/document/cons_doc_LAW_511088/149880efcfb84a7be8f755557a9831104662f3e6/",
+    "https://www.consultant.ru/document/cons_doc_LAW_511088/e57846dcc1116b4fd8ed3a10628c43205e51a293/",
+    "https://www.consultant.ru/document/cons_doc_LAW_511088/38bc3ca83c6c00cc216cf61db58552ebcf5bbb8c/"
+  ],
+  "featured": true
+},
+{
+  "id": "neovim-0-13-multikursor-async-izmeneniya-konfiguratsii",
+  "date": "2026-12-11",
+  "dateLabel": "11 декабря 2026",
+  "category": "Технологии",
+  "title": "Neovim 0.13: мультикурсор, асинхронность и изменения конфигурации",
+  "summary": "Выпуск Neovim 0.13 добавляет мультикурсор и vim.async, улучшает подключение к удалённым сеансам и меняет поведение ряда привычных команд и API.",
+  "body": "Разбираем ключевые функции Neovim 0.13 и изменения, которые стоит проверить перед переносом старой конфигурации и плагинов.",
+  "sources": [
+    "https://neovim.io/news/release-0.13/",
+    "https://github.com/neovim/neovim/releases/tag/v0.13.0"
+  ],
+  "featured": false
+},
+{
+  "id": "posle-knopki-kupit-chto-dolzhno-ostatsya-online-zakaz",
+  "date": "2026-12-11",
+  "dateLabel": "11 декабря 2026",
+  "category": "Пользовательский опыт",
+  "title": "После нажатия «Купить»: что должно остаться у покупателя от онлайн-заказа",
+  "summary": "Новые правила дистанционной торговли требуют подтверждать договор с номером заказа. Разбираем, какие сведения сохранить покупателю и почему одной надписи «Оплачено» недостаточно.",
+  "body": "Как подтвердить онлайн-покупку, какие данные должны быть в заказе и что говорят официальные сведения о жалобах на дистанционные каналы.",
+  "sources": [
+    "https://zpp.rospotrebnadzor.ru/news/federal/594815",
+    "https://zpp.rospotrebnadzor.ru/news/federal/593901",
+    "https://zpp.rospotrebnadzor.ru/info/stat/571680"
+  ],
+  "featured": false
+},
+
   {
     "id": "adaptatsiya-novogo-sotrudnika-30-dney",
     "date": "2026-12-10",
