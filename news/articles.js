@@ -6,14 +6,13 @@ window.ROBONOVOSTI_ARTICLES = [
   "dateLabel": "12 декабря 2026",
   "category": "Бизнес",
   "title": "Электронные акты и накладные: что изменилось с 1 января 2026 года",
-  "summary": "С 1 января 2026 года прекратили действовать два старых формата электронных отгрузочных документов. Разбираем, где нужен УПД, а где по-прежнему допустимы бумажные и неформализованные документы.",
+  "summary": "С начала 2026 года прекратили действовать два старых формата электронных отгрузочных документов. Разбираем, где нужен УПД, а где по-прежнему допустимы бумажные и неформализованные документы.",
   "body": "С 1 января 2026 года прекратили действовать два старых формата электронных отгрузочных документов. Разбираем, где нужен УПД, а где по-прежнему допустимы бумажные и неформализованные документы.",
   "sources": [
-    "https://www.nalog.gov.ru/rn77/news/activities_fts/16543959/",
     "https://www.nalog.gov.ru/rn77/news/activities_fts/16536556/",
     "https://www.nalog.gov.ru/rn23/news/tax_doc_news/16562661/",
-    "https://www.consultant.ru/document/cons_doc_LAW_122855/b24121ba7152f33673608559f2ca844ef5b6a74c/",
-    "https://www.nalog.gov.ru/rn77/related_activities/el_doc/el_bus_entities/14414412/"
+    "https://www.nalog.gov.ru/rn77/related_activities/el_doc/el_bus_entities/approved_formats/",
+    "https://www.consultant.ru/document/cons_doc_LAW_122855/b24121ba7152f33673608559f2ca844ef5b6a74c/"
   ],
   "featured": true
 },
