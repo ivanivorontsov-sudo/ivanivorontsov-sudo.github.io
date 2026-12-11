@@ -43,7 +43,7 @@
       a.parentNode.insertBefore(k, a);
     })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=" + METRIKA_ID, "ym");
     window.ym(METRIKA_ID, "init", {
-      ssr: true, webvisor: false, clickmap: true, ecommerce: "dataLayer",
+      ssr: true, webvisor: false, clickmap: false, ecommerce: false,
       referrer: document.referrer, url: location.href,
       accurateTrackBounce: true, trackLinks: true
     });
@@ -118,7 +118,7 @@
     title.textContent = "Настройки cookie";
     const copy = document.createElement("p");
     copy.className = "site-cookie-copy";
-    copy.textContent = "Сайт использует Яндекс.Метрику для обезличенной статистики посещений. Она запускается только после вашего согласия. Без него сайт продолжит работать, но статистика не будет подключена.";
+    copy.textContent = "Сайт использует Яндекс.Метрику для статистики посещений. Счётчик загружается только после вашего согласия. Вебвизор (запись сессий), карта кликов и электронная коммерция отключены. Без согласия сайт продолжит работать, но статистика не будет подключена.";
 
     const links = document.createElement("p");
     links.className = "site-cookie-links";
