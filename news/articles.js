@@ -1,6 +1,54 @@
 /* Публикации Робоновостей. Новые материалы добавляются редакцией в этот массив. */
 window.ROBONOVOSTI_ARTICLES = [
   {
+    "id": "platformennaya-zanyatost-otdelnyy-zakaz-shtatnaya-rabota",
+    "date": "2026-12-14",
+    "dateLabel": "14 декабря 2026",
+    "category": "Бизнес",
+    "title": "Платформенная занятость: где заканчивается отдельный заказ и начинается штатная работа",
+    "summary": "С 1 октября 2026 года действует глава 3 закона о платформенной экономике. Разбираем, кому адресованы новые правила, почему 60 часов — не универсальное разрешение и как бизнесу оформлять отдельные заказы.",
+    "body": "С 1 октября 2026 года действует глава 3 закона о платформенной экономике. Разбираем, кому адресованы новые правила, почему 60 часов — не универсальное разрешение и как бизнесу оформлять отдельные заказы.",
+    "sources": [
+      "https://publication.pravo.gov.ru/document/0001202507310020",
+      "https://publication.pravo.gov.ru/document/0001202606240002",
+      "https://storage.consultant.ru/ondb/attachments/202612/10/iddoc_311755_idnews_76181_Rekomendatsii_smV.pdf",
+      "https://mintrud.gov.ru/labour/131",
+      "https://mintrud.gov.ru/labour/129"
+    ],
+    "featured": true
+  },
+  {
+    "id": "windows-11-pyatiznachnye-revizii-sborki-skripty",
+    "date": "2026-12-14",
+    "dateLabel": "14 декабря 2026",
+    "category": "Технологии",
+    "title": "Windows 11 перешла на пятизначные номера сборок: что проверить в корпоративных скриптах",
+    "summary": "В декабрьском обновлении Windows 11 номера ревизий сборки для нескольких версий стали пятизначными. Microsoft предупреждает, что фильтры, политики соответствия и скрипты с пределом в четыре цифры могут работать неправильно.",
+    "body": "В декабрьском обновлении Windows 11 номера ревизий сборки для нескольких версий стали пятизначными. Microsoft предупреждает, что фильтры, политики соответствия и скрипты с пределом в четыре цифры могут работать неправильно.",
+    "sources": [
+      "https://learn.microsoft.com/en-us/windows/release-health/windows-message-center",
+      "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+      "https://support.microsoft.com/fr-fr/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update"
+    ],
+    "featured": false
+  },
+  {
+    "id": "pixel-shtorka-uvedomleniy-ne-reagiruet-na-kasaniya",
+    "date": "2026-12-14",
+    "dateLabel": "14 декабря 2026",
+    "category": "Пользовательский опыт",
+    "title": "Шторка уведомлений открывается, но не реагирует на касания: что исправляет декабрьское обновление Pixel",
+    "summary": "В декабре владельцы Pixel сообщали о шторке уведомлений и быстрых настройках, которые открываются, но не реагируют на нажатия. Google включила исправление в декабрьское обновление, однако развёртывание идёт поэтапно.",
+    "body": "В декабре владельцы Pixel сообщали о шторке уведомлений и быстрых настройках, которые открываются, но не реагируют на нажатия. Google включила исправление в декабрьское обновление, однако развёртывание идёт поэтапно.",
+    "sources": [
+      "https://support.google.com/pixelphone/thread/479958812?hl=en",
+      "https://support.google.com/pixelphone/thread/479935295/swipe-down-menu-options-doesn-t-work?hl=en-gb",
+      "https://support.google.com/pixelphone/thread/480625129/notification-pull-down?hl=en-AU"
+    ],
+    "featured": false
+  },
+
+  {
     "id": "kadrovyy-edo-malyy-biznes-pravila-i-granitsy",
     "date": "2026-12-13",
     "dateLabel": "13 декабря 2026",
