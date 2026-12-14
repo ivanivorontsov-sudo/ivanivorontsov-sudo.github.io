@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AEFH v7.5 — копия оформления рукописи</title>
+  <title>AEFH v7.5 — Полная рукопись: 14 теорем, приложения A.4–A.5 и 23 теста</title>
   <meta name="description" content="Полная интерактивная рукопись AEFH v7.5: 14 теорем, технические леммы, доказательства, факторы II₁ и II∞, гравитация, Стандартная модель и симуляторы." />
   <meta name="author" content="Иван Воронцов" />
-  <meta name="robots" content="noindex,follow" />
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
   <link rel="canonical" href="https://ivanivorontsov-sudo.github.io/aefh/v7.5/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ru_RU" />
@@ -59,7 +59,7 @@
     .toc-title{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin:0 0 .65rem}
     .toc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.2rem}
     .toc li{min-width:0}
-    .toc a{display:block;text-decoration:none;color:var(--muted);padding:.32rem .55rem;border-radius:7px;border-left:2px solid transparent;transition:all .15s ease;line-height:1.35;overflow-wrap:break-word}
+    .toc a{display:block;text-decoration:none;color:var(--muted);padding:.32rem .55rem;border-radius:7px;border-left:2px solid transparent;transition:all .15s ease;line-height:1.35;overflow-wrap:anywhere}
     .toc a:hover,.toc a.active{color:var(--accent);background:var(--accent-soft);border-left-color:var(--accent);font-weight:600}
     main.paper{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2.75rem 3rem;box-shadow:var(--shadow);min-width:0;width:100%;overflow-wrap:anywhere}
     header.hero{border-bottom:2px solid var(--border);padding-bottom:1.75rem;margin-bottom:2rem}
@@ -94,18 +94,8 @@
     th{background:var(--surface-alt);font-weight:700;color:var(--text)}
     tr:last-child td{border-bottom:none}
     tr.highlight-row{background:var(--ok-soft)}
-    /* KaTeX needs nowrap. overflow-x:auto alone turns overflow-y into auto, so a
-       formula that fits still gets a scrollbar from a couple of pixels of
-       subscript or MathML. Hide that slack; scroll only a formula that is
-       actually wider than the column. */
-    .katex-display{display:block;width:100%;max-width:100%;margin:.85rem 0;padding:.2rem 0 .35rem;overflow:visible}
-    .katex-display>.katex{display:block;width:auto;max-width:100%;min-width:0;margin:0;white-space:nowrap;text-align:center}
-    .katex-display>.katex.katex-scroll{text-align:left}
-    .katex{display:inline-block;white-space:nowrap;max-width:100%;min-width:0;overflow:hidden;vertical-align:middle;text-indent:0}
-    .katex.katex-scroll{overflow-x:auto;overflow-y:hidden}
-    .katex,.katex *{overflow-wrap:normal;word-break:normal}
-    .katex .katex-mathml{position:absolute;width:1px;height:1px;min-width:0;overflow:hidden;clip:rect(1px,1px,1px,1px)}
-    .toc-meta{white-space:nowrap}
+    .katex-display{display:block;width:100%;overflow-x:auto;overflow-y:hidden;padding:.35rem 0;margin:.85rem 0;max-width:100%}
+    .katex{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;overflow-x:auto;vertical-align:middle}
     .lab-card{margin:1.6rem 0;padding:1.25rem 1.35rem;border:1px solid var(--border);border-radius:14px;background:var(--surface-alt);font-family:var(--font-sans);min-width:0;max-width:100%}
     .lab-title{font-weight:700;font-size:.98rem;margin:0 0 .35rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;min-width:0}
     .lab-title>span:first-child{min-width:0;overflow-wrap:anywhere}
@@ -155,9 +145,8 @@
       .proof-body{padding:.8rem}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-    .copy-note{margin:0;padding:.55rem 1.25rem;font-family:var(--font-sans);font-size:.84rem;line-height:1.45;background:var(--warn-soft);color:var(--text);border-bottom:1px solid var(--border)}
     @media print{
-      .topbar,aside.toc,#progress-bar,.no-print,.copy-note{display:none!important}
+      .topbar,aside.toc,#progress-bar,.no-print{display:none!important}
       .layout{display:block;max-width:100%;padding:0}
       main.paper{border:none;box-shadow:none;padding:0;overflow:visible}
       details.proof{break-inside:avoid}
@@ -176,7 +165,6 @@
   <nav class="topbar" aria-label="Панель управления">
     <div class="brand">
       <span>AEFH v7.5</span>
-      <span class="badge badge-warn">Копия оформления</span>
       <span class="badge badge-ok">CI: 23/23 + 6/6 RG</span>
       <span class="badge badge-accent">14 теорем · A.4–A.5</span>
     </div>
@@ -186,22 +174,21 @@
       <button class="btn" id="btn-print" type="button">Экспорт в PDF</button>
     </div>
   </nav>
-  <p class="copy-note">Копия страницы v7.5. Текст рукописи, формулы и доказательства не менялись — здесь только вёрстка: у формул, которые помещаются в строку, больше нет ползунка. <a href="/aefh/v7.5/">Исходная рукопись</a>.</p>
 
   <div class="layout">
     <aside class="toc" aria-label="Оглавление">
       <div class="toc-title">Навигация по трактату</div>
       <ul id="toc-list">
         <li><a href="#abstract">Аннотация и аксиомы</a></li>
-        <li><a href="#sec-stability">1. Устойчивость вакуума <span class="toc-meta">(Т. 1–3)</span></a></li>
-        <li><a href="#sec-dpi">2. Причинность и DPI <span class="toc-meta">(Т. 4)</span></a></li>
+        <li><a href="#sec-stability">1. Устойчивость вакуума (Т. 1–3)</a></li>
+        <li><a href="#sec-dpi">2. Причинность и DPI (Т. 4)</a></li>
         <li><a href="#proof-a4">Доказательное приложение A.4</a></li>
         <li><a href="#proof-a5">Доказательное приложение A.5</a></li>
-        <li><a href="#sec-ii-inf">3. Чёрные дыры: тип II∞ <span class="toc-meta">(Т. 14)</span></a></li>
-        <li><a href="#sec-gravity">4. Гравитация и DESI DR2 <span class="toc-meta">(Т. 5)</span></a></li>
-        <li><a href="#sec-ym">5. Калибровки и Янг—Миллс <span class="toc-meta">(Т. 6–8)</span></a></li>
-        <li><a href="#sec-higgs">6. Заряды, U(1) и Хиггс <span class="toc-meta">(Т. 9–11)</span></a></li>
-        <li><a href="#sec-fermions">7. Аномалии и фермионы <span class="toc-meta">(Т. 12–13)</span></a></li>
+        <li><a href="#sec-ii-inf">3. Чёрные дыры: тип II∞ (Т. 14)</a></li>
+        <li><a href="#sec-gravity">4. Гравитация и DESI DR2 (Т. 5)</a></li>
+        <li><a href="#sec-ym">5. Калибровки и Янг—Миллс (Т. 6–8)</a></li>
+        <li><a href="#sec-higgs">6. Заряды, U(1) и Хиггс (Т. 9–11)</a></li>
+        <li><a href="#sec-fermions">7. Аномалии и фермионы (Т. 12–13)</a></li>
         <li><a href="#sec-experiments">8. Пять мысленных экспериментов</a></li>
         <li><a href="#sec-map">9. Мастер-карта, CI и границы</a></li>
         <li><a href="#sec-refs">10. Библиография</a></li>
@@ -922,11 +909,6 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const containWideKatex = () => {
-        document.querySelectorAll("span.katex").forEach(el => {
-          el.classList.toggle("katex-scroll", el.scrollWidth - el.clientWidth > 4);
-        });
-      };
       const renderMath = () => {
         if (typeof renderMathInElement === "function") {
           renderMathInElement(document.body, {
@@ -938,7 +920,6 @@
             ],
             throwOnError: false
           });
-          containWideKatex();
         } else if (!window.__katexAttempts || window.__katexAttempts < 25) {
           window.__katexAttempts = (window.__katexAttempts || 0) + 1;
           window.setTimeout(renderMath, 100);
@@ -957,7 +938,6 @@
         tocLinks.forEach(a => a.classList.toggle("active", !!current && a.getAttribute("href") === "#" + current.id));
       };
       window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", containWideKatex);
       onScroll();
 
       const btnTheme = document.getElementById("btn-theme");
@@ -970,7 +950,6 @@
       });
 
       const proofNodes = Array.from(document.querySelectorAll("details.proof"));
-      proofNodes.forEach(node => node.addEventListener("toggle", containWideKatex));
       const btnProofs = document.getElementById("btn-proofs");
       let proofsOpen = false;
       btnProofs.addEventListener("click", () => {
