@@ -1,5 +1,54 @@
 /* Публикации Робоновостей. Новые материалы добавляются редакцией в этот массив. */
 window.ROBONOVOSTI_ARTICLES = [
+{
+  "id": "kkt-reestr-narushiteley-onlayn-torgovlya-2027",
+  "date": "2026-12-18",
+  "dateLabel": "18 декабря 2026",
+  "category": "Бизнес",
+  "title": "Кассовая дисциплина в 2027 году: три этапа новых правил для торговли",
+  "summary": "Федеральный закон № 357-ФЗ меняет последствия систематического неприменения онлайн-касс: с февраля появится реестр нарушителей, затем новые обязанности затронут организаторов массовой торговли и размещение предложений в интернете.",
+  "body": "Федеральный закон № 357-ФЗ меняет последствия систематического неприменения онлайн-касс: с февраля появится реестр нарушителей, затем новые обязанности затронут организаторов массовой торговли и размещение предложений в интернете.",
+  "sources": [
+    "https://publication.pravo.gov.ru/document/0001202611300036",
+    "https://www.nalog.gov.ru/rn77/news/activities_fts/16680514/",
+    "https://www.consultant.ru/document/cons_doc_LAW_550042/",
+    "https://www.interfax.ru/russia/1131022"
+  ],
+  "featured": true
+},
+{
+  "id": "php-861-pyat-vetok-obnovleniya-bezopasnosti-dekabr-2026",
+  "date": "2026-12-18",
+  "dateLabel": "18 декабря 2026",
+  "category": "Технологии",
+  "title": "PHP 17 декабря получил обновления безопасности сразу для пяти веток",
+  "summary": "Команда PHP выпустила 8.6.1, 8.5.14, 8.4.29, 8.3.38 и 8.2.37. В журнале изменений перечислены исправления безопасности в разных компонентах; обновление важно проверять не только по номеру языка, но и по способу сборки и эксплуатации.",
+  "body": "Команда PHP выпустила 8.6.1, 8.5.14, 8.4.29, 8.3.38 и 8.2.37. В журнале изменений перечислены исправления безопасности в разных компонентах; обновление важно проверять не только по номеру языка, но и по способу сборки и эксплуатации.",
+  "sources": [
+    "https://www.php.net/releases/?view=supported",
+    "https://www.php.net/releases/8_6_1.php",
+    "https://www.php.net/ChangeLog-8.php",
+    "https://hol.org/blog/php-december-2026-security-releases"
+  ],
+  "featured": false
+},
+{
+  "id": "windows-11-bluetooth-hfp-sboy-posle-dekabrskogo-obnovleniya",
+  "date": "2026-12-18",
+  "dateLabel": "18 декабря 2026",
+  "category": "Пользовательский опыт",
+  "title": "Bluetooth подключён, но звонки не работают: декабрьский сбой Windows 11",
+  "summary": "После декабрьского обновления Windows 11 некоторые устройства продолжали сопрягаться с телефоном, но теряли функцию hands-free-звонков. Microsoft признала проблему и выпустила внеплановые исправления 11 декабря 2026 года.",
+  "body": "После декабрьского обновления Windows 11 некоторые устройства продолжали сопрягаться с телефоном, но теряли функцию hands-free-звонков. Microsoft признала проблему и выпустила внеплановые исправления 11 декабря 2026 года.",
+  "sources": [
+    "https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5143899-windows-11-24h2-25h2-26h2-update",
+    "https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5143901-windows-11-26h1-update",
+    "https://learn.microsoft.com/windows/release-health/resolved-issues-windows-11-26h2",
+    "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates/"
+  ],
+  "featured": false
+},
+
   {
     "id": "platformennaya-zanyatost-otdelnyy-zakaz-shtatnaya-rabota",
     "date": "2026-12-14",
