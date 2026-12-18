@@ -33,7 +33,7 @@
       img.alt = "";
       div.appendChild(img);
       ns.appendChild(div);
-      document.body.insertBefore(ns, document.body.firstChild);
+      document.body.appendChild(ns);
     }
   };
 

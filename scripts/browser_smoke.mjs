@@ -26,6 +26,13 @@ function rel(file) { return path.relative(ROOT, file).split(path.sep).join("/");
 function fail(message) { errors.push(message); }
 
 walk(ROOT);
+// Service files are not published pages: the article template uses paths relative to news/articles/<slug>/,
+// and the Yandex verification file intentionally has no <title>.
+const serviceFiles = new Set(["news/ARTICLE-TEMPLATE.html"]);
+for (let i = htmlFiles.length - 1; i >= 0; i--) {
+  const r = rel(htmlFiles[i]);
+  if (serviceFiles.has(r) || /^yandex_[0-9a-f]+\.html$/.test(r)) htmlFiles.splice(i, 1);
+}
 htmlFiles.sort();
 if (!htmlFiles.length) throw new Error("No HTML pages found.");
 
@@ -565,7 +572,8 @@ await page.goto(BASE + "/legal.html", { waitUntil: "domcontentloaded" });
 const ownerCards = await page.locator("main .note").filter({ hasText: "Владелец сайта:" }).filter({ hasText: "заявления правообладателей" }).count();
 if (ownerCards !== 1) fail("legal.html: expected one owner/contact block, found " + ownerCards);
 const addressMentions = await page.locator("main").innerText();
-if ((addressMentions.match(/690089/g) || []).length !== 1) fail("legal.html: address should appear exactly once in the legal disclosure");
+// The public home address was intentionally removed from the legal page (commit 01cc4dd, 2026-12-11).
+if ((addressMentions.match(/690089/g) || []).length !== 0) fail("legal.html: public home address must not appear in the legal disclosure");
 
 await browser.close();
 console.log("Browser smoke: " + checked + "/" + htmlFiles.length + " HTML pages loaded.");
