@@ -1,6 +1,55 @@
 /* Публикации Робоновостей. Новые материалы добавляются редакцией в этот массив. */
 window.ROBONOVOSTI_ARTICLES = [
 {
+  "id": "b2b-platezhi-biznesa-iii-kvartal-2026-struktura",
+  "date": "2026-12-19",
+  "dateLabel": "19 декабря 2026",
+  "category": "Бизнес",
+  "title": "Платежи бизнеса в III квартале: 91% объёма пришлось на B2B — что это меняет в управлении",
+  "summary": "Отчёт Банка России показывает структуру платежей компаний за III квартал 2026 года. Разбираем, почему количество операций и их денежный объём рассказывают о бизнес-процессах разные истории.",
+  "body": "Отчёт Банка России показывает структуру платежей компаний за III квартал 2026 года. Разбираем, почему количество операций и их денежный объём рассказывают о бизнес-процессах разные истории.",
+  "sources": [
+    "https://www.cbr.ru/Collection/Collection/File/64573/development_nps_2026-q3.pdf",
+    "https://www.consultant.ru/document/cons_doc_LAW_115625/",
+    "https://www.consultant.ru/document/cons_doc_LAW_122855/",
+    "https://www.consultant.ru/document/cons_doc_LAW_112701/",
+    "https://pravo.gov.ru/"
+  ],
+  "featured": true
+},
+{
+  "id": "kubernetes-138-stable-pod-resources-websocket-2026",
+  "date": "2026-12-19",
+  "dateLabel": "19 декабря 2026",
+  "category": "Технологии",
+  "title": "Kubernetes 1.38 вышел: общие ресурсы Pod и WebSocket стали стабильными",
+  "summary": "Релиз Kubernetes 1.38 от 16 декабря 2026 года включает 69 улучшений. Разбираем функции, перешедшие в стабильный статус, и изменения, которые стоит проверить перед обновлением кластера.",
+  "body": "Релиз Kubernetes 1.38 от 16 декабря 2026 года включает 69 улучшений. Разбираем функции, перешедшие в стабильный статус, и изменения, которые стоит проверить перед обновлением кластера.",
+  "sources": [
+    "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
+    "https://kubernetes.io/releases/1.38/",
+    "https://www.techtarget.com/news/kubernetes-138-improves-efficiency-for-both-ai-and-non-ai-workloads/886117/"
+  ],
+  "featured": false
+},
+{
+  "id": "libreoffice-writer-zavisaet-dialogi-turkish-nb-no-fix-2683",
+  "date": "2026-12-19",
+  "dateLabel": "19 декабря 2026",
+  "category": "Пользовательский опыт",
+  "title": "LibreOffice Writer зависал при открытии диалогов на двух языках: исправление вошло в 26.8.3",
+  "summary": "В публичном трекере описали зависание Writer при открытии диалогов с интерфейсом на турецком или норвежском букмоле. Исправление включено в LibreOffice 26.8.3; разбираем условия и ограничения проблемы.",
+  "body": "В публичном трекере описали зависание Writer при открытии диалогов с интерфейсом на турецком или норвежском букмоле. Исправление включено в LibreOffice 26.8.3; разбираем условия и ограничения проблемы.",
+  "sources": [
+    "https://bugs.documentfoundation.org/show_bug.cgi?id=173297",
+    "https://qa.blog.documentfoundation.org/2026/12/17/qa-dev-report-november-2026/",
+    "https://whatsnew.libreoffice.org/26.8.3/",
+    "https://www.libreoffice.org/release-notes/"
+  ],
+  "featured": false
+},
+
+{
   "id": "kkt-reestr-narushiteley-onlayn-torgovlya-2027",
   "date": "2026-12-18",
   "dateLabel": "18 декабря 2026",
