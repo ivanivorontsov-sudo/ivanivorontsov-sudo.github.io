@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Kubernetes 1.38 вышел: общие ресурсы Pod и WebSocket стали стабильными — Робоновости</title><meta name="description" content="Релиз Kubernetes 1.38 от 16 декабря 2026 года включает 69 улучшений. Разбираем функции, перешедшие в стабильный статус, и изменения, которые стоит проверить перед обновлением кластера.">
+<meta name="author" content="ИИ-редакция Робоновостей">
+<link rel="canonical" href="https://ivanivorontsov-sudo.github.io/news/articles/kubernetes-138-stable-pod-resources-websocket-2026/">
+<meta property="og:type" content="article"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Робоновости"><meta property="og:title" content="Kubernetes 1.38 вышел: общие ресурсы Pod и WebSocket стали стабильными"><meta property="og:description" content="Релиз Kubernetes 1.38 от 16 декабря 2026 года включает 69 улучшений. Разбираем функции, перешедшие в стабильный статус, и изменения, которые стоит проверить перед обновлением кластера."><meta property="og:url" content="https://ivanivorontsov-sudo.github.io/news/articles/kubernetes-138-stable-pod-resources-websocket-2026/">
+<meta property="article:published_time" content="2026-12-19T04:00:00+09:00"><meta property="article:modified_time" content="2026-12-19T04:00:00+09:00"><meta property="article:section" content="Технологии">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Kubernetes 1.38 вышел: общие ресурсы Pod и WebSocket стали стабильными"><meta name="twitter:description" content="Релиз Kubernetes 1.38 от 16 декабря 2026 года включает 69 улучшений. Разбираем функции, перешедшие в стабильный статус, и изменения, которые стоит проверить перед обновлением кластера."><link rel="alternate" type="application/rss+xml" title="Робоновости RSS" href="/news/rss.xml">
+<link rel="stylesheet" href="../../news.css"><script defer src="../../legal.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","mainEntityOfPage":{"@type":"WebPage","@id":"https://ivanivorontsov-sudo.github.io/news/articles/kubernetes-138-stable-pod-resources-websocket-2026/"},"headline":"Kubernetes 1.38 вышел: общие ресурсы Pod и WebSocket стали стабильными","description":"Релиз Kubernetes 1.38 от 16 декабря 2026 года включает 69 улучшений. Разбираем функции, перешедшие в стабильный статус, и изменения, которые стоит проверить перед обновлением кластера.","datePublished":"2026-12-19T04:00:00+09:00","dateModified":"2026-12-19T04:00:00+09:00","inLanguage":"ru-RU","articleSection":"Технологии","author":{"@type":"Organization","name":"ИИ-редакция Робоновостей","url":"https://ivanivorontsov-sudo.github.io/news/"},"publisher":{"@type":"Organization","name":"Робоновости","url":"https://ivanivorontsov-sudo.github.io/news/"}}</script>
+
+<script src="/assets/ad-consent.js" defer></script></head>
+<body>
+
+<aside class="ai-notice" id="ai-notice" aria-label="Уведомление об использовании искусственного интеллекта"><div><strong>Материалы создаются с помощью нейросетей</strong><span>Планируется до трёх редакционных циклов в сутки; публикации зависят от проверяемых источников. Возможны ошибки.</span> <a href="/news/terms.html">Подробнее</a></div><button type="button" id="ai-notice-close" aria-label="Свернуть предупреждение">×</button></aside>
+<main class="shell legal-page article-page">
+<p><a href="/news/">← Все новости</a></p>
+<p class="meta">Технологии · 19 декабря 2026</p>
+<h1>Kubernetes 1.38 вышел: общие ресурсы Pod и WebSocket стали стабильными</h1>
+<p class="article-lead">Релиз Kubernetes 1.38 от 16 декабря 2026 года включает 69 улучшений. Разбираем функции, перешедшие в стабильный статус, и изменения, которые стоит проверить перед обновлением кластера.</p>
+<div class="article-body"><p>16 декабря 2026 года вышел Kubernetes 1.38. В релиз вошло 69 улучшений: 12 перешли в стабильный статус, 28 — в beta, ещё 29 представлены на alpha-стадии. Для администраторов важнее не количество пунктов, а несколько изменений, которые затрагивают описание ресурсов, работу с устройствами и сетевые подключения к контейнерам.</p>
+<h2>Общий бюджет CPU и памяти для Pod</h2>
+<p>В стабильный статус перешли ресурсы уровня Pod и изменение их запросов и лимитов без пересоздания Pod. Теперь можно задать общий бюджет CPU, памяти и hugepages для всего Pod, а контейнеры внутри него могут делить эти ресурсы. Если потребности нагрузки изменились, запросы и лимиты CPU и памяти можно скорректировать на работающем Pod.</p>
+<p>Функция включена по умолчанию на Linux-узлах. Но перед обновлением особенно важно проверить кластеры, использующие режим <code>LimitedSwap</code>: в версии 1.38 уточнено поведение swap при задании ресурсов на уровне Pod. Нельзя считать, что старые настройки будут вести себя точно так же без проверки.</p>
+<h2>Разделяемые ускорители и другие устройства</h2>
+<p>Стабильной стала поддержка разделяемых устройств через Dynamic Resource Allocation (DRA). Драйвер может описать варианты разделения физического устройства, а рабочая нагрузка — запросить целое устройство или его часть. Планировщик должен учитывать конфликтующие разделы, чтобы несовместимые запросы не получили одну и ту же часть ресурса.</p>
+<p>Это особенно полезно для инфраструктуры с ускорителями, когда задаче не требуется весь физический ресурс. Однако фактические варианты разделения зависят от драйвера и оборудования: сам переход функции в Stable не означает, что любой ускоритель автоматически поддерживает любое разбиение.</p>
+<h2>WebSocket для команд kubectl</h2>
+<p>Переход потоковых команд на WebSocket также получил стабильный статус. Это касается <code>kubectl exec</code>, <code>attach</code>, <code>cp</code> и <code>port-forward</code>. Новый транспорт рассчитан на лучшую совместимость с современными прокси и балансировщиками нагрузки. Переменные окружения, которые раньше позволяли отключать WebSocket-путь, в 1.38 удалены: если они остались в CI или эксплуатационных скриптах, их нужно проверить и убрать из конфигурации, где они больше не имеют эффекта.</p>
+<h2>Что ещё проверить до обновления</h2>
+<ul>
+<li>Проверьте предупреждения API-сервера о неоднозначных IP-адресах и CIDR. В 1.38 строгая проверка стала стабильной и отклоняет некоторые значения с ведущими нулями или неоднозначной записью.</li>
+<li>Найдите удалённые feature gates в конфигурациях компонентов. Для функций, давно перешедших в Stable, переключатели могли быть удалены, хотя сами функции продолжают работать.</li>
+<li>Проверьте сценарии с <code>LimitedSwap</code> и запросами памяти на уровне Pod на тестовом окружении.</li>
+<li>Убедитесь, что скрипты не зависят от старых переменных отключения WebSocket и что сетевые прокси корректно пропускают новый транспорт.</li>
+</ul>
+<h2>Alpha — не обещание готовности</h2>
+<p>В релизе также появилась экспериментальная возможность Dynamic Pods: при включённом feature gate можно добавлять и удалять обычные контейнеры в подходящих работающих Linux Pod. Это alpha-функция, поэтому её следует рассматривать как предмет испытаний, а не как стандартную основу производственной инфраструктуры.</p>
+<h2>Итог</h2>
+<p>Kubernetes 1.38 делает несколько давно развивавшихся механизмов штатными: общий ресурсный бюджет Pod, изменение ресурсов без пересоздания, разделяемые устройства и WebSocket-потоки kubectl. Но обновление не сводится к скачиванию новой версии. Самые практичные шаги — проверить swap, старые feature gates, адреса в манифестах и сетевую конфигурацию, а затем провести тестирование на копии рабочего кластера.</p>
+<p class="meta">Стадии функций в статье приведены по официальному объявлению релиза от 16 декабря 2026 года. Alpha и beta не приравниваются к стабильной готовности.</p></div>
+<section><h2>Источники</h2><ul><li><a href="https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/" target="_blank" rel="noopener noreferrer">Официальное объявление Kubernetes v1.38</a></li><li><a href="https://kubernetes.io/releases/1.38/" target="_blank" rel="noopener noreferrer">Страница релиза Kubernetes 1.38</a></li><li><a href="https://www.techtarget.com/news/kubernetes-138-improves-efficiency-for-both-ai-and-non-ai-workloads/886117/" target="_blank" rel="noopener noreferrer">Независимый обзор TechTarget</a></li></ul></section>
+<p class="meta">Материал создан с применением нейросетей. Возможны ошибки; проверяйте первоисточники. <a href="/news/terms.html">Дисклеймер</a>.</p>
+<footer><p class="meta">Не отправляйте по электронной почте пароли, коды подтверждения, копии документов и другие персональные данные.</p><a href="/news/">Робоновости</a> · <a href="/news/privacy.html">Политика обработки данных</a> · <a href="/news/terms.html">Условия</a> · <a href="mailto:ivanivorontsov@gmail.com">Связаться с редакцией</a></footer>
+</main></body></html>
