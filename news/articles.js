@@ -1,6 +1,51 @@
 /* Публикации Робоновостей. Новые материалы добавляются редакцией в этот массив. */
 window.ROBONOVOSTI_ARTICLES = [
 {
+  "id": "dekabrskij-monitoring-biznesa-2026-indikator-i-upravlenie",
+  "date": "2026-12-22",
+  "dateLabel": "22 декабря 2026",
+  "category": "Бизнес",
+  "title": "Декабрьский мониторинг бизнеса: почему замедление оценок не равно остановке спроса",
+  "summary": "Декабрьский индикатор бизнес-климата снизился до 0,6 пункта. Объясняем, как читать балансы ответов и использовать макроэкономический сигнал без подмены им внутренних показателей предприятия.",
+  "body": "Декабрьский индикатор бизнес-климата снизился до 0,6 пункта. Объясняем, как читать балансы ответов и использовать макроэкономический сигнал без подмены им внутренних показателей предприятия.",
+  "sources": [
+    "https://www.cbr.ru/analytics/dkp/monitoring/1226/",
+    "https://www.cbr.ru/press/event/?id=33087",
+    "https://www.cbr.ru/Content/Document/File/130872/mm_br.pdf"
+  ],
+  "featured": true
+},
+{
+  "id": "android-18-beta-2-dekabrskie-ispravleniya-i-risk-otkata",
+  "date": "2026-12-22",
+  "dateLabel": "22 декабря 2026",
+  "category": "Технологии",
+  "title": "Android 18 Beta 2: исправлены сбои интерфейса, но выход из беты требует осторожности",
+  "summary": "Сборка DP21.261204.009 включает исправления сбоев оболочки, уведомлений и системных API. Важное предупреждение разработчиков касается отката с бета-версии.",
+  "body": "Сборка DP21.261204.009 включает исправления сбоев оболочки, уведомлений и системных API. Важное предупреждение разработчиков касается отката с бета-версии.",
+  "sources": [
+    "https://developer.android.com/about/versions/18/release-notes",
+    "https://developer.android.com/blog/posts/the-first-beta-of-android-18",
+    "https://www.androidauthority.com/android-18-beta-2-3747909/"
+  ],
+  "featured": true
+},
+{
+  "id": "onlyoffice-formula-vstavka-stiraet-vydelennyy-tekst-issue-4016",
+  "date": "2026-12-22",
+  "dateLabel": "22 декабря 2026",
+  "category": "Пользовательский опыт",
+  "title": "Вставка формулы может стереть выделенный текст: разработчик подтвердил ошибку в редакторе документов",
+  "summary": "В Document Server 10.0.0 описан сценарий потери выделенного текста при вставке формулы. Сопровождающий воспроизвёл ошибку, но публичный срок исправления пока не указан.",
+  "body": "В Document Server 10.0.0 описан сценарий потери выделенного текста при вставке формулы. Сопровождающий воспроизвёл ошибку, но публичный срок исправления пока не указан.",
+  "sources": [
+    "https://github.com/ONLYOFFICE/DocumentServer/issues/4016",
+    "https://github.com/ONLYOFFICE/DocumentServer/issues"
+  ],
+  "featured": true
+},
+
+{
   "id": "b2b-platezhi-biznesa-iii-kvartal-2026-struktura",
   "date": "2026-12-19",
   "dateLabel": "19 декабря 2026",
