@@ -1,6 +1,21 @@
 /* Публикации Робоновостей. Новые материалы добавляются редакцией в этот массив. */
 window.ROBONOVOSTI_ARTICLES = [
 {
+  "id": "thunderbird-zavisanie-pri-vosstanovlenii-pdf-vkladki-esr-153",
+  "date": "2026-12-22",
+  "dateLabel": "22 декабря 2026",
+  "category": "Пользовательский опыт",
+  "title": "Почтовый клиент зависает при восстановлении PDF-вкладки: ошибка в Thunderbird ESR",
+  "summary": "В Thunderbird 153 ESR описан повторяемый завис при восстановлении PDF-вкладки из локального POP3-ящика. Проблема подтверждена в одном профиле, а задача остаётся назначенной на исправление.",
+  "body": "В Thunderbird 153 ESR описан повторяемый завис при восстановлении PDF-вкладки из локального POP3-ящика. Проблема подтверждена в одном профиле, а задача остаётся назначенной на исправление.",
+  "sources": [
+    "https://bugzilla.mozilla.org/show_bug.cgi?id=2106265",
+    "https://bugzilla.mozilla.org/buglist.cgi?product=Thunderbird&resolution=---"
+  ],
+  "featured": true
+},
+
+{
   "id": "dekabrskij-monitoring-biznesa-2026-indikator-i-upravlenie",
   "date": "2026-12-22",
   "dateLabel": "22 декабря 2026",
@@ -30,20 +45,7 @@ window.ROBONOVOSTI_ARTICLES = [
   ],
   "featured": true
 },
-{
-  "id": "onlyoffice-formula-vstavka-stiraet-vydelennyy-tekst-issue-4016",
-  "date": "2026-12-22",
-  "dateLabel": "22 декабря 2026",
-  "category": "Пользовательский опыт",
-  "title": "Вставка формулы может стереть выделенный текст: разработчик подтвердил ошибку в редакторе документов",
-  "summary": "В Document Server 10.0.0 описан сценарий потери выделенного текста при вставке формулы. Сопровождающий воспроизвёл ошибку, но публичный срок исправления пока не указан.",
-  "body": "В Document Server 10.0.0 описан сценарий потери выделенного текста при вставке формулы. Сопровождающий воспроизвёл ошибку, но публичный срок исправления пока не указан.",
-  "sources": [
-    "https://github.com/ONLYOFFICE/DocumentServer/issues/4016",
-    "https://github.com/ONLYOFFICE/DocumentServer/issues"
-  ],
-  "featured": true
-},
+
 
 {
   "id": "b2b-platezhi-biznesa-iii-kvartal-2026-struktura",
