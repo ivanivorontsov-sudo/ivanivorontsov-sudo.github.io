@@ -9,8 +9,7 @@ window.ROBONOVOSTI_ARTICLES = [
   "summary": "В Thunderbird 153 ESR описан повторяемый завис при восстановлении PDF-вкладки из локального POP3-ящика. Проблема подтверждена в одном профиле, а задача остаётся назначенной на исправление.",
   "body": "В Thunderbird 153 ESR описан повторяемый завис при восстановлении PDF-вкладки из локального POP3-ящика. Проблема подтверждена в одном профиле, а задача остаётся назначенной на исправление.",
   "sources": [
-    "https://bugzilla.mozilla.org/show_bug.cgi?id=2106265",
-    "https://bugzilla.mozilla.org/buglist.cgi?product=Thunderbird&resolution=---"
+    "https://bugzilla.mozilla.org/show_bug.cgi?id=2106265"
   ],
   "featured": true
 },
