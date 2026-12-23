@@ -39,6 +39,8 @@
 
   const addFooterNote = () => {
     if (!document.body || document.querySelector("[data-site-footer-note]")) return;
+    // Drive Horizon is a fullscreen canvas, so skip the footer note on that page.
+    if (/\/games\/drive(?:\/|\/index\.html)?$/.test(location.pathname)) return;
 
     const note = document.createElement("p");
     note.dataset.siteFooterNote = "true";
