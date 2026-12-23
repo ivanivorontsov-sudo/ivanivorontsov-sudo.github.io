@@ -237,3 +237,6 @@ html.touch-ui .analog-hud{width:116px;height:116px;bottom:max(86px,calc(env(safe
 
 /* Disable the old screen-space speed streak overlay; it rendered as white bands on some devices. */
 #speedLines,.speed-lines{display:none!important;visibility:hidden!important;opacity:0!important}
+
+/* Hide the shared site footer note on this fullscreen game page. */
+[data-site-footer-note]{display:none!important}
