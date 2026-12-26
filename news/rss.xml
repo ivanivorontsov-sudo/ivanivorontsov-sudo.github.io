@@ -2,7 +2,9 @@
 <rss version="2.0">
 <channel>
 <lastBuildDate>Sun, 27 Dec 2026 04:13:17 +0900</lastBuildDate>
-<item><title>SPDX в международном стандарте: что ISO/IEC 5962:2026 меняет в описании ПО и ИИ</title><link>https://ivanivorontsov-sudo.github.io/news/articles/spdx-iso-iec-5962-2026-ai-sbom/</link><guid isPermaLink="true">https://ivanivorontsov-sudo.github.io/news/articles/spdx-iso-iec-5962-2026-ai-sbom/</guid><pubDate>Sun, 27 Dec 2026 04:13:17 +0900</pubDate><description>1 декабря опубликована вторая редакция международного стандарта для спецификации SPDX. Она охватывает не только состав программных пакетов, но и сведения об ИИ-моделях, наборах данных, происхождении, лицензиях и уязвимостях.</description><category>Технологии</category></item>
+<item><title>Joplin 3.8 для Android: предварительная сборка усиливает защиту заметок и плагинов</title><link>https://ivanivorontsov-sudo.github.io/news/articles/joplin-android-38-security-controls-prerelease/</link><guid isPermaLink="true">https://ivanivorontsov-sudo.github.io/news/articles/joplin-android-38-security-controls-prerelease/</guid><pubDate>Sun, 27 Dec 2026 04:13:17 +0900</pubDate><description>В декабрьском журнале Android-версии перечислены отключение плагинов с известными проблемами безопасности, подтверждение операций с защищёнными заметками и сохранение истории при миграции. Ветка 3.8 ещё проходит предрелизный цикл.</description><category>Технологии</category></item>
+
+
 <item><title>Кнопки синхронизации нажимаются, но экран молчит: проблема обратной связи в Joplin для Android</title><link>https://ivanivorontsov-sudo.github.io/news/articles/joplin-android-sync-status-buttons-delay-17416/</link><guid isPermaLink="true">https://ivanivorontsov-sudo.github.io/news/articles/joplin-android-sync-status-buttons-delay-17416/</guid><pubDate>Sun, 27 Dec 2026 04:13:17 +0900</pubDate><description>В открытой задаче от 21 декабря описана задержка обновления экрана статуса синхронизации в Android-версии Joplin. Сопровождающий подтвердил, что тоже заметил поведение; массовость проблемы не установлена.</description><category>Пользовательский опыт</category></item>
 
 
