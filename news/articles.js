@@ -1,6 +1,54 @@
 /* Публикации Робоновостей. Новые материалы добавляются редакцией в этот массив. */
 window.ROBONOVOSTI_ARTICLES = [
 {
+  "id": "tsifrovoy-razryv-msp-mikrobiznes-2026",
+  "date": "2026-12-28",
+  "dateLabel": "28 декабря 2026",
+  "category": "Бизнес",
+  "title": "Цифровая зрелость МСП: почему микробизнес отстаёт от среднего не только из-за бюджета",
+  "summary": "Индекс цифровой зрелости российских МСП за 2026 год составил 2,52 из 5, но разрыв между средними предприятиями и микробизнесом заметно больше общей оценки. Разбираем цифры, ограничения опроса и практический смысл для управления.",
+  "body": "Индекс цифровой зрелости российских МСП за 2026 год составил 2,52 из 5, но разрыв между средними предприятиями и микробизнесом заметно больше общей оценки. Разбираем цифры, ограничения опроса и практический смысл для управления.",
+  "sources": [
+    "https://www.rbc.ru/industries/news/6b23fd217f964f2b72f6b747",
+    "https://www.corpmsp.ru/about/press/news/novosti-korporatsii/na-pmef-2026-predstavili-pervyy-indeks-tsifrovoy-zrelosti-malogo-i-srednego-biznesa/",
+    "https://pravo.gov.ru/"
+  ],
+  "featured": true
+},
+{
+  "id": "eclipse-theia-178-ai-agent-loop-guard-2026",
+  "date": "2026-12-28",
+  "dateLabel": "28 декабря 2026",
+  "category": "Технологии",
+  "title": "Eclipse Theia 1.78: ускоренный запуск и экспериментальный ИИ-агент с защитой от повторов",
+  "summary": "В декабрьском выпуске Eclipse Theia улучшили запуск IDE, работу с терминалом и защиту настроек доверенного рабочего пространства. Новый агент пока экспериментальный, а базовый агент по умолчанию не заменён.",
+  "body": "В декабрьском выпуске Eclipse Theia улучшили запуск IDE, работу с терминалом и защиту настроек доверенного рабочего пространства. Новый агент пока экспериментальный, а базовый агент по умолчанию не заменён.",
+  "sources": [
+    "https://projects.eclipse.org/projects/ecd.theia/releases/1.78.0",
+    "https://www.eclipse.org/lists/theia-dev/msg00392.html",
+    "https://www.eclipse.org/lists/theia-dev/msg00395.html",
+    "https://github.com/eclipse-theia/theia/releases/tag/v1.78.1",
+    "https://eclipsesource.com/blogs/2026/12/22/eclipse-theia-1-78-release-news-and-noteworthy/"
+  ],
+  "featured": true
+},
+{
+  "id": "firefox-zavisanie-posle-obnovleniya-windows-16201",
+  "date": "2026-12-28",
+  "dateLabel": "28 декабря 2026",
+  "category": "Пользовательский опыт",
+  "title": "Браузер не отвечает после обновления: как исправили зависание Firefox на Windows",
+  "summary": "В трекере разработчиков разобрали зависание окна на 20–30 секунд при первом запуске после обновления, когда диск занят фоновыми задачами. Исправление вошло в Firefox 162.0.1; массовость сбоя не установлена.",
+  "body": "В трекере разработчиков разобрали зависание окна на 20–30 секунд при первом запуске после обновления, когда диск занят фоновыми задачами. Исправление вошло в Firefox 162.0.1; массовость сбоя не установлена.",
+  "sources": [
+    "https://www.firefox.com/en-US/firefox/162.0.1/releasenotes/",
+    "https://bugzilla.mozilla.org/show_bug.cgi?id=2095840",
+    "https://www.firefox.com/en-US/firefox/162.0.2/releasenotes/"
+  ],
+  "featured": true
+},
+
+{
   "id": "joplin-android-38-security-controls-prerelease",
   "date": "2026-12-27",
   "dateLabel": "27 декабря 2026",
