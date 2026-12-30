@@ -8,7 +8,12 @@ window.ROBONOVOSTI_ARTICLES = [
   "title": "Нет связи — не значит нет правил: резервный сценарий для электронных перевозочных документов",
   "summary": "После перехода на транспортный ЭДО компаниям важно заранее описать действия при пропаже интернета и сбое систем: что фиксировать, кого уведомлять и как вернуться к электронному обмену.",
   "body": "Разбираем резервный процесс для логистики: различия между недоступностью государственной системы, сбоем оператора и отсутствием интернета у участника перевозки.",
-  "sources": [],
+  "sources": [
+  "https://mintrans.gov.ru/storage/app/media/epd/reglament_gis_epd.pdf",
+  "https://mintrans.gov.ru/activities/376/453/454",
+  "https://www.nalog.gov.ru/rn77/related_activities/el_doc/el_bus_entities/edotransp/",
+  "https://publication.pravo.gov.ru/document/0001202506070016"
+],
   "featured": true
 },
 {
@@ -19,7 +24,13 @@ window.ROBONOVOSTI_ARTICLES = [
   "title": "Eclipse IDE 4.42: поиск в консоли и история тестов после перезапуска",
   "summary": "Декабрьский выпуск Eclipse IDE добавил поиск и сравнение вывода в консоли, сохранил историю запусков JUnit между сеансами и расширил рефакторинг Java record. Для обновления важны требования к Java и совместимость рабочих пространств.",
   "body": "Обзор обновления Eclipse IDE 4.42: консоль, JUnit, Java-рефакторинг, диагностика и ограничения миграции рабочего пространства.",
-  "sources": [],
+  "sources": [
+  "https://eclipseide.org/release/noteworthy/2026-12/",
+  "https://eclipse.dev/eclipse/news/4.42/platform.html",
+  "https://eclipse.dev/eclipse/news/4.42/jdt.html",
+  "https://eclipse.dev/eclipse/development/readme_eclipse_4.42.html",
+  "https://download.eclipse.org/eclipse/downloads/"
+],
   "featured": true
 },
 {
@@ -30,7 +41,11 @@ window.ROBONOVOSTI_ARTICLES = [
   "title": "Почему люди откладывают обновления: проблема не только в страхе перед ошибками",
   "summary": "Опрос 4 000 взрослых в США, Великобритании и Австралии показал заметное недоверие к обновлениям и раздражение из-за перемен в привычных сценариях. Результаты не описывают Россию, но помогают понять, почему безопасность конкурирует с удобством.",
   "body": "Исследование показывает, что готовность обновляться растёт, когда изменения понятны, а безопасность улучшается без лишней перестройки привычных сценариев.",
-  "sources": [],
+  "sources": [
+  "https://www.usertesting.com/company/newsroom/press-releases/usertesting-study-reveals-global-frustration-software-updates",
+  "https://www.usertesting.com/resources/reports/why-users-hate-software-updates",
+  "https://www.streetinsider.com/Business%2BWire/UserTesting%2BStudy%2BReveals%2BGlobal%2BFrustration%2Bwith%2BSoftware%2BUpdates/26596348.html"
+],
   "featured": true
 },
 {
