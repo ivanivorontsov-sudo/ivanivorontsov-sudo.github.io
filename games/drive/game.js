@@ -5,7 +5,8 @@ import { EffectComposer } from "https://cdn.jsdelivr.net/npm/three@0.187.0/examp
 import { RenderPass } from "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/OutputPass.js";
-import { RGBELoader } from "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/RGBELoader.js";
+import { HDRLoader } from "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/HDRLoader.js";
+import { Sky } from "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/objects/Sky.js";
 import { DRACOLoader } from "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/DRACOLoader.js";
 import { SSAOPass } from "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/SSAOPass.js";
 import { SMAAPass } from "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/SMAAPass.js";
@@ -29,7 +30,7 @@ function readSpeedLinesPref() {
 const QUALITY_PRESETS = {
   low:    { pixelRatio:1, shadows:false, bloom:0, shadowSize:512, trees:140, bushes:70, mountains:10, ribbon:380, railSeg:0, anisotropy:1, antialias:false, lamps:0, buildings:14, traffic:5, dprCap:1, post:false, realCar:false, hdriBg:false, ssao:false, smaa:false, pbrRoad:false, modelTraffic:false, softShadows:false, glassTransmission:false, shadowExtent:140 },
   medium: { pixelRatio:1.2, shadows:true, bloom:.12, shadowSize:1024, trees:260, bushes:140, mountains:18, ribbon:700, railSeg:420, anisotropy:2, antialias:false, lamps:2, buildings:26, traffic:7, dprCap:1.25, post:true, realCar:true, hdriBg:true, ssao:false, smaa:true, pbrRoad:true, modelTraffic:false, softShadows:true, glassTransmission:false, shadowExtent:82 },
-  high:   { pixelRatio:1.55, shadows:true, bloom:.22, shadowSize:2048, trees:400, bushes:200, mountains:28, ribbon:1000, railSeg:820, anisotropy:4, antialias:!isMobile, lamps:4, buildings:40, traffic:9, dprCap:isMobile?1.35:1.75, post:true, realCar:true, hdriBg:true, ssao:!isMobile, smaa:true, pbrRoad:true, modelTraffic:false, softShadows:true, glassTransmission:true, shadowExtent:56 }
+  high:   { pixelRatio:1.55, shadows:true, bloom:.22, shadowSize:2048, trees:400, bushes:200, mountains:28, ribbon:1000, railSeg:820, anisotropy:4, antialias:!isMobile, lamps:4, buildings:40, traffic:9, dprCap:isMobile?1.35:1.75, post:true, realCar:true, hdriBg:true, ssao:false, smaa:true, pbrRoad:true, modelTraffic:false, softShadows:true, glassTransmission:true, shadowExtent:56 }
 };
 const QUALITY_LABELS = { low:"низкая", medium:"средняя", high:"высокая" };
 
@@ -73,7 +74,9 @@ let debugViewLock=null;
 let mirrorRT, mirrorCam, mirrorMesh, mirrorFrame, mirrorFallback;
 const hardware = { steer:0, throttle:0, brake:0, handbrake:false, horn:false };
 const inputConfig = { steer:"axis0", gas:"button7", brake:"button6", handbrake:"button0", invertSteer:false, invertGas:false, invertBrake:false, pedalsPositive:false, sensitivity:1.25 };
+let skyMesh=null;
 let skyTexture, skyCanvas, skyContext, sun, sunHalo, skyDome, hdrEnvMap, directionalLight, ambientLight, stars, moon;
+let buildStepLen = 1;
 let roadTexture, grassTexture, minimapContext, audioContext, masterGain;
 let roadAsphaltMat=null, barrierConcreteMat=null, envIsHdr=false;
 let engineOsc, engineOsc2, engineGain, engineFilter, windGain, squealGain, noiseSource;
@@ -90,6 +93,72 @@ const TRACK_POINTS = [
   new THREE.Vector3(-112,.95,112), new THREE.Vector3(-168,1.3,18),
   new THREE.Vector3(-119,.8,-107)
 ];
+
+// ---- Карты: прямая (по умолчанию), кольцо (прежняя трасса), сопки ----
+const MAPS = {
+  straight: { id:"straight", label:"Прямая дорога", route:"ПРЯМОЕ ШОССЕ", open:true, hills:false },
+  ring:     { id:"ring", label:"Кольцевая трасса", route:"СЕВЕРНЫЙ СЕРПАНТИН", open:false, hills:false },
+  hills:    { id:"hills", label:"Сопки", route:"СОПКИ · СЕРПАНТИН", open:false, hills:true }
+};
+function readMapId() {
+  try {
+    const q = new URLSearchParams(location.search).get("map");
+    if (q && MAPS[q]) return q;
+  } catch (e) { /* ignore */ }
+  try {
+    const saved = localStorage.getItem("driveHorizonMap");
+    if (saved && MAPS[saved]) return saved;
+  } catch (e) { /* ignore */ }
+  return "straight";
+}
+const mapId = readMapId();
+const mapDef = MAPS[mapId];
+const STRAIGHT = { play: 1200, ext: 520, z0: 420 };
+STRAIGHT.total = STRAIGHT.play + STRAIGHT.ext * 2;
+let curveRawPoint = null, curveRawTangent = null;
+function makeHillsPoints() {
+  const pts = [];
+  const n = 36;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const rad = 168 + 30 * Math.sin(a * 2 + 0.6) + 14 * Math.sin(a * 3 + 1.9);
+    const x = Math.cos(a) * rad * 1.08;
+    const z = Math.sin(a) * rad * 0.9;
+    const y = 21 + 12.5 * Math.sin(2 * a + 0.8) + 5.5 * Math.sin(3 * a + 2.1) + 2.2 * Math.sin(5 * a + 0.3);
+    pts.push(new THREE.Vector3(x, y, z));
+  }
+  return pts;
+}
+function makeMapCurve() {
+  if (mapId === "straight") {
+    const pts = [];
+    for (let i = 0; i <= 6; i++) {
+      const d = -STRAIGHT.ext + STRAIGHT.total * (i / 6);
+      pts.push(new THREE.Vector3(0, 0.12, STRAIGHT.z0 - d));
+    }
+    return new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0);
+  }
+  if (mapId === "hills") return new THREE.CatmullRomCurve3(makeHillsPoints(), true, "centripetal", 0.5);
+  return new THREE.CatmullRomCurve3(TRACK_POINTS, true, "catmullrom", 0.42);
+}
+// Для прямой дороги игровой параметр 0..1 покрывает только средний участок,
+// а сама кривая продолжается за оба конца, чтобы стык круга был не виден.
+function curveParam(t) {
+  let u = Number(t) || 0;
+  u = ((u % 1) + 1) % 1;
+  if (!mapDef.open) return u;
+  return (STRAIGHT.ext + u * STRAIGHT.play) / STRAIGHT.total;
+}
+function installCurveSampling(c) {
+  curveRawPoint = c.getPointAt.bind(c);
+  curveRawTangent = c.getTangentAt.bind(c);
+  c.getPointAt = (t, target) => curveRawPoint(curveParam(t), target);
+  c.getTangentAt = (t, target) => curveRawTangent(curveParam(t), target);
+}
+function rawPointAtDistance(d) {
+  return curveRawPoint(THREE.MathUtils.clamp(d / STRAIGHT.total, 0, 1));
+}
+
 const PALETTES = {
   sunset: { top:"#214366", middle:"#e28c74", horizon:"#ffd4a1", fog:0xc88e79, fogDensity:.00085, ambient:.74, direct:2.15, env:.95, envHdr:.32 },
   day:    { top:"#4a90c6", middle:"#7eb4d8", horizon:"#c8d8e6", fog:0x9bb4c4, fogDensity:.00074, ambient:1.02, direct:2.25, env:1.05, envHdr:.36 },
@@ -195,7 +264,48 @@ function makeSky() {
   starGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPos,3));
   stars = new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xcfe4ff,size:1.35,transparent:true,opacity:.8,sizeAttenuation:false}));
   scene.add(stars);stars.visible=false;
+  if (state.qualityLevel !== "low") {
+    try {
+      skyMesh = new Sky();
+      skyMesh.scale.setScalar(4500);
+      skyMesh.userData.noStraightCopy = true;
+      const u = skyMesh.material.uniforms;
+      u.cloudCoverage.value = 0.42;
+      u.cloudDensity.value = 0.55;
+      u.cloudElevation.value = 0.6;
+      // Небо в HDR очень яркое у солнечного диска: мягко сжимаем яркость, чтобы закат не выжигал экран и bloom.
+      skyMesh.material.onBeforeCompile = (shader) => {
+        shader.fragmentShader = shader.fragmentShader.replace("gl_FragColor = vec4( texColor, 1.0 );", "texColor = texColor / ( 1.0 + texColor * 0.55 );\n\t\t\tgl_FragColor = vec4( texColor, 1.0 );");
+      };
+      scene.add(skyMesh);
+    } catch (e) { console.warn("Sky shader unavailable", e); skyMesh = null; }
+  }
   applyTime(state.time);
+}
+
+const SKY_LOOK = {
+  day:    { turbidity: 3.2, rayleigh: 1.6, mie: 0.004, g: 0.8, elev: 38, azim: 230, clouds: 0.38 },
+  sunset: { turbidity: 6.5, rayleigh: 2.6, mie: 0.006, g: 0.86, elev: 4.5, azim: 235, clouds: 0.46 },
+  night:  { turbidity: 2, rayleigh: 0.2, mie: 0.003, g: 0.8, elev: -8, azim: 160, clouds: 0.2 }
+};
+function updateSkyLook(mode) {
+  if (!skyMesh) return;
+  const k = SKY_LOOK[mode] || SKY_LOOK.sunset;
+  const u = skyMesh.material.uniforms;
+  u.turbidity.value = k.turbidity;
+  u.rayleigh.value = k.rayleigh;
+  u.mieCoefficient.value = k.mie;
+  u.mieDirectionalG.value = k.g;
+  u.cloudCoverage.value = k.clouds;
+  const phi = THREE.MathUtils.degToRad(90 - k.elev);
+  const theta = THREE.MathUtils.degToRad(k.azim);
+  u.sunPosition.value.setFromSphericalCoords(1, phi, theta);
+  skyMesh.visible = mode !== "night";
+  const dir = u.sunPosition.value.clone().normalize();
+  if (mode !== "night" && directionalLight) {
+    // Солнце светит оттуда, где оно на небе.
+    directionalLight.userData.sunDir = dir;
+  }
 }
 
 function applyTime(mode) {
@@ -229,7 +339,8 @@ function applyTime(mode) {
     directionalLight.intensity=p.direct;
     directionalLight.color.set(mode==="night"?0x9bb8e4:0xffe2c1);
   }
-  const useHdrBg = !!(scene && hdrEnvMap && qcfg().hdriBg && mode==="day");
+  updateSkyLook(mode);
+  const useHdrBg = false; // небо рисует атмосферный шейдер Sky; HDRI остаётся картой отражений.
   if (scene) {
     if (useHdrBg) {
       scene.background = hdrEnvMap;
@@ -240,13 +351,13 @@ function applyTime(mode) {
       scene.backgroundBlurriness = 0;
     }
   }
-  if (skyDome) skyDome.visible = !useHdrBg;
-  if (sun) sun.visible=mode!=="night" && !useHdrBg;
-  if (sunHalo) sunHalo.visible=mode!=="night" && !useHdrBg;
+  if (skyDome) skyDome.visible = !useHdrBg && !(skyMesh && skyMesh.visible);
+  if (sun) sun.visible=mode!=="night" && !useHdrBg && !skyMesh;
+  if (sunHalo) sunHalo.visible=mode!=="night" && !useHdrBg && !skyMesh;
   if (stars) stars.visible=mode==="night";
   if (moon) moon.visible=mode==="night";
   if (scene) scene.environmentIntensity = envIsHdr ? (p.envHdr ?? p.env * 0.34) : p.env;
-  if (bloomPass) bloomPass.strength = (mode==="night" ? 0.55 : 0.78) * qcfg().bloom;
+  if (bloomPass) bloomPass.strength = (mode==="night" ? 0.55 : mode==="sunset" ? 0.42 : 0.78) * qcfg().bloom;
   const lights=player?.userData.headlights||playerFallback?.userData.headlights;
   if(lights)lights.forEach(l=>l.visible=mode==="night" && state.qualityLevel!=="low");
   lampLights.forEach(l=>{ l.visible = mode==="night"; });
@@ -276,16 +387,18 @@ function addRibbon(offset, width, material, yOffset=0.035, segments) {
   const g=new THREE.BufferGeometry();
   g.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
   g.setAttribute("uv",new THREE.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeVertexNormals();
-  const mesh=new THREE.Mesh(g,material);mesh.receiveShadow=true;scene.add(mesh);return mesh;
+  const mesh=new THREE.Mesh(g,material);mesh.receiveShadow=true;mesh.userData.roadBound=true;scene.add(mesh);return mesh;
 }
 
 function buildTrack() {
-  curve = new THREE.CatmullRomCurve3(TRACK_POINTS,true,"catmullrom",0.42);
-  trackLength=curve.getLength();
+  curve = makeMapCurve();
+  const rawLength = curve.getLength();
+  trackLength = mapDef.open ? rawLength * (STRAIGHT.play / STRAIGHT.total) : rawLength;
+  buildStepLen = rawLength;
   const q = qcfg();
   roadTexture=canvasTexture("road", state.qualityLevel==="low"?512:1024);
   roadTexture.repeat.set(1.4,1);
-  const asphalt=new THREE.MeshStandardMaterial({map:roadTexture,color:0xffffff,roughness:.93,metalness:.03});
+  const asphalt=new THREE.MeshStandardMaterial({map:roadTexture,color:0xffffff,roughness:.96,metalness:.02});
   const shoulder=new THREE.MeshStandardMaterial({color:0x555a5c,roughness:1});
   const curbA=new THREE.MeshStandardMaterial({color:0xc9c4b8,roughness:.85});
   const curbB=new THREE.MeshStandardMaterial({color:0x9a4032,roughness:.85});
@@ -296,10 +409,10 @@ function buildTrack() {
   addRibbon(-10.9,.28,curbA,.09);addRibbon(10.9,.28,curbB,.09);
   const dashGeo=new THREE.BoxGeometry(.14,.035,6.2);
   const dashMat=new THREE.MeshStandardMaterial({color:0xf4f1dc,roughness:.8,emissive:0x151410,emissiveIntensity:.4});
-  const dashCount=Math.ceil(trackLength/16)*2+2;
+  const dashCount=Math.ceil(buildStepLen/16)*2+2;
   const dashes=new THREE.InstancedMesh(dashGeo,dashMat,dashCount);
   const dummy=new THREE.Object3D();let k=0;
-  for(let t=0;t<1;t+=16/trackLength){
+  for(let t=0;t<1;t+=16/buildStepLen){
     const p=curve.getPointAt(t),tan=curve.getTangentAt(t),right=vecRight(tan);
     const quat=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,-1),tan);
     for(const lane of [-3.28,3.28]){
@@ -307,7 +420,7 @@ function buildTrack() {
       dummy.quaternion.copy(quat);dummy.scale.set(1,1,1);dummy.updateMatrix();dashes.setMatrixAt(k++,dummy.matrix);
     }
   }
-  dashes.count=k;dashes.instanceMatrix.needsUpdate=true;scene.add(dashes);
+  dashes.count=k;dashes.instanceMatrix.needsUpdate=true;dashes.userData.roadBound=true;scene.add(dashes);
   const railMat=new THREE.MeshStandardMaterial({color:0x9aa4a8,metalness:.72,roughness:.35});
   for(const side of [-1,1]){
     if (q.railSeg > 0) {
@@ -316,9 +429,9 @@ function buildTrack() {
         const t=i/Math.min(400,q.railSeg),p=curve.getPointAt(t),tan=curve.getTangentAt(t),r=vecRight(tan);
         pts.push(p.addScaledVector(r,side*10.8).add(new THREE.Vector3(0,1.05,0)));
       }
-      const railCurve=new THREE.CatmullRomCurve3(pts,true,"catmullrom",.15);
-      const rail=new THREE.Mesh(new THREE.TubeGeometry(railCurve,q.railSeg,.095,6,true),railMat);
-      rail.castShadow=q.shadows;scene.add(rail);
+      const railCurve=new THREE.CatmullRomCurve3(pts,!mapDef.open,"catmullrom",.15);
+      const rail=new THREE.Mesh(new THREE.TubeGeometry(railCurve,q.railSeg,.095,6,!mapDef.open),railMat);
+      rail.castShadow=q.shadows;rail.userData.roadBound=true;scene.add(rail);
     } else {
       addRibbon(side*10.8,.18,railMat,1.02);
     }
@@ -326,7 +439,7 @@ function buildTrack() {
     for(let t=.012;t<1;t+=postStep){
       const p=curve.getPointAt(t),tan=curve.getTangentAt(t),r=vecRight(tan);
       const post=new THREE.Mesh(new THREE.BoxGeometry(.11,1.05,.12),railMat);
-      post.position.copy(p).addScaledVector(r,side*10.8);post.position.y+=.52;scene.add(post);
+      post.position.copy(p).addScaledVector(r,side*10.8);post.position.y+=.52;post.userData.roadBound=true;scene.add(post);
     }
   }
   barrierConcreteMat=new THREE.MeshStandardMaterial({color:0xb9b4aa,roughness:.9,metalness:.04});
@@ -338,10 +451,10 @@ function buildTrack() {
   const jerseyGeo=new THREE.ExtrudeGeometry(jerseyShape,{depth:3.6,bevelEnabled:false,curveSegments:1});
   jerseyGeo.translate(0,0,-1.8);jerseyGeo.computeVertexNormals();
   const barrierStep=state.qualityLevel==="low"?7.2:4.2;
-  const barrierCount=Math.ceil(trackLength/barrierStep)*2+4;
+  const barrierCount=Math.ceil(buildStepLen/barrierStep)*2+4;
   const barriers=new THREE.InstancedMesh(jerseyGeo,barrierConcreteMat,barrierCount);
   const bDummy=new THREE.Object3D();let bi=0;
-  for(let t=0;t<1;t+=barrierStep/trackLength){
+  for(let t=0;t<1;t+=barrierStep/buildStepLen){
     const p=curve.getPointAt(t),tan=curve.getTangentAt(t),right=vecRight(tan);
     const quat=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,-1),tan);
     for(const side of [-1,1]){
@@ -353,13 +466,13 @@ function buildTrack() {
       if(bi<barrierCount) barriers.setMatrixAt(bi++,bDummy.matrix);
     }
   }
-  barriers.count=bi;barriers.instanceMatrix.needsUpdate=true;barriers.receiveShadow=true;barriers.castShadow=qcfg().shadows;scene.add(barriers);
+  barriers.count=bi;barriers.instanceMatrix.needsUpdate=true;barriers.receiveShadow=true;barriers.castShadow=qcfg().shadows;barriers.userData.roadBound=true;scene.add(barriers);
   if(state.qualityLevel!=="low"){
     const wallStep=5.4;
-    const wallCount=Math.ceil(trackLength/wallStep)+4;
+    const wallCount=Math.ceil(buildStepLen/wallStep)+4;
     const walls=new THREE.InstancedMesh(new THREE.BoxGeometry(.22,2.85,5.1),barrierConcreteMat,wallCount);
     let wi=0;
-    for(let t=0,n=0;t<1;t+=wallStep/trackLength,n++){
+    for(let t=0,n=0;t<1;t+=wallStep/buildStepLen,n++){
       const side = (n%5===2 || n%5===3) ? (n%2?1:-1) : 0;
       if(!side) continue;
       const p=curve.getPointAt(t),tan=curve.getTangentAt(t),right=vecRight(tan);
@@ -371,11 +484,12 @@ function buildTrack() {
       bDummy.updateMatrix();
       if(wi<wallCount) walls.setMatrixAt(wi++,bDummy.matrix);
     }
-    walls.count=wi;walls.instanceMatrix.needsUpdate=true;walls.receiveShadow=true;walls.castShadow=qcfg().shadows;scene.add(walls);
+    walls.count=wi;walls.instanceMatrix.needsUpdate=true;walls.receiveShadow=true;walls.castShadow=qcfg().shadows;walls.userData.roadBound=true;scene.add(walls);
   }
   roadAsphaltMat=asphalt;
   roadAsphaltMat.userData.tint=0x6a6f74;
   loadWorldLooks();
+  installCurveSampling(curve);
 }
 
 function loadWorldLooks(){
@@ -397,10 +511,10 @@ function loadWorldLooks(){
   apply(barrierConcreteMat,"assets/tex/concrete034_color.webp",1.1,6,"color");
   if(qcfg().pbrRoad && roadAsphaltMat){
     apply(roadAsphaltMat,"assets/tex/asphalt031_normal.webp",2.4,56,"normal");
-    apply(roadAsphaltMat,"assets/tex/asphalt031_rough.webp",2.4,56,"rough");
+    // Карта шероховатости асфальта (~0.5) делала дорогу зеркальной: на склонах сопок солнце давало белое пятно. Оставляем матовый асфальт.
   }
   if(state.qualityLevel==="low"||!scene) return;
-  new RGBELoader().load("assets/hdri/kloofendal_48d_partly_cloudy_puresky_1k.hdr",(tex)=>{
+  new HDRLoader().load("assets/hdri/kloofendal_48d_partly_cloudy_puresky_1k.hdr",(tex)=>{
     tex.mapping=THREE.EquirectangularReflectionMapping;
     scene.environment=tex;
     hdrEnvMap=tex;
@@ -411,20 +525,55 @@ function loadWorldLooks(){
   },undefined,()=>{});
 }
 
+function mountainGeometry(w, h, seed, detail) {
+  const geo = new THREE.ConeGeometry(w, h, detail, Math.max(6, Math.floor(detail * 0.8)), false);
+  const pos = geo.attributes.position;
+  const colors = new Float32Array(pos.count * 3);
+  const low = new THREE.Color(0x4f6a4a), mid = new THREE.Color(0x6d7672), rock = new THREE.Color(0x8a8478), snow = new THREE.Color(0xeef2f4);
+  const c = new THREE.Color();
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const yn = (v.y + h / 2) / h; // 0 у подножия, 1 на вершине
+    const ang = Math.atan2(v.z, v.x);
+    const ridge = Math.sin(ang * 5 + seed) * 0.5 + Math.sin(ang * 11 + seed * 2.3) * 0.3 + Math.sin(ang * 23 + yn * 9 + seed) * 0.2;
+    const k = (1 - yn) * 0.9 + 0.1;
+    const r = 1 + ridge * 0.22 * k;
+    if (yn < 0.999) { v.x *= r; v.z *= r; }
+    v.y += Math.sin(ang * 7 + seed) * h * 0.035 * (1 - yn) * yn * 4;
+    pos.setXYZ(i, v.x, v.y, v.z);
+    const snowLine = 0.62 + 0.08 * Math.sin(ang * 6 + seed);
+    if (yn < 0.28) c.copy(low).lerp(mid, yn / 0.28);
+    else if (yn < snowLine) c.copy(mid).lerp(rock, (yn - 0.28) / Math.max(0.01, snowLine - 0.28));
+    else c.copy(rock).lerp(snow, Math.min(1, (yn - snowLine) / 0.12));
+    colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
+  }
+  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  geo.computeVertexNormals();
+  return geo;
+}
 function addMountains() {
-  const rockMat=new THREE.MeshStandardMaterial({color:0x718488,roughness:.96,metalness:.02});
-  const snowMat=new THREE.MeshStandardMaterial({color:0xe3e8e4,roughness:.9});
-  const count = qcfg().mountains;
-  const seg = state.qualityLevel==="low" ? 8 : 16;
+  const rockMat=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.94,metalness:.0});
+  const count = qcfg().mountains + (state.qualityLevel === "low" ? 4 : 10);
+  const detail = state.qualityLevel==="low" ? 14 : 28;
   for(let i=0;i<count;i++){
-    const a=rand()*Math.PI*2,d=260+rand()*180,h=48+rand()*100,w=32+rand()*58;
-    const x=Math.cos(a)*d,z=Math.sin(a)*d;
-    const m=new THREE.Mesh(new THREE.ConeGeometry(w,h,seg,3),rockMat);
-    m.position.set(x,h/2-8,z);m.rotation.y=rand()*Math.PI;m.rotation.z=(rand()-.5)*.12;m.castShadow=qcfg().shadows;scene.add(m);
-    if(h>90){
-      const cap=new THREE.Mesh(new THREE.ConeGeometry(w*.31,h*.22,12,2),snowMat);
-      cap.position.set(x,h*.88-8,z);cap.rotation.y=m.rotation.y;scene.add(cap);
-    }
+    const a=rand()*Math.PI*2,d=300+rand()*260,h=70+rand()*150,w=60+rand()*90;
+    let x=Math.cos(a)*d,z=Math.sin(a)*d;
+    if (mapDef.open) { x = (x >= 0 ? 1 : -1) * (Math.abs(x) * 0.55 + 230 + w * 0.6); z = STRAIGHT.z0 - STRAIGHT.play * 0.5 + Math.sin(a) * 1500; }
+    const m=new THREE.Mesh(mountainGeometry(w,h,rand()*10,detail),rockMat);
+    m.position.set(x,h/2-10,z);m.rotation.y=rand()*Math.PI;m.castShadow=false;m.receiveShadow=false;scene.add(m);
+  }
+  // Дальняя гряда для глубины.
+  const farMat = new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:1,fog:true});
+  const farN = state.qualityLevel === "low" ? 8 : 16;
+  for (let i = 0; i < farN; i++) {
+    const a = (i / farN) * Math.PI * 2 + rand() * 0.2, d = 900 + rand() * 250, h = 160 + rand() * 180, w = 180 + rand() * 160;
+    const m = new THREE.Mesh(mountainGeometry(w, h, rand() * 10, detail), farMat);
+    let fx = Math.cos(a) * d, fz = Math.sin(a) * d;
+    if (mapDef.open) { fx = (fx >= 0 ? 1 : -1) * (Math.abs(fx) * 0.5 + 520 + w * 0.5); fz = STRAIGHT.z0 - STRAIGHT.play * 0.5 + Math.sin(a) * 1700; }
+    m.position.set(fx, h / 2 - 20, fz);
+    m.rotation.y = rand() * Math.PI;
+    scene.add(m);
   }
 }
 
@@ -553,7 +702,7 @@ function addStreetFurniture() {
   lampAnchors.length = 0;
   for(let t=.025;t<1;t+=.075){
     const p=curve.getPointAt(t),tan=curve.getTangentAt(t),r=vecRight(tan);
-    const g=new THREE.Group();g.position.copy(p).addScaledVector(r,13.5);g.position.y+=.15;
+    const g=new THREE.Group();g.position.copy(p).addScaledVector(r,13.5);g.position.y+=.15;g.userData.roadBound=true;
     const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.12,7.2,8),postMat);pole.position.y=3.6;g.add(pole);
     const arm=new THREE.Mesh(new THREE.BoxGeometry(.11,.12,2.2),postMat);arm.position.set(-.9,7.05,0);g.add(arm);
     const lamp=new THREE.Mesh(new THREE.BoxGeometry(.58,.18,.42),lampMat);lamp.position.set(-1.85,6.95,0);g.add(lamp);
@@ -630,20 +779,150 @@ function updateLampLights() {
   });
 }
 
+let groundMesh=null, distantGroundMesh=null, vergeMesh=null;
 function buildWorld() {
   grassTexture=canvasTexture("grass", state.qualityLevel==="low"?512:1024);
   grassTexture.repeat.set(90,90);
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(1800,1800),new THREE.MeshStandardMaterial({map:grassTexture,color:0xffffff,roughness:1}));
-  ground.rotation.x=-Math.PI/2;ground.position.y=0;ground.receiveShadow=true;scene.add(ground);
-  const distantGround=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),new THREE.MeshStandardMaterial({color:0x5d785d,roughness:1}));
-  distantGround.rotation.x=-Math.PI/2;distantGround.position.y=-2.1;scene.add(distantGround);
+  const groundSize = mapDef.open ? 3600 : 1800;
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(groundSize,groundSize),new THREE.MeshStandardMaterial({map:grassTexture,color:0xffffff,roughness:1}));
+  ground.rotation.x=-Math.PI/2;ground.position.y=0;ground.receiveShadow=true;scene.add(ground);groundMesh=ground;
+  const distantGround=new THREE.Mesh(new THREE.PlaneGeometry(6000,6000),new THREE.MeshStandardMaterial({color:0x5d785d,roughness:1}));
+  distantGround.rotation.x=-Math.PI/2;distantGround.position.y=-2.1;scene.add(distantGround);distantGroundMesh=distantGround;
   const dirt = canvasTexture("dirt", 512); dirt.repeat.set(40,40);
   const verge=new THREE.Mesh(new THREE.CircleGeometry(220,48), new THREE.MeshStandardMaterial({map:dirt,color:0x8a7a5c,roughness:1}));
-  verge.rotation.x=-Math.PI/2; verge.position.y=0.01; scene.add(verge);
+  verge.rotation.x=-Math.PI/2; verge.position.y=0.01; scene.add(verge);vergeMesh=verge;
   buildTrack();addMountains();addForest();addStreetFurniture();addPitStop();addBuildings();
-  if (state.qualityLevel!=="low") addLake();
+  if (state.qualityLevel!=="low" && !mapDef.hills) addLake();
   createLampLights();
+  if (mapDef.hills) buildHillTerrain();
+  if (mapDef.open) duplicateStraightScenery();
 }
+
+// ---- Рельеф сопок ----
+let roadSamples = null;
+function buildRoadSamples() {
+  const n = 720;
+  roadSamples = [];
+  for (let i = 0; i < n; i++) roadSamples.push(curve.getPointAt(i / n));
+}
+function nearestRoad(x, z) {
+  let best = Infinity, by = 0;
+  for (let i = 0; i < roadSamples.length; i++) {
+    const p = roadSamples[i];
+    const dx = p.x - x, dz = p.z - z;
+    const d2 = dx * dx + dz * dz;
+    if (d2 < best) { best = d2; by = p.y; }
+  }
+  return { d: Math.sqrt(best), y: by };
+}
+function hillNoise(x, z) {
+  return Math.sin(x * 0.011 + 1.3) * Math.cos(z * 0.009 - 0.4) * 9
+    + Math.sin(x * 0.023 - z * 0.017) * 4.5
+    + Math.sin(x * 0.052 + z * 0.041 + 2.0) * 1.6
+    + Math.cos(x * 0.004 - z * 0.003) * 14;
+}
+function terrainHeight(x, z) {
+  if (!mapDef.hills || !roadSamples) return 0;
+  const nr = nearestRoad(x, z);
+  const roadBed = nr.y - 0.22;
+  const natural = 4 + hillNoise(x, z) + 10 * Math.sin(x * 0.006 + z * 0.005);
+  const blendStart = 13, blendEnd = 95;
+  if (nr.d <= blendStart) return roadBed;
+  const k = THREE.MathUtils.clamp((nr.d - blendStart) / (blendEnd - blendStart), 0, 1);
+  const e = k * k * (3 - 2 * k);
+  return roadBed * (1 - e) + natural * e;
+}
+function liftForHills(obj) {
+  if (obj.isInstancedMesh) {
+    const m = new THREE.Matrix4();
+    const p = new THREE.Vector3();
+    const q = new THREE.Quaternion();
+    const sc = new THREE.Vector3();
+    for (let i = 0; i < obj.count; i++) {
+      obj.getMatrixAt(i, m);
+      m.decompose(p, q, sc);
+      p.y += terrainHeight(p.x, p.z);
+      m.compose(p, q, sc);
+      obj.setMatrixAt(i, m);
+    }
+    obj.instanceMatrix.needsUpdate = true;
+    return;
+  }
+  if ((obj.isMesh || obj.isGroup) && obj.parent === scene) {
+    if (obj === groundMesh || obj === vergeMesh || obj === distantGroundMesh || obj === skyDome || obj.isSky) return;
+    if (obj === sun || obj === sunHalo || obj === moon || obj === stars) return;
+    if (obj.userData.roadBound) return;
+    obj.position.y += terrainHeight(obj.position.x, obj.position.z);
+  }
+}
+function buildHillTerrain() {
+  buildRoadSamples();
+  if (groundMesh) groundMesh.visible = false;
+  if (vergeMesh) vergeMesh.visible = false;
+  if (distantGroundMesh) distantGroundMesh.position.y = -6;
+  const size = 2600;
+  const seg = state.qualityLevel === "low" ? 110 : state.qualityLevel === "medium" ? 170 : 220;
+  const geo = new THREE.PlaneGeometry(size, size, seg, seg);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position;
+  const colors = new Float32Array(pos.count * 3);
+  const grass = new THREE.Color(0x5b7f45), dry = new THREE.Color(0x8d8a52), rock = new THREE.Color(0x7d7568), high = new THREE.Color(0x6f8a55);
+  const tmp = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i);
+    const h = terrainHeight(x, z);
+    pos.setY(i, h);
+    const n = 0.5 + 0.5 * Math.sin(x * 0.07 + z * 0.05) * Math.cos(z * 0.06 - x * 0.03);
+    tmp.copy(grass).lerp(dry, n * 0.45);
+    if (h > 26) tmp.lerp(high, Math.min(1, (h - 26) / 18));
+    colors[i * 3] = tmp.r; colors[i * 3 + 1] = tmp.g; colors[i * 3 + 2] = tmp.b;
+  }
+  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  geo.computeVertexNormals();
+  const nrm = geo.attributes.normal;
+  for (let i = 0; i < pos.count; i++) {
+    const slope = 1 - nrm.getY(i);
+    if (slope > 0.18) {
+      const k = Math.min(1, (slope - 0.18) / 0.3);
+      colors[i * 3] += (rock.r - colors[i * 3]) * k;
+      colors[i * 3 + 1] += (rock.g - colors[i * 3 + 1]) * k;
+      colors[i * 3 + 2] += (rock.b - colors[i * 3 + 2]) * k;
+    }
+  }
+  geo.attributes.color.needsUpdate = true;
+  grassTexture.repeat.set(160, 160);
+  const mat = new THREE.MeshStandardMaterial({ map: grassTexture, vertexColors: true, roughness: 1, metalness: 0 });
+  const terrain = new THREE.Mesh(geo, mat);
+  terrain.receiveShadow = true;
+  scene.add(terrain);
+  scene.children.slice().forEach(obj => { if (obj !== terrain) liftForHills(obj); });
+  treeColliders.forEach(t => { t.y = terrainHeight(t.x, t.z); });
+}
+
+// ---- Бесшовный круг прямой дороги: копии окружения со сдвигом на длину участка ----
+function duplicateStraightScenery() {
+  const period = new THREE.Vector3(0, 0, -STRAIGHT.play);
+  const skip = new Set([groundMesh, distantGroundMesh, skyDome, skyMesh].filter(Boolean));
+  const originals = scene.children.slice();
+  originals.forEach(obj => {
+    if (skip.has(obj) || obj.isLight || obj.userData.noStraightCopy) return;
+    for (const k of [-1, 1]) {
+      const c = obj.clone(true);
+      c.position.addScaledVector(period, k);
+      c.userData.straightCopy = true;
+      scene.add(c);
+    }
+  });
+  const base = treeColliders.slice();
+  base.forEach(t => {
+    for (const k of [-1, 1]) treeColliders.push({ x: t.x + period.x * k, z: t.z + period.z * k, r: t.r });
+  });
+  const lamps = lampAnchors.slice();
+  lamps.forEach(p => {
+    for (const k of [-1, 1]) lampAnchors.push(p.clone().addScaledVector(period, k));
+  });
+}
+
 
 function makeCar(color, opts={}) {
   const g=new THREE.Group();
@@ -2474,6 +2753,7 @@ function collideWorld(dt) {
       const smash = impact > 4;
       state.speed *= smash ? 0.38 : 0.72;
       applyDamage((smash?6:2) + impact * 0.9, player.position.clone().add(new THREE.Vector3(0,0.6,0)));
+      rumblePad(smash ? 0.9 : 0.45);
       setMessage(smash ? "Отбойник!" : "Скрежет по ограждению", 1.6);
       state.hitCooldown = smash ? 0.35 : 0.2;
     } else {
@@ -2543,7 +2823,11 @@ function updateDrivetrain(dt) {
   state.steer=lerp(state.steer,state.steerInput,Math.min(1,dt*5.2));
   const hand=(controls.handbrake||hardware.handbrake)?1:0;
   const gasPower=throttle>.025?throttle:0, brakePower=brake>.025?brake:0;
-  const top = spec.top * (state.damage > 80 ? 0.62 : state.damage > 55 ? 0.8 : 1);
+  let top = spec.top * (state.damage > 80 ? 0.62 : state.damage > 55 ? 0.8 : 1);
+  if (state.manualGear && clock.now < (state.manualGearUntil || 0)) {
+    const count = spec.gears || 6;
+    top = Math.min(top, spec.top * Math.pow(state.manualGear / count, 0.85) + 2);
+  } else if (state.manualGear) state.manualGear = 0;
   const accel = (spec.accel || 20) * (1 - state.damage*0.003);
   if(gasPower>brakePower){
     if(spec.drag!=null){
@@ -2560,6 +2844,15 @@ function updateDrivetrain(dt) {
   else if(state.speed>0) state.speed=Math.max(0,state.speed-.62*dt);
   else if(state.speed<0) state.speed=Math.min(0,state.speed+.8*dt);
   if(hand) state.speed = state.speed>0 ? Math.max(0,state.speed-11*dt) : Math.min(0,state.speed+11*dt);
+  if (mapDef.hills && curve) {
+    // Гравитация вдоль уклона: в горку замедляет, с горки разгоняет.
+    const gradeTan = curve.getTangentAt(((state.progress % 1) + 1) % 1);
+    const slopeAccel = -9.81 * gradeTan.y * (state.damage > 80 ? 0.9 : 1);
+    state.slopeGrade = gradeTan.y;
+    state.speed += slopeAccel * dt;
+    if (state.speed < -9) state.speed = -9;
+    if (state.speed > top * 1.12) state.speed = top * 1.12;
+  }
 
   const steeringPower=spec.drag!=null
     ? (.92/(1+Math.abs(state.speed)*.042))/(spec.grip||1)
@@ -2711,7 +3004,10 @@ function placeVehicles(dt) {
   const yaw=Math.atan2(-tan.x,-tan.z);
   player.position.copy(p).addScaledVector(right,state.lateral);
   player.position.y+=.13; // Stable chassis: no artificial vertical bob that shakes the driver's camera.
+  player.rotation.order="YXZ";
   player.rotation.y=yaw+state.steer*.055;
+  const pitchTarget = mapDef.hills ? Math.asin(clamp(tan.y,-0.9,0.9)) : 0;
+  player.rotation.x=lerp(player.rotation.x,pitchTarget,Math.min(1,dt*6));
   player.rotation.z=lerp(player.rotation.z,-state.steer*.065,Math.min(1,dt*5));
   if(playerFallback?.userData.wheels)playerFallback.userData.wheels.forEach((wheel,i)=>{
     wheel.rotation.x-=state.speed*dt/.43;
@@ -2733,7 +3029,9 @@ function placeVehicles(dt) {
     const cp=curve.getPointAt(car.progress),ct=curve.getTangentAt(car.progress),cr=vecRight(ct);
     car.visual.position.copy(cp).addScaledVector(cr,car.offset);
     car.visual.position.y+=.13;
+    car.visual.rotation.order="YXZ";
     car.visual.rotation.y=Math.atan2(-ct.x,-ct.z);
+    if (mapDef.hills) car.visual.rotation.x=Math.asin(clamp(ct.y,-0.9,0.9));
     car.visual.rotation.z=Math.sin(clock.now*.6+car.wiggle)*.008;
     if(car.wheels) car.wheels.forEach(wheel=>{ wheel.rotation.x-=car.speed*dt/.48; });
   });
@@ -2825,7 +3123,8 @@ function placeVehicles(dt) {
   if(debugViewLock) applyDebugViewLock();
   if(directionalLight && player && qcfg().shadows){
     const ext=qcfg().shadowExtent||80;
-    const offset=state.time==="night"?new THREE.Vector3(48,90,58):new THREE.Vector3(-62,118,-48);
+    let offset=state.time==="night"?new THREE.Vector3(48,90,58):new THREE.Vector3(-62,118,-48);
+    if (state.time!=="night" && directionalLight.userData.sunDir) offset = directionalLight.userData.sunDir.clone().multiplyScalar(150);
     directionalLight.position.copy(player.position).add(offset);
     directionalLight.target.position.copy(player.position);
     directionalLight.target.updateMatrixWorld();
@@ -2999,13 +3298,14 @@ function refreshDevicePanel() {
       option.textContent=(p.id||"Контроллер")+" · "+p.axes.length+" осей / "+p.buttons.length+" кнопок";
       select.appendChild(option);
     });
-    const chosen=pads.find(p=>p.index===previous)||pads[0];state.gamepadIndex=chosen.index;select.value=String(chosen.index);
+    const chosen=pads.find(p=>p.index===previous)||pads.find(p=>isWheelDevice(p))||pads[0];state.gamepadIndex=chosen.index;select.value=String(chosen.index);
     const st=$("deviceStatus"); if(st) st.textContent="Подключено: "+(chosen.id||"контроллер");
     const meta=$("deviceMeta"); if(meta) meta.textContent="Индекс "+chosen.index+" · "+(chosen.mapping==="standard"?"стандартная раскладка":"нестандартная раскладка")+
       " · "+chosen.axes.length+" осей · "+chosen.buttons.length+" кнопок";
     populateInputSources(chosen);
   }
   if(!pads.length)populateInputSources(null);
+  refreshWheelPanel(pads.find(p=>p.index===state.gamepadIndex)||null);
 }
 function populateInputSources(pad) {
   const axes=pad?pad.axes.length:8,buttons=pad?pad.buttons.length:32;
@@ -3041,17 +3341,393 @@ function readBinding(pad,binding,kind,invert=false) {
   if(kind==="steer")return clamp(value*Number(inputConfig.sensitivity||1),-1,1);
   return clamp(value,0,1);
 }
+
+// ---- Рули и педали: автоопределение, пресеты, мастер калибровки ----
+// Привязка: { kind:"axis"|"button", index, rest, end }
+//   axis для руля: rest — центр, end — крайнее положение (знак задаёт направление);
+//   axis для педали: rest — отпущена, end — нажата до упора (любой диапазон и направление);
+//   button: rest/end не используются, берётся analog value 0..1.
+const wheelProfiles = {}; // deviceId -> profile
+let wheelListen = null;   // активный шаг мастера
+let wheelPrevButtons = {};
+let wheelRumbleAt = 0;
+
+const WHEEL_PRESETS = [
+  { match: /046d.*(c24f|c262|c266|c267|c26e|c294|c298|c299|c29a|c29b)|g29|g920|g923|driving force/i, name: "Logitech G29/G920/G923",
+    steer: { kind:"axis", index:0, rest:0, end:1 }, gas: { kind:"axis", index:2, rest:1, end:-1 }, brake: { kind:"axis", index:3, rest:1, end:-1 },
+    clutch: { kind:"axis", index:1, rest:1, end:-1 }, handbrake: { kind:"button", index:0 }, horn: { kind:"button", index:6 },
+    camera: { kind:"button", index:3 }, reset: { kind:"button", index:10 }, gearUp: { kind:"button", index:4 }, gearDown: { kind:"button", index:5 } },
+  { match: /044f.*(b65d|b677|b67f|b66e|b66d|b669|b66f|b696|b692|b689)|thrustmaster|t150|t128|tmx|t300|t248|tx racing/i, name: "Thrustmaster T150/TMX/T300/TX",
+    steer: { kind:"axis", index:0, rest:0, end:1 }, gas: { kind:"axis", index:2, rest:1, end:-1 }, brake: { kind:"axis", index:5, rest:1, end:-1 },
+    clutch: { kind:"axis", index:1, rest:1, end:-1 }, handbrake: { kind:"button", index:0 }, horn: { kind:"button", index:6 },
+    camera: { kind:"button", index:3 }, reset: { kind:"button", index:10 }, gearUp: { kind:"button", index:4 }, gearDown: { kind:"button", index:5 } },
+  { match: /fanatec|0eb7/i, name: "Fanatec",
+    steer: { kind:"axis", index:0, rest:0, end:1 }, gas: { kind:"axis", index:2, rest:1, end:-1 }, brake: { kind:"axis", index:5, rest:1, end:-1 },
+    clutch: { kind:"axis", index:1, rest:1, end:-1 } },
+  { match: /moza|346e/i, name: "Moza",
+    steer: { kind:"axis", index:0, rest:0, end:1 }, gas: { kind:"axis", index:1, rest:1, end:-1 }, brake: { kind:"axis", index:2, rest:1, end:-1 } }
+];
+
+function isWheelDevice(pad) {
+  if (!pad) return false;
+  const id = pad.id || "";
+  if (WHEEL_PRESETS.some(p => p.match.test(id))) return true;
+  if (/wheel|racing|pedal|руль/i.test(id)) return true;
+  // Нестандартная раскладка и не похоже на геймпад: вероятно, руль или педали.
+  return pad.mapping !== "standard" && pad.axes.length >= 2 && !/xbox|xinput|dualshock|dualsense|playstation|8bitdo|nintendo|switch/i.test(id);
+}
+function presetFor(pad) {
+  if (!pad) return null;
+  return WHEEL_PRESETS.find(p => p.match.test(pad.id || "")) || null;
+}
+function cloneBinding(b) { return b ? { kind: b.kind, index: b.index, rest: b.rest ?? 0, end: b.end ?? 1 } : null; }
+function bindingFromLegacy(v, kind) {
+  if (!v || typeof v !== "string") return null;
+  if (v.startsWith("axis")) return { kind: "axis", index: Number(v.slice(4)), rest: kind === "steer" ? 0 : 1, end: kind === "steer" ? 1 : -1, legacy: true, positive: !!inputConfig.pedalsPositive };
+  if (v.startsWith("button")) return { kind: "button", index: Number(v.slice(6)) };
+  return null;
+}
+function defaultProfile(pad) {
+  const preset = presetFor(pad);
+  if (preset && isWheelDevice(pad)) {
+    return { source: "preset", presetName: preset.name, wheel: true,
+      steer: cloneBinding(preset.steer), gas: cloneBinding(preset.gas), brake: cloneBinding(preset.brake), clutch: cloneBinding(preset.clutch),
+      handbrake: cloneBinding(preset.handbrake), horn: cloneBinding(preset.horn), camera: cloneBinding(preset.camera), reset: cloneBinding(preset.reset),
+      gearUp: cloneBinding(preset.gearUp), gearDown: cloneBinding(preset.gearDown),
+      deadzone: 0.02, sensitivity: 1, linearity: 1, invertSteer: false };
+  }
+  if (pad && pad.mapping === "standard") {
+    return { source: "standard", wheel: false,
+      steer: { kind: "axis", index: 0, rest: 0, end: 1 }, gas: { kind: "button", index: 7 }, brake: { kind: "button", index: 6 },
+      handbrake: { kind: "button", index: 0 }, clutch: null, horn: null, camera: null, reset: null, gearUp: null, gearDown: null,
+      deadzone: 0.07, sensitivity: Number(inputConfig.sensitivity || 1.25), linearity: 1, invertSteer: false };
+  }
+  // Неизвестное нестандартное устройство: берём прежние ручные назначения из старого меню.
+  return { source: "legacy", wheel: isWheelDevice(pad),
+    steer: bindingFromLegacy(inputConfig.steer, "steer") || { kind: "axis", index: 0, rest: 0, end: 1 },
+    gas: bindingFromLegacy(inputConfig.gas, "pedal") || { kind: "button", index: 7 },
+    brake: bindingFromLegacy(inputConfig.brake, "pedal") || { kind: "button", index: 6 },
+    handbrake: bindingFromLegacy(inputConfig.handbrake, "pedal"),
+    clutch: null, horn: null, camera: null, reset: null, gearUp: null, gearDown: null,
+    deadzone: 0.04, sensitivity: Number(inputConfig.sensitivity || 1.25), linearity: 1, invertSteer: !!inputConfig.invertSteer,
+    invertGas: !!inputConfig.invertGas, invertBrake: !!inputConfig.invertBrake };
+}
+function profileFor(pad) {
+  if (!pad) return null;
+  const key = pad.id || "unknown";
+  if (!wheelProfiles[key]) wheelProfiles[key] = defaultProfile(pad);
+  return wheelProfiles[key];
+}
+function saveWheelProfiles() {
+  try { localStorage.setItem("driveHorizonWheelsV1", JSON.stringify(wheelProfiles)); } catch (e) { /* ignore */ }
+}
+function loadWheelProfiles() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("driveHorizonWheelsV1") || "{}");
+    if (saved && typeof saved === "object") Object.assign(wheelProfiles, saved);
+  } catch (e) { /* ignore */ }
+}
+function rawValue(pad, b) {
+  if (!pad || !b) return 0;
+  if (b.kind === "axis") return Number(pad.axes[b.index] ?? 0);
+  const btn = pad.buttons[b.index];
+  return btn ? Number(btn.value ?? (btn.pressed ? 1 : 0)) : 0;
+}
+function steerFromProfile(pad, prof) {
+  const b = prof.steer;
+  if (!b) return 0;
+  let v;
+  if (b.kind === "button") {
+    v = 0;
+  } else {
+    const span = (b.end ?? 1) - (b.rest ?? 0);
+    v = Math.abs(span) < 0.05 ? 0 : (rawValue(pad, b) - (b.rest ?? 0)) / span;
+  }
+  if (prof.invertSteer) v = -v;
+  const dz = clamp(Number(prof.deadzone ?? 0.03), 0, 0.4);
+  const a = Math.abs(v);
+  if (a <= dz) return 0;
+  let n = Math.min(1, (a - dz) / (1 - dz));
+  n = Math.pow(n, clamp(Number(prof.linearity || 1), 0.4, 2.5));
+  // Угол поворота: браузер всегда отдаёт полный ход руля как -1..1. Если выбран угол меньше,
+  // чем выставлен в драйвере (например 360° из 900°), полный поворот в игре достигается раньше.
+  const rot = Number(prof.rotation || 0), devRot = Number(prof.deviceRotation || 900);
+  const rotScale = rot > 0 && devRot > 0 ? clamp(devRot / rot, 0.25, 5) : 1;
+  return clamp(Math.sign(v) * n * Number(prof.sensitivity || 1) * rotScale, -1, 1);
+}
+function pedalFromProfile(pad, b, invert) {
+  if (!b) return 0;
+  let v;
+  if (b.kind === "button") v = rawValue(pad, b);
+  else if (b.legacy) {
+    const raw = rawValue(pad, b);
+    v = clamp(b.positive ? raw : (raw + 1) / 2, 0, 1);
+  } else {
+    const span = (b.end ?? -1) - (b.rest ?? 1);
+    v = Math.abs(span) < 0.05 ? 0 : (rawValue(pad, b) - (b.rest ?? 1)) / span;
+  }
+  if (invert) v = 1 - v;
+  if (v < 0.02) v = 0;
+  return clamp(v, 0, 1);
+}
+function buttonPressed(pad, b) {
+  if (!pad || !b) return false;
+  if (b.kind === "button") return !!(pad.buttons[b.index]?.pressed);
+  return pedalFromProfile(pad, b, false) > 0.55;
+}
+function edgePressed(pad, b, name) {
+  const now = buttonPressed(pad, b);
+  const key = pad.index + ":" + name;
+  const was = !!wheelPrevButtons[key];
+  wheelPrevButtons[key] = now;
+  return now && !was;
+}
+
+function readPadProfile(pad) {
+  const prof = profileFor(pad);
+  const out = {
+    pad, prof,
+    steer: steerFromProfile(pad, prof),
+    throttle: pedalFromProfile(pad, prof.gas, prof.invertGas),
+    brake: pedalFromProfile(pad, prof.brake, prof.invertBrake),
+    handbrake: pedalFromProfile(pad, prof.handbrake, false) > 0.55,
+    clutch: pedalFromProfile(pad, prof.clutch, false),
+    horn: false
+  };
+  if (prof.horn) out.horn = buttonPressed(pad, prof.horn);
+  else {
+    const b2 = pad.buttons[2]?.pressed, b3 = pad.buttons[3]?.pressed, b5 = pad.buttons[5]?.pressed;
+    out.horn = !prof.wheel && !!(b2 || b3 || b5);
+  }
+  if (edgePressed(pad, prof.camera, "camera")) cycleCameraMode();
+  if (edgePressed(pad, prof.reset, "reset")) restartGame();
+  if (edgePressed(pad, prof.gearUp, "gearUp")) shiftManualGear(1);
+  if (edgePressed(pad, prof.gearDown, "gearDown")) shiftManualGear(-1);
+  return out;
+}
+
+// Несколько устройств сразу: руль и отдельный USB-блок педалей видны браузеру как два
+// устройства. Берём руль с основного, а газ/тормоз/сцепление — максимум по всем
+// устройствам, у которых профиль надёжный (пресет, калибровка или стандартный геймпад).
+function pollWheelProfile(pad) {
+  const pads = getPads();
+  const reads = [readPadProfile(pad)];
+  pads.forEach(p => {
+    if (p.index === pad.index) return;
+    const prof = profileFor(p);
+    if (prof.source === "legacy") return; // неизвестное устройство без калибровки не подмешиваем
+    reads.push(readPadProfile(p));
+  });
+  let steerRead = reads[0];
+  if (!steerRead.prof.wheel) {
+    const wheelRead = reads.find(r => r.prof.wheel);
+    if (wheelRead && Math.abs(steerRead.steer) < 0.02) steerRead = wheelRead;
+  }
+  hardware.steer = steerRead.steer;
+  hardware.throttle = Math.max(...reads.map(r => r.throttle));
+  hardware.brake = Math.max(...reads.map(r => r.brake));
+  hardware.handbrake = reads.some(r => r.handbrake);
+  hardware.clutch = Math.max(...reads.map(r => r.clutch));
+  hardware.horn = reads.some(r => r.horn);
+  updateWheelListen(pad);
+  updateWheelLiveView(pad, reads[0].prof);
+}
+
+// Ручное переключение передач кнопками руля: ограничивает максимум передачи.
+function shiftManualGear(dir) {
+  const spec = carSpec();
+  const count = spec.gears || 6;
+  if (!state.manualGear) state.manualGear = Math.max(1, state.gearIndex || 1);
+  state.manualGear = clamp(state.manualGear + dir, 1, count);
+  state.manualGearUntil = clock.now + 6;
+  toast("Передача " + state.manualGear + " (ручной режим на 6 с)");
+}
+
+function rumblePad(intensity) {
+  try {
+    const pad = getPads().find(p => p.index === state.gamepadIndex);
+    const act = pad && (pad.vibrationActuator || (pad.hapticActuators && pad.hapticActuators[0]));
+    if (act && act.playEffect && clock.now - wheelRumbleAt > 0.25) {
+      wheelRumbleAt = clock.now;
+      act.playEffect("dual-rumble", { duration: 180, strongMagnitude: clamp(intensity, 0, 1), weakMagnitude: clamp(intensity * 0.6, 0, 1) }).catch(() => {});
+    }
+  } catch (e) { /* нет вибрации */ }
+}
+
+// ---- Мастер калибровки ----
+function snapshotPad(pad) {
+  return { axes: Array.from(pad.axes), buttons: pad.buttons.map(b => Number(b.value ?? (b.pressed ? 1 : 0))) };
+}
+function startWheelListen(target) {
+  const pad = getPads().find(p => p.index === state.gamepadIndex) || getPads()[0];
+  if (!pad) { toast("Сначала подключи руль и нажми на нём кнопку"); return; }
+  wheelListen = { target, base: snapshotPad(pad), best: null, started: performance.now(), stage: target === "steer" ? "turn" : "press", peak: null };
+  setWheelWizardText(target === "steer" ? "Поверни руль до упора в любую сторону и держи…" : "Нажми " + wheelTargetName(target) + " до упора и держи…");
+}
+function wheelTargetName(t) {
+  return { steer: "руль", gas: "педаль газа", brake: "педаль тормоза", clutch: "педаль сцепления", handbrake: "ручник", horn: "сигнал", camera: "кнопку камеры", reset: "кнопку перезапуска", gearUp: "подрулевой лепесток «передача вверх»", gearDown: "подрулевой лепесток «передача вниз»" }[t] || t;
+}
+function setWheelWizardText(text) {
+  const el = $("wheelWizard");
+  if (el) el.textContent = text;
+}
+function updateWheelListen(pad) {
+  if (!wheelListen) return;
+  const L = wheelListen;
+  const cur = snapshotPad(pad);
+  const isButtonTarget = ["camera", "reset", "gearUp", "gearDown", "horn"].includes(L.target);
+  let best = L.best;
+  cur.axes.forEach((v, i) => {
+    if (isButtonTarget) return;
+    const d = Math.abs(v - (L.base.axes[i] ?? 0));
+    if (d > 0.35 && (!best || d > best.delta)) best = { kind: "axis", index: i, delta: d, rest: L.base.axes[i] ?? 0, value: v };
+  });
+  cur.buttons.forEach((v, i) => {
+    const d = Math.abs(v - (L.base.buttons[i] ?? 0));
+    const thr = L.target === "steer" ? 2 : 0.5;
+    if (d > thr && (!best || d > best.delta)) best = { kind: "button", index: i, delta: d, rest: 0, value: v };
+  });
+  L.best = best;
+  if (performance.now() - L.started > 15000) { wheelListen = null; setWheelWizardText("Время вышло. Нажми «Назначить» ещё раз."); return; }
+  if (!best) return;
+  const prof = profileFor(pad);
+  if (L.target === "steer" && best.kind === "axis") {
+    // Ждём, пока руль вернётся в центр, чтобы записать центр и край.
+    const v = cur.axes[best.index];
+    if (!L.peak || Math.abs(v - best.rest) > Math.abs(L.peak - best.rest)) L.peak = v;
+    if (Math.abs(L.peak - best.rest) > 0.5 && Math.abs(v - best.rest) < 0.15) {
+      prof.steer = { kind: "axis", index: best.index, rest: best.rest, end: L.peak };
+      prof.source = "calibrated";
+      saveWheelProfiles();
+      wheelListen = null;
+      setWheelWizardText("Руль назначен: ось " + best.index + ". Проверь направление и при необходимости включи инверсию.");
+      refreshDevicePanel();
+    } else {
+      setWheelWizardText("Вижу ось " + best.index + ". Теперь верни руль в центр.");
+    }
+    return;
+  }
+  // Педали и кнопки: фиксируем, когда ввод отпущен обратно.
+  const released = best.kind === "axis" ? Math.abs(cur.axes[best.index] - best.rest) < Math.max(0.15, best.delta * 0.25) : (cur.buttons[best.index] ?? 0) < 0.3;
+  if (!L.peak || best.delta > (L.peakDelta || 0)) { L.peak = best.value; L.peakDelta = best.delta; }
+  if (released || best.kind === "button" && released) {
+    const binding = best.kind === "axis" ? { kind: "axis", index: best.index, rest: best.rest, end: L.peak } : { kind: "button", index: best.index };
+    prof[L.target] = binding;
+    prof.source = "calibrated";
+    saveWheelProfiles();
+    const label = wheelTargetName(L.target);
+    wheelListen = null;
+    setWheelWizardText("Назначено: " + label + " → " + (binding.kind === "axis" ? "ось " : "кнопка ") + binding.index + ".");
+    refreshDevicePanel();
+  } else {
+    setWheelWizardText("Вижу " + (best.kind === "axis" ? "ось " : "кнопку ") + best.index + ". Отпусти, чтобы подтвердить.");
+  }
+}
+
+function bindingLabel(b) {
+  if (!b) return "не назначено";
+  return (b.kind === "axis" ? "ось " : "кнопка ") + b.index;
+}
+function updateWheelLiveView(pad, prof) {
+  const box = $("wheelLive");
+  if (!box || $("devicePanel")?.classList.contains("hidden")) return;
+  const axes = Array.from(pad.axes).map((v, i) => "ось " + i + ": " + v.toFixed(2)).join(" · ");
+  const pressed = pad.buttons.map((b, i) => (b.pressed || b.value > 0.5) ? i : null).filter(v => v !== null);
+  box.textContent = axes + (pressed.length ? " · кнопки: " + pressed.join(", ") : "");
+  const bars = { liveSteer: hardware.steer, liveGas: hardware.throttle, liveBrake: hardware.brake, liveClutch: hardware.clutch || 0 };
+  Object.entries(bars).forEach(([id, v]) => { const el = $(id); if (el) el.style.width = Math.round(Math.abs(v) * 100) + "%"; if (el && id === "liveSteer") { el.style.width = Math.round(Math.abs(v) * 50) + "%"; el.style.marginLeft = v < 0 ? (50 - Math.abs(v) * 50) + "%" : "50%"; } });
+}
+function refreshWheelPanel(pad) {
+  const prof = pad ? profileFor(pad) : null;
+  const info = $("wheelProfileInfo");
+  if (info) {
+    if (!prof) info.textContent = "Руль не обнаружен. Подключи его по USB и поверни руль или нажми педаль.";
+    else info.textContent = (prof.wheel ? "Похоже на руль. " : "Похоже на геймпад. ") + "Профиль: " + ({ preset: "пресет «" + prof.presetName + "»", standard: "стандартный геймпад", legacy: "ручное назначение", calibrated: "твоя калибровка" }[prof.source] || prof.source) +
+      " · руль: " + bindingLabel(prof.steer) + " · газ: " + bindingLabel(prof.gas) + " · тормоз: " + bindingLabel(prof.brake) + " · сцепление: " + bindingLabel(prof.clutch);
+  }
+  if (prof) {
+    const set = (id, v) => { const el = $(id); if (el) el.value = v; };
+    set("wheelDeadzone", prof.deadzone ?? 0.03);
+    set("wheelLinearity", prof.linearity ?? 1);
+    set("steerSensitivity", prof.sensitivity ?? 1);
+    const sv = $("sensitivityValue"); if (sv) sv.textContent = Number(prof.sensitivity ?? 1).toFixed(2) + "×";
+    const dz = $("wheelDeadzoneValue"); if (dz) dz.textContent = Math.round((prof.deadzone ?? 0.03) * 100) + "%";
+    const inv = $("invertSteer"); if (inv) inv.checked = !!prof.invertSteer;
+    const ig = $("invertGas"); if (ig) ig.checked = !!prof.invertGas;
+    const ib = $("invertBrake"); if (ib) ib.checked = !!prof.invertBrake;
+    set("wheelRotation", String(prof.rotation || 0));
+    set("wheelDeviceRotation", String(prof.deviceRotation || 900));
+  }
+}
+function bindWheelUI() {
+  loadWheelProfiles();
+  document.querySelectorAll("[data-wheel-bind]").forEach(btn => btn.addEventListener("click", () => startWheelListen(btn.dataset.wheelBind)));
+  const cancel = $("wheelCancelListen");
+  if (cancel) cancel.addEventListener("click", () => { wheelListen = null; setWheelWizardText("Отменено."); });
+  const reset = $("wheelResetProfile");
+  if (reset) reset.addEventListener("click", () => {
+    const pad = getPads().find(p => p.index === state.gamepadIndex);
+    if (pad) { delete wheelProfiles[pad.id || "unknown"]; saveWheelProfiles(); refreshDevicePanel(); toast("Профиль сброшен"); }
+  });
+  const dz = $("wheelDeadzone");
+  if (dz) dz.addEventListener("input", e => {
+    const pad = getPads().find(p => p.index === state.gamepadIndex); if (!pad) return;
+    const prof = profileFor(pad); prof.deadzone = Number(e.target.value); saveWheelProfiles();
+    const v = $("wheelDeadzoneValue"); if (v) v.textContent = Math.round(prof.deadzone * 100) + "%";
+  });
+  const lin = $("wheelLinearity");
+  if (lin) lin.addEventListener("input", e => {
+    const pad = getPads().find(p => p.index === state.gamepadIndex); if (!pad) return;
+    profileFor(pad).linearity = Number(e.target.value); saveWheelProfiles();
+  });
+  const activeProf = () => { const pad = getPads().find(p => p.index === state.gamepadIndex); return pad ? profileFor(pad) : null; };
+  const rot = $("wheelRotation");
+  if (rot) rot.addEventListener("change", e => { const prof = activeProf(); if (!prof) return; prof.rotation = Number(e.target.value); saveWheelProfiles(); });
+  const devRot = $("wheelDeviceRotation");
+  if (devRot) devRot.addEventListener("change", e => { const prof = activeProf(); if (!prof) return; prof.deviceRotation = Number(e.target.value); saveWheelProfiles(); });
+  const combined = $("wheelCombined");
+  if (combined) combined.addEventListener("click", () => {
+    // Совмещённые педали: газ и тормоз на одной оси, газ в одну сторону, тормоз в другую.
+    const pad = getPads().find(p => p.index === state.gamepadIndex); if (!pad) return;
+    const prof = profileFor(pad);
+    if (!prof.gas || prof.gas.kind !== "axis") { toast("Сначала назначь газ"); return; }
+    const g = prof.gas;
+    // Совмещённая ось в покое стоит около центра: тормоз — отклонение в противоположную сторону.
+    const centered = Math.abs(g.rest) < 0.35;
+    const brakeEnd = centered ? g.rest - (g.end - g.rest) : (g.rest > 0 ? -1 : 1);
+    prof.brake = { kind: "axis", index: g.index, rest: centered ? g.rest : 0, end: brakeEnd };
+    prof.combinedPedals = true;
+    prof.source = "calibrated";
+    saveWheelProfiles(); refreshDevicePanel();
+    toast("Тормоз назначен на ту же ось, что газ, в обратную сторону");
+  });
+}
+
+function syncLegacyToProfile(key) {
+  const pad = getPads().find(p => p.index === state.gamepadIndex);
+  if (!pad) return;
+  const prof = profileFor(pad);
+  const b = bindingFromLegacy(inputConfig[key], key === "steer" ? "steer" : "pedal");
+  if (b) prof[key] = b;
+  prof.source = "legacy";
+  saveWheelProfiles();
+}
+function syncLegacyOptionsToProfile() {
+  const pad = getPads().find(p => p.index === state.gamepadIndex);
+  if (!pad) return;
+  const prof = profileFor(pad);
+  prof.invertSteer = !!inputConfig.invertSteer;
+  prof.invertGas = !!inputConfig.invertGas;
+  prof.invertBrake = !!inputConfig.invertBrake;
+  ["gas", "brake"].forEach(k => { if (prof[k] && prof[k].legacy) prof[k].positive = !!inputConfig.pedalsPositive; });
+  saveWheelProfiles();
+}
 function pollHardware() {
   const pads=getPads();
   let pad=pads.find(p=>p.index===state.gamepadIndex);
   if(!pad&&pads.length){pad=pads[0];state.gamepadIndex=pad.index;}
-  if(!pad){hardware.steer=hardware.throttle=hardware.brake=0;hardware.handbrake=false;hardware.horn=false;return;}
-  hardware.steer=readBinding(pad,inputConfig.steer,"steer",inputConfig.invertSteer);
-  hardware.throttle=readBinding(pad,inputConfig.gas,"pedal",inputConfig.invertGas);
-  hardware.brake=readBinding(pad,inputConfig.brake,"pedal",inputConfig.invertBrake);
-  hardware.handbrake=readBinding(pad,inputConfig.handbrake,"pedal",false)>.55;
-  const b2 = pad.buttons[2]?.pressed, b3 = pad.buttons[3]?.pressed, b5 = pad.buttons[5]?.pressed;
-  hardware.horn = !!(b2 || b3 || b5);
+  if(!pad){hardware.steer=hardware.throttle=hardware.brake=0;hardware.handbrake=false;hardware.horn=false;hardware.clutch=0;return;}
+  pollWheelProfile(pad);
 }
 
 function applyQuality(level, fromUser=false) {
@@ -3152,7 +3828,11 @@ function bindControls() {
     if(state.running&&!state.paused&&!isMobile&&(performance.now()-state.lastInputAt>500)) showPause(true);
   });
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&state.running&&!state.paused)showPause(true);});
-  window.addEventListener("gamepadconnected",e=>{state.gamepadIndex=e.gamepad.index;refreshDevicePanel();toast("Подключено: "+e.gamepad.id);});
+  window.addEventListener("gamepadconnected",e=>{
+    const current = getPads().find(p => p.index === state.gamepadIndex);
+    if (!current || !(isWheelDevice(current) && !isWheelDevice(e.gamepad))) state.gamepadIndex = e.gamepad.index;
+    refreshDevicePanel(); toast("Подключено: " + e.gamepad.id + (isWheelDevice(e.gamepad) ? " · похоже на руль" : ""));
+  });
   window.addEventListener("gamepaddisconnected",e=>{if(state.gamepadIndex===e.gamepad.index)state.gamepadIndex=null;hardware.steer=hardware.throttle=hardware.brake=0;hardware.handbrake=false;hardware.horn=false;refreshDevicePanel();toast("Контроллер отключён");});
   document.addEventListener("touchmove", e => {
     if (!e.target.closest(".start-card, .device-panel, .pause-panel, .overlay")) e.preventDefault();
@@ -3190,9 +3870,9 @@ function bindUI() {
   $("deviceCloseBottom").addEventListener("click",()=>$("devicePanel").classList.add("hidden"));
   $("refreshDevicesBtn").addEventListener("click",refreshDevicePanel);
   $("deviceSelect").addEventListener("change",e=>{state.gamepadIndex=e.target.value===""?null:Number(e.target.value);refreshDevicePanel();});
-  ["steerSource","gasSource","brakeSource","handbrakeSource"].forEach(id=>$(id).addEventListener("change",e=>{const key={steerSource:"steer",gasSource:"gas",brakeSource:"brake",handbrakeSource:"handbrake"}[id];inputConfig[key]=e.target.value;saveInputConfig();}));
-  [["invertSteer","invertSteer"],["invertGas","invertGas"],["invertBrake","invertBrake"],["pedalsPositive","pedalsPositive"]].forEach(([id,key])=>$(id).addEventListener("change",e=>{inputConfig[key]=e.target.checked;saveInputConfig();}));
-  $("steerSensitivity").addEventListener("input",e=>{inputConfig.sensitivity=Number(e.target.value);$("sensitivityValue").textContent=inputConfig.sensitivity.toFixed(1)+"×";saveInputConfig();});
+  ["steerSource","gasSource","brakeSource","handbrakeSource"].forEach(id=>$(id).addEventListener("change",e=>{const key={steerSource:"steer",gasSource:"gas",brakeSource:"brake",handbrakeSource:"handbrake"}[id];inputConfig[key]=e.target.value;syncLegacyToProfile(key);saveInputConfig();}));
+  [["invertSteer","invertSteer"],["invertGas","invertGas"],["invertBrake","invertBrake"],["pedalsPositive","pedalsPositive"]].forEach(([id,key])=>$(id).addEventListener("change",e=>{inputConfig[key]=e.target.checked;saveInputConfig();syncLegacyOptionsToProfile();}));
+  $("steerSensitivity").addEventListener("input",e=>{inputConfig.sensitivity=Number(e.target.value);$("sensitivityValue").textContent=inputConfig.sensitivity.toFixed(1)+"×";saveInputConfig();const spad=getPads().find(p=>p.index===state.gamepadIndex);if(spad){profileFor(spad).sensitivity=Number(e.target.value);saveWheelProfiles();}});
   $("timeBtn").addEventListener("click",()=>{const modes=["sunset","day","night"];applyTime(modes[(modes.indexOf(state.time)+1)%modes.length]);toast("Время суток: "+(state.time==="day"?"день":state.time==="night"?"ночь":"закат"));});
   $("qualityBtn").addEventListener("click", cycleQuality);
   $("soundBtn").addEventListener("click",()=>{
@@ -3213,6 +3893,26 @@ function bindUI() {
     state.paint=btn.dataset.paint;document.querySelectorAll(".paint").forEach(b=>b.classList.toggle("active",b===btn));updateCarPaint();
   }));
   const mm=$("minimap"); if(mm) minimapContext=mm.getContext("2d");
+  bindMapPicker();
+}
+
+function bindMapPicker() {
+  document.querySelectorAll(".map-card-btn").forEach(btn => {
+    const active = btn.dataset.map === mapId;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.map;
+      if (!MAPS[next] || next === mapId) return;
+      try { localStorage.setItem("driveHorizonMap", next); } catch (e) { /* ignore */ }
+      const url = new URL(location.href);
+      url.searchParams.set("map", next);
+      location.href = url.toString();
+    });
+  });
+  const route = document.querySelector(".route-label span:nth-child(2)");
+  if (route) route.textContent = mapDef.route;
+  document.body.dataset.map = mapId;
 }
 
 function loop(now) {
@@ -3279,12 +3979,12 @@ function init() {
     applyQuality(state.qualityLevel, false);
     renderer.setSize(window.innerWidth,window.innerHeight,false);
     renderer.outputColorSpace=THREE.SRGBColorSpace;
-    renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
-    renderer.shadowMap.enabled=qcfg().shadows;renderer.shadowMap.type=qcfg().softShadows?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.82;
+    renderer.shadowMap.enabled=qcfg().shadows;renderer.shadowMap.type=THREE.PCFShadowMap;
     sceneHost.appendChild(renderer.domElement);
     attachContextHandlers(renderer.domElement);
     scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0xc88e79,.00085);
-    camera=new THREE.PerspectiveCamera(62,window.innerWidth/window.innerHeight,.08,2800);
+    camera=new THREE.PerspectiveCamera(62,window.innerWidth/window.innerHeight,.08,6000);
     ambientLight=new THREE.HemisphereLight(0xc5e0ec,0x5d654f,.8);scene.add(ambientLight);
     directionalLight=new THREE.DirectionalLight(0xffe2c1,2.1);directionalLight.position.set(-120,180,-80);
     directionalLight.castShadow=qcfg().shadows;directionalLight.shadow.mapSize.set(qcfg().shadowSize,qcfg().shadowSize);
@@ -3307,7 +4007,7 @@ function init() {
         }else{
           composer.addPass(new RenderPass(scene,camera));
         }
-        bloomPass=new UnrealBloomPass(new THREE.Vector2(window.innerWidth,window.innerHeight),qcfg().bloom,.38,.88);
+        bloomPass=new UnrealBloomPass(new THREE.Vector2(window.innerWidth,window.innerHeight),qcfg().bloom,.32,12.0);
         composer.addPass(bloomPass);
         if(qcfg().smaa){
           smaaPass=new SMAAPass();
@@ -3323,7 +4023,7 @@ function init() {
     if(CAR_OPTIONS[savedCar])state.car=savedCar;
     player=new THREE.Group();playerFallback=makeCar(state.paint);player.add(playerFallback);scene.add(player);addPlayerHeadlights();
     createTraffic();buildCockpit();updateCameraButton();drawMiniMap();bindControls();bindUI();window.addEventListener("resize",resize);
-    loadInputConfig();refreshDevicePanel();updateCarSelectionUI();
+    loadInputConfig();bindWheelUI();refreshDevicePanel();updateCarSelectionUI();
     loadCar(state.car);
     state.worldReady = true;
     window.__DRIVE_HORIZON_READY = true;
@@ -3333,10 +4033,36 @@ function init() {
           speed: state.speed, running: state.running, paused: state.paused,
           damage: state.damage, score: state.score, collisions: state.collisionCount,
           quality: state.qualityLevel, horn: state.hornTimer > 0, ready: true,
-          lateral: state.lateral, gas: !!controls.gas,
+          lateral: state.lateral, gas: !!controls.gas, map: mapId, grade: state.slopeGrade || 0,
+          y: player ? player.position.y : 0, progress: state.progress, trackLength,
           realInterior: !!player?.userData.realInterior
         };
       },
+      debugToggle(what, on) {
+        if (what === "bloom" && bloomPass) bloomPass.enabled = on;
+        if (what === "ssao" && typeof ssaoPass !== "undefined" && ssaoPass) ssaoPass.enabled = on;
+        if (what === "env") scene.environmentIntensity = on ? 0.36 : 0;
+        if (what === "road") scene.traverse(o => { if (o.material && o.material === roadAsphaltMat) o.visible = on; });
+        if (what === "player") player.visible = on;
+        if (what.startsWith("kid:")) { const i = Number(what.slice(4)); const k = player.children[i]; if (k) k.visible = on; }
+        if (what === "listkids") return player.children.map((k, i) => ({ i, t: k.type, n: k.name, vis: k.visible, kids: k.children.length, p: k.position.toArray().map(v => +v.toFixed(2)), names: k.children.slice(0, 40).map(c => c.name + ":" + c.type + (c.visible ? "" : "(hidden)")) }));
+        if (what === "sprites") { const out = []; scene.traverse(o => { if (o.isSprite || o.isPoints) { const wp = new THREE.Vector3(); o.getWorldPosition(wp); const sp = wp.clone().project(camera); out.push({ t: o.type, vis: o.visible, wp: wp.toArray().map(v => +v.toFixed(1)), sx: Math.round((sp.x + 1) / 2 * 1366), sy: Math.round((1 - sp.y) / 2 * 768), scale: +o.scale.x.toFixed(2), op: o.material?.opacity, col: o.material?.color?.getHexString?.() }); } }); return out; }
+        if (what.startsWith("hideid:")) { const id = Number(what.slice(7)); let f = null; scene.traverse(o => { if (o.id === id) f = o; }); if (f) f.visible = on; return !!f; }
+        if (what.startsWith("pick:")) { const [, x, y] = what.split(":").map(Number); const rc = new THREE.Raycaster(); rc.setFromCamera(new THREE.Vector2(x, y), camera); return rc.intersectObjects(scene.children, true).slice(0, 8).map(h => { const chain = []; let o = h.object; while (o) { chain.push(o.type + (o.name ? "(" + o.name + ")" : "") + (o.visible ? "" : "[hidden]")); o = o.parent; } return { d: +h.distance.toFixed(2), p: h.point.toArray().map(v => +v.toFixed(2)), n: h.face?.normal?.toArray().map(v => +v.toFixed(2)), mat: h.object.material?.type, id: h.object.id, rb: !!h.object.userData.roadBound, col: h.object.material?.color?.getHexString?.(), map: !!h.object.material?.map, vc: h.object.geometry?.attributes?.color ? 1 : 0, cnt: h.object.geometry?.attributes?.position?.count, chain: chain.join("<") }; }); }
+        if (what === "listgrand") { const out = []; player.children.forEach((k, a) => k.traverse(o => { if (o === k) return; const wp = new THREE.Vector3(); o.getWorldPosition(wp); out.push({ a, t: o.type, n: o.name, vis: o.visible, wp: wp.toArray().map(v => +v.toFixed(2)), geo: o.geometry?.type, mat: o.material?.type, col: o.material?.color?.getHexString?.(), op: o.material?.opacity, tr: o.material?.transparent, dw: o.material?.depthWrite, rs: o.receiveShadow, cs: o.castShadow }); })); return out; }
+        if (what.startsWith("grand:")) { const [, a, b] = what.split(":"); const k = player.children[Number(a)]?.children[Number(b)]; if (k) k.visible = on; }
+        if (what === "dir") directionalLight.visible = on;
+        if (what === "hemi") ambientLight.visible = on;
+        if (what === "normal") { roadAsphaltMat.normalMap = on ? roadAsphaltMat.userData.nm || roadAsphaltMat.normalMap : (roadAsphaltMat.userData.nm = roadAsphaltMat.normalMap, null); roadAsphaltMat.needsUpdate = true; }
+        if (what === "points") scene.traverse(o => { if (o.isPointLight || o.isSpotLight) o.visible = on; });
+      },
+      debugRender() { return { exposure: renderer.toneMappingExposure, fog: scene.fog && scene.fog.density, fogColor: scene.fog && scene.fog.color.getHexString(), bloom: bloomPass && bloomPass.strength, composer: !!composer, env: scene.environmentIntensity, quality: state.qualityLevel }; },
+      setPost(v) { if (!v) composer = null; },
+      debugScene() {
+        return scene.children.map(o => ({ t: o.type, g: o.geometry?.type, n: o.name, p: o.position.toArray().map(v=>Math.round(v)), s: o.scale.x, vis: o.visible, copy: !!o.userData.straightCopy, kids: o.children.length, r: o.geometry?.boundingSphere?.radius ? Math.round(o.geometry.boundingSphere.radius) : null }));
+      },
+      getHardware() { return { steer: hardware.steer, throttle: hardware.throttle, brake: hardware.brake, handbrake: hardware.handbrake, clutch: hardware.clutch || 0, horn: hardware.horn }; },
+      openDevices() { $("devicePanel").classList.remove("hidden"); refreshDevicePanel(); },
       start: startGame, honk: () => honk(false), applyTime, restart: restartGame,
       setControl(key, value) { if (key in controls) controls[key] = !!value; },
       setSpeedLines: setSpeedLinesOn,

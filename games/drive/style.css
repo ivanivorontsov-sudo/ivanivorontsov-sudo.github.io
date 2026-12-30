@@ -240,3 +240,31 @@ html.touch-ui .analog-hud{width:116px;height:116px;bottom:max(86px,calc(env(safe
 
 /* Hide the shared site footer note on this fullscreen game page. */
 [data-site-footer-note]{display:none!important}
+
+/* Карта и маленькая ссылка поддержки (только в паузе) */
+.site-support,[data-site-footer-note]{display:none!important}
+.map-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.map-card-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 9px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.035);cursor:pointer;text-align:left;transition:.2s}
+.map-card-btn b{font-size:10px;color:#e6eef2;font-weight:800}
+.map-card-btn small{font-size:8px;color:#93a7b3;line-height:1.35}
+.map-card-btn.active{border-color:rgba(116,224,218,.75);background:rgba(99,202,197,.13);box-shadow:inset 0 0 0 1px rgba(116,224,218,.12)}
+.map-picker.compact{margin:4px 0 2px}
+.map-picker.compact .map-card-btn{align-items:center;padding:8px 4px}
+.pause-map-title{margin:12px 0 6px}
+.support-mini{display:inline-block;margin-top:12px;font-size:9px;color:#9fb2bd;text-decoration:none;opacity:.8}
+.support-mini:hover{color:#fff;opacity:1}
+.grade-chip{font-variant-numeric:tabular-nums}
+@media(max-width:420px){.map-card-btn small{font-size:7px}}
+
+.wheel-setup{margin:12px 0 14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+.wheel-profile,.wheel-live,.wheel-wizard{font-size:11px;line-height:1.5;color:#c5d3dc;margin:6px 0;overflow-wrap:anywhere}
+.wheel-live{font-variant-numeric:tabular-nums;color:#9fb4c0}
+.wheel-wizard{color:#f0c98a}
+.wheel-bars{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 12px;margin:6px 0 10px}
+.wheel-bars>div{display:flex;align-items:center;gap:8px;font-size:10px;color:#aebfc9}
+.wheel-bar{position:relative;flex:1;height:7px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.wheel-bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#6fd9d6,#f0c98a)}
+.wheel-bind-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.wheel-bind-grid .secondary-btn,.wheel-extra .secondary-btn{margin-top:0;padding:9px 6px}
+.wheel-extra{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+@media(max-width:520px){.wheel-extra{grid-template-columns:1fr}}
