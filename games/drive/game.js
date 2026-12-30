@@ -4038,29 +4038,6 @@ function init() {
           realInterior: !!player?.userData.realInterior
         };
       },
-      debugToggle(what, on) {
-        if (what === "bloom" && bloomPass) bloomPass.enabled = on;
-        if (what === "ssao" && typeof ssaoPass !== "undefined" && ssaoPass) ssaoPass.enabled = on;
-        if (what === "env") scene.environmentIntensity = on ? 0.36 : 0;
-        if (what === "road") scene.traverse(o => { if (o.material && o.material === roadAsphaltMat) o.visible = on; });
-        if (what === "player") player.visible = on;
-        if (what.startsWith("kid:")) { const i = Number(what.slice(4)); const k = player.children[i]; if (k) k.visible = on; }
-        if (what === "listkids") return player.children.map((k, i) => ({ i, t: k.type, n: k.name, vis: k.visible, kids: k.children.length, p: k.position.toArray().map(v => +v.toFixed(2)), names: k.children.slice(0, 40).map(c => c.name + ":" + c.type + (c.visible ? "" : "(hidden)")) }));
-        if (what === "sprites") { const out = []; scene.traverse(o => { if (o.isSprite || o.isPoints) { const wp = new THREE.Vector3(); o.getWorldPosition(wp); const sp = wp.clone().project(camera); out.push({ t: o.type, vis: o.visible, wp: wp.toArray().map(v => +v.toFixed(1)), sx: Math.round((sp.x + 1) / 2 * 1366), sy: Math.round((1 - sp.y) / 2 * 768), scale: +o.scale.x.toFixed(2), op: o.material?.opacity, col: o.material?.color?.getHexString?.() }); } }); return out; }
-        if (what.startsWith("hideid:")) { const id = Number(what.slice(7)); let f = null; scene.traverse(o => { if (o.id === id) f = o; }); if (f) f.visible = on; return !!f; }
-        if (what.startsWith("pick:")) { const [, x, y] = what.split(":").map(Number); const rc = new THREE.Raycaster(); rc.setFromCamera(new THREE.Vector2(x, y), camera); return rc.intersectObjects(scene.children, true).slice(0, 8).map(h => { const chain = []; let o = h.object; while (o) { chain.push(o.type + (o.name ? "(" + o.name + ")" : "") + (o.visible ? "" : "[hidden]")); o = o.parent; } return { d: +h.distance.toFixed(2), p: h.point.toArray().map(v => +v.toFixed(2)), n: h.face?.normal?.toArray().map(v => +v.toFixed(2)), mat: h.object.material?.type, id: h.object.id, rb: !!h.object.userData.roadBound, col: h.object.material?.color?.getHexString?.(), map: !!h.object.material?.map, vc: h.object.geometry?.attributes?.color ? 1 : 0, cnt: h.object.geometry?.attributes?.position?.count, chain: chain.join("<") }; }); }
-        if (what === "listgrand") { const out = []; player.children.forEach((k, a) => k.traverse(o => { if (o === k) return; const wp = new THREE.Vector3(); o.getWorldPosition(wp); out.push({ a, t: o.type, n: o.name, vis: o.visible, wp: wp.toArray().map(v => +v.toFixed(2)), geo: o.geometry?.type, mat: o.material?.type, col: o.material?.color?.getHexString?.(), op: o.material?.opacity, tr: o.material?.transparent, dw: o.material?.depthWrite, rs: o.receiveShadow, cs: o.castShadow }); })); return out; }
-        if (what.startsWith("grand:")) { const [, a, b] = what.split(":"); const k = player.children[Number(a)]?.children[Number(b)]; if (k) k.visible = on; }
-        if (what === "dir") directionalLight.visible = on;
-        if (what === "hemi") ambientLight.visible = on;
-        if (what === "normal") { roadAsphaltMat.normalMap = on ? roadAsphaltMat.userData.nm || roadAsphaltMat.normalMap : (roadAsphaltMat.userData.nm = roadAsphaltMat.normalMap, null); roadAsphaltMat.needsUpdate = true; }
-        if (what === "points") scene.traverse(o => { if (o.isPointLight || o.isSpotLight) o.visible = on; });
-      },
-      debugRender() { return { exposure: renderer.toneMappingExposure, fog: scene.fog && scene.fog.density, fogColor: scene.fog && scene.fog.color.getHexString(), bloom: bloomPass && bloomPass.strength, composer: !!composer, env: scene.environmentIntensity, quality: state.qualityLevel }; },
-      setPost(v) { if (!v) composer = null; },
-      debugScene() {
-        return scene.children.map(o => ({ t: o.type, g: o.geometry?.type, n: o.name, p: o.position.toArray().map(v=>Math.round(v)), s: o.scale.x, vis: o.visible, copy: !!o.userData.straightCopy, kids: o.children.length, r: o.geometry?.boundingSphere?.radius ? Math.round(o.geometry.boundingSphere.radius) : null }));
-      },
       getHardware() { return { steer: hardware.steer, throttle: hardware.throttle, brake: hardware.brake, handbrake: hardware.handbrake, clutch: hardware.clutch || 0, horn: hardware.horn }; },
       openDevices() { $("devicePanel").classList.remove("hidden"); refreshDevicePanel(); },
       start: startGame, honk: () => honk(false), applyTime, restart: restartGame,
