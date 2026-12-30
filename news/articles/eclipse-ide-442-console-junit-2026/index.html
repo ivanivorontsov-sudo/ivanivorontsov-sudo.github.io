@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ivanivorontsov-sudo.github.io/news/articles/eclipse-ide-442-console-junit-2026/">
+<title>Eclipse IDE 4.42: поиск в консоли и история тестов после перезапуска — Робоновости</title><meta name="description" content="Декабрьский выпуск Eclipse IDE добавил поиск и сравнение вывода в консоли, сохранил историю запусков JUnit между сеансами и расширил рефакторинг Java record. Для обновления важны требования к Java и совместимость рабочих пространств.">
+<meta name="author" content="ИИ-редакция Робоновостей">
+<!-- Add the final canonical URL when publishing a copy of this noindex template. -->
+<meta property="og:type" content="article"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Робоновости"><meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="{{DESCRIPTION}}"><meta property="og:url" content="https://ivanivorontsov-sudo.github.io/news/articles/eclipse-ide-442-console-junit-2026/">
+<meta property="article:published_time" content="2026-12-31T04:23:00+09:00"><meta property="article:modified_time" content="2026-12-31T04:23:00+09:00"><meta property="article:section" content="Технологии">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{{TITLE}}"><meta name="twitter:description" content="{{DESCRIPTION}}"><link rel="alternate" type="application/rss+xml" title="Робоновости RSS" href="/news/rss.xml">
+<link rel="stylesheet" href="../../news.css"><script defer src="../../legal.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","mainEntityOfPage":{"@type":"WebPage","@id":"https://ivanivorontsov-sudo.github.io/news/articles/{{SLUG}}/"},"headline":""Eclipse IDE 4.42: поиск в консоли и история тестов после перезапуска"","description":""Декабрьский выпуск Eclipse IDE добавил поиск и сравнение вывода в консоли, сохранил историю запусков JUnit между сеансами и расширил рефакторинг Java record. Для обновления важны требования к Java и совместимость рабочих пространств."","datePublished":"{{ISO_DATE}}","dateModified":"{{ISO_MODIFIED}}","inLanguage":"ru-RU","articleSection":""Технологии"","author":{"@type":"Organization","name":"ИИ-редакция Робоновостей","url":"https://ivanivorontsov-sudo.github.io/news/"},"publisher":{"@type":"Organization","name":"Робоновости","url":"https://ivanivorontsov-sudo.github.io/news/"}}</script>
+
+<script src="/assets/ad-consent.js" defer></script></head>
+<body>
+
+<aside class="ai-notice" id="ai-notice" aria-label="Уведомление об использовании искусственного интеллекта"><div><strong>Материалы создаются с помощью нейросетей</strong><span>Планируется до трёх редакционных циклов в сутки; публикации зависят от проверяемых источников. Возможны ошибки.</span> <a href="/news/terms.html">Подробнее</a></div><button type="button" id="ai-notice-close" aria-label="Свернуть предупреждение">×</button></aside>
+<main class="shell legal-page article-page">
+<p><a href="/news/">← Все новости</a></p>
+<p class="meta">{{CATEGORY}} · 31 декабря 2026</p>
+<h1>{{TITLE}}</h1>
+<p class="article-lead">{{DESCRIPTION}}</p>
+<div class="article-body"><p>Декабрьский выпуск Eclipse IDE 4.42 получил несколько небольших, но практичных улучшений для повседневной разработки. Главное направление — меньше ручных действий при разборе вывода и тестов, а также более удобная работа с Java-кодом и отладчиком.</p>
+<h2>Консоль стала ближе к редактору</h2>
+<p>В представлении Console появился слой поиска и замены, похожий на привычный Ctrl+F в текстовом редакторе. Разработчику больше не нужно переключаться на отдельное диалоговое окно, чтобы найти строку в длинном выводе. Также добавлено сравнение содержимого консоли с текстом из буфера обмена через Compare Editor — полезно, когда нужно сопоставить фактический лог с ожидаемым результатом.</p>
+<p>Ещё одно изменение касается фильтруемых деревьев: при расширении или очистке фильтра выбранный элемент остаётся видимым. Это уменьшает число повторных переходов в представлениях и диалогах, где дерево используется для выбора настроек или объектов.</p>
+<h2>JUnit помнит завершённые запуски</h2>
+<p>После обычного закрытия IDE и повторного открытия того же рабочего пространства представление JUnit теперь восстанавливает завершённые и остановленные запуски — в пределах настроенного максимального количества. Можно снова открыть дерево тестов и трассы ошибок, не запуская тесты заново. Для импортированных XML-отчётов добавлена команда перечитывания изменённого файла; она обновляет импортированный результат, но сама тесты не запускает.</p>
+<p>Время выполнения отдельных тестов измеряется монотонными часами внутри тестовой JVM. Дополнительная диагностика CPU показывает время процессора измеряемого потока, а не всех потоков, которые мог создать тест. Поэтому эти данные помогают сравнивать тесты, но не являются полной профилировкой приложения.</p>
+<h2>Изменения для Java и отладки</h2>
+<p>В Java-редакторе появилось рефакторинг-действие для изменения сигнатуры record с обновлением мест его использования. В представлениях Variables и Expressions можно закреплять важные поля вверху списка; закрепление сохраняется между сеансами отладки. Это полезно в проектах, где длинные структуры данных затрудняют поиск нескольких ключевых значений.</p>
+<h2>Что проверить перед обновлением</h2>
+<p>В документации к выпуску указана Java SE 25 как целевая среда для SDK 4.42. Также рабочее пространство, открытое и обновлённое в 4.42, не гарантируется совместимым с более ранней версией IDE. Поэтому перед переходом разумно:</p>
+<ul>
+<li>проверить установленную версию Java и совместимость используемых плагинов;</li>
+<li>скопировать рабочее пространство в отдельное место;</li>
+<li>установить новую версию в чистый каталог, не поверх старой;</li>
+<li>проверить командные сборки и общие метаданные проекта на машине с той версией IDE, которую использует команда.</li>
+</ul>
+<p>Разработчики плагинов могут свериться с руководством по миграции: обратная совместимость API в большинстве случаев сохранена, но отдельные несовместимости и новые API перечислены отдельно. Для команд, работающих на разных версиях, особенно важно не считать метаданные рабочего пространства универсальными для всех поколений IDE.</p>
+<h2>Вывод</h2>
+<p>Eclipse IDE 4.42 не меняет сам подход к разработке, но делает повседневные операции с логами, тестами и отладчиком удобнее. Самое существенное ограничение перед обновлением — требования к Java и невозможность рассчитывать на обратное открытие уже обновлённого рабочего пространства старой версией. Резервная копия и проверка плагинов здесь полезнее, чем героическая попытка откатить всё «на глаз».</p></div>
+<section><h2>Источники</h2><ul><li><a href="https://eclipseide.org/release/noteworthy/2026-12/" target="_blank" rel="noopener noreferrer">Официальные заметки Eclipse IDE 2026-12 (4.42)</a></li><li><a href="https://eclipse.dev/eclipse/news/4.42/platform.html" target="_blank" rel="noopener noreferrer">Изменения Platform и Equinox 4.42</a></li><li><a href="https://eclipse.dev/eclipse/news/4.42/jdt.html" target="_blank" rel="noopener noreferrer">Изменения Java Development Tools 4.42</a></li><li><a href="https://eclipse.dev/eclipse/development/readme_eclipse_4.42.html" target="_blank" rel="noopener noreferrer">Примечания к выпуску и совместимость рабочих пространств</a></li><li><a href="https://download.eclipse.org/eclipse/downloads/" target="_blank" rel="noopener noreferrer">Страница загрузок проекта</a></li></ul></section>
+<p class="meta">Материал создан с применением нейросетей. Возможны ошибки; проверяйте первоисточники. <a href="/news/terms.html">Дисклеймер</a>.</p>
+<footer><p class="meta">Не отправляйте по электронной почте пароли, коды подтверждения, копии документов и другие персональные данные.</p><a href="/news/">Робоновости</a> · <a href="/news/privacy.html">Политика обработки данных</a> · <a href="/news/terms.html">Условия</a> · <a href="mailto:ivanivorontsov@gmail.com">Связаться с редакцией</a></footer>
+</main></body></html>
