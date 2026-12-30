@@ -526,7 +526,7 @@ function loadWorldLooks(){
 }
 
 function mountainGeometry(w, h, seed, detail) {
-  const geo = new THREE.ConeGeometry(w, h, detail, Math.max(6, Math.floor(detail * 0.8)), false);
+  const geo = new THREE.ConeGeometry(w, h, detail, Math.max(12, Math.floor(detail * 1.1)), false);
   const pos = geo.attributes.position;
   const colors = new Float32Array(pos.count * 3);
   const low = new THREE.Color(0x4f6a4a), mid = new THREE.Color(0x6d7672), rock = new THREE.Color(0x8a8478), snow = new THREE.Color(0xeef2f4);
@@ -549,13 +549,43 @@ function mountainGeometry(w, h, seed, detail) {
     colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
   }
   geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  // Конус индексированный: вершины одного кольца общие, поэтому нормали получаются гладкими, без плоских граней.
   geo.computeVertexNormals();
   return geo;
 }
+let mountainTexture = null;
+function getMountainTexture() {
+  if (mountainTexture) return mountainTexture;
+  const size = 256;
+  const c = document.createElement("canvas"); c.width = c.height = size;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#d8d8d8"; ctx.fillRect(0, 0, size, size);
+  for (let i = 0; i < 5200; i++) {
+    const v = Math.floor(150 + rand() * 105);
+    ctx.fillStyle = "rgba(" + v + "," + v + "," + Math.min(255, v + 4) + "," + (0.08 + rand() * 0.22) + ")";
+    const s = rand() * 2.6 + 0.4;
+    ctx.fillRect(rand() * size, rand() * size, s, s * (0.6 + rand()));
+  }
+  // Тонкие прожилки и трещины породы.
+  for (let i = 0; i < 70; i++) {
+    ctx.strokeStyle = "rgba(90,88,84," + (0.05 + rand() * 0.12) + ")";
+    ctx.lineWidth = 0.6 + rand() * 1.2;
+    let x = rand() * size, y = rand() * size;
+    ctx.beginPath(); ctx.moveTo(x, y);
+    for (let k = 0; k < 5; k++) { x += (rand() - 0.5) * 26; y += 6 + rand() * 16; ctx.lineTo(x, y); }
+    ctx.stroke();
+  }
+  mountainTexture = new THREE.CanvasTexture(c);
+  mountainTexture.colorSpace = THREE.SRGBColorSpace;
+  mountainTexture.wrapS = mountainTexture.wrapT = THREE.RepeatWrapping;
+  mountainTexture.repeat.set(6, 3);
+  mountainTexture.anisotropy = qcfg().anisotropy;
+  return mountainTexture;
+}
 function addMountains() {
-  const rockMat=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.94,metalness:.0});
+  const rockMat=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.94,metalness:.0,map:getMountainTexture()});
   const count = qcfg().mountains + (state.qualityLevel === "low" ? 4 : 10);
-  const detail = state.qualityLevel==="low" ? 14 : 28;
+  const detail = state.qualityLevel==="low" ? 32 : state.qualityLevel==="medium" ? 56 : 72;
   for(let i=0;i<count;i++){
     const a=rand()*Math.PI*2,d=300+rand()*260,h=70+rand()*150,w=60+rand()*90;
     let x=Math.cos(a)*d,z=Math.sin(a)*d;
@@ -564,7 +594,7 @@ function addMountains() {
     m.position.set(x,h/2-10,z);m.rotation.y=rand()*Math.PI;m.castShadow=false;m.receiveShadow=false;scene.add(m);
   }
   // Дальняя гряда для глубины.
-  const farMat = new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:1,fog:true});
+  const farMat = new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:1,fog:true,map:getMountainTexture()});
   const farN = state.qualityLevel === "low" ? 8 : 16;
   for (let i = 0; i < farN; i++) {
     const a = (i / farN) * Math.PI * 2 + rand() * 0.2, d = 900 + rand() * 250, h = 160 + rand() * 180, w = 180 + rand() * 160;
@@ -861,7 +891,7 @@ function buildHillTerrain() {
   if (vergeMesh) vergeMesh.visible = false;
   if (distantGroundMesh) distantGroundMesh.position.y = -6;
   const size = 2600;
-  const seg = state.qualityLevel === "low" ? 110 : state.qualityLevel === "medium" ? 170 : 220;
+  const seg = state.qualityLevel === "low" ? 150 : state.qualityLevel === "medium" ? 230 : 300;
   const geo = new THREE.PlaneGeometry(size, size, seg, seg);
   geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position;
@@ -2473,14 +2503,6 @@ function spawnBillboard(list, texture, pos, life, scale, color) {
   const mesh = new THREE.Sprite(mat);
   mesh.position.copy(pos);
   mesh.scale.setScalar(scale);
-  mesh.userData.baseOpacity = mat.opacity;
-  // Камера ставится после updateEffects, поэтому близость к камере проверяем прямо перед отрисовкой.
-  // Иначе дым заноса, оказавшийся у камеры преследования, рисовался серым пятном на дороге позади машины.
-  mesh.onBeforeRender = (renderer_, scene_, cam) => {
-    const d = mesh.position.distanceTo(cam.position);
-    const fade = Math.min(1, Math.max(0, (d - 8.0) / 4.0));
-    mesh.material.opacity = (mesh.userData.baseOpacity ?? mesh.material.opacity) * fade;
-  };
   scene.add(mesh);
   list.push({mesh, life, maxLife:life, vel:new THREE.Vector3((Math.random()-.5)*.8, .6+Math.random()*.8, (Math.random()-.5)*.8)});
 }
@@ -2516,6 +2538,22 @@ function dropSkid() {
   effects.skidMesh.instanceMatrix.needsUpdate = true;
 }
 
+// Дым/пыль/искры рядом с камерой преследования закрывали дорогу позади машины серым пятном.
+// Гасим такие спрайты прямо перед основной отрисовкой: камера к этому моменту уже переставлена,
+// а onBeforeRender у THREE.Sprite в используемой версии three не вызывается.
+function fadeSpritesNearCamera() {
+  if (!camera) return;
+  const fadeList = (list) => {
+    for (const p of list) {
+      const base = Math.max(0, p.life / p.maxLife) * 0.7;
+      const d = p.mesh.position.distanceTo(camera.position);
+      const fade = Math.min(1, Math.max(0, (d - 13.0) / 6.0));
+      p.mesh.material.opacity = base * fade;
+    }
+  };
+  fadeList(effects.smoke); fadeList(effects.sparks); fadeList(effects.dust);
+}
+
 function updateEffects(dt) {
   const step = (list) => {
     for (let i=list.length-1;i>=0;i--) {
@@ -2525,7 +2563,6 @@ function updateEffects(dt) {
       p.vel.y += dt * 0.4;
       const k = Math.max(0, p.life / p.maxLife);
       p.mesh.material.opacity = k * 0.7;
-      p.mesh.userData.baseOpacity = k * 0.7;
       p.mesh.scale.multiplyScalar(1+dt*1.4);
       if (p.life <= 0) {
         scene.remove(p.mesh);
@@ -3931,6 +3968,7 @@ function loop(now) {
   try {
     updateGame(dt);
     try { renderRearMirror(); } catch (e) { console.warn(e); }
+    fadeSpritesNearCamera();
     if(composer && qcfg().post && qcfg().bloom > 0) composer.render();
     else if (renderer && scene && camera) renderer.render(scene,camera);
   } catch (e) {
