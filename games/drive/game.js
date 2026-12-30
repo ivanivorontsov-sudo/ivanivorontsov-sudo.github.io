@@ -2473,6 +2473,14 @@ function spawnBillboard(list, texture, pos, life, scale, color) {
   const mesh = new THREE.Sprite(mat);
   mesh.position.copy(pos);
   mesh.scale.setScalar(scale);
+  mesh.userData.baseOpacity = mat.opacity;
+  // Камера ставится после updateEffects, поэтому близость к камере проверяем прямо перед отрисовкой.
+  // Иначе дым заноса, оказавшийся у камеры преследования, рисовался серым пятном на дороге позади машины.
+  mesh.onBeforeRender = (renderer_, scene_, cam) => {
+    const d = mesh.position.distanceTo(cam.position);
+    const fade = Math.min(1, Math.max(0, (d - 8.0) / 4.0));
+    mesh.material.opacity = (mesh.userData.baseOpacity ?? mesh.material.opacity) * fade;
+  };
   scene.add(mesh);
   list.push({mesh, life, maxLife:life, vel:new THREE.Vector3((Math.random()-.5)*.8, .6+Math.random()*.8, (Math.random()-.5)*.8)});
 }
@@ -2517,6 +2525,7 @@ function updateEffects(dt) {
       p.vel.y += dt * 0.4;
       const k = Math.max(0, p.life / p.maxLife);
       p.mesh.material.opacity = k * 0.7;
+      p.mesh.userData.baseOpacity = k * 0.7;
       p.mesh.scale.multiplyScalar(1+dt*1.4);
       if (p.life <= 0) {
         scene.remove(p.mesh);
