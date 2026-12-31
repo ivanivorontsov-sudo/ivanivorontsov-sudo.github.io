@@ -20,6 +20,9 @@ REMOTE_PREFIXES = (
     "edinicy/",
     "tools-portal/",
     "supersmart-privacy/",
+    # Песочница языка «Понятный» публикуется из отдельного
+    # репозитория ivanivorontsov-sudo/ponyatny (GitHub Pages project site).
+    "ponyatny/",
 )
 ERRORS: list[str] = []
 WARNINGS: list[str] = []

@@ -6,6 +6,7 @@
 - Каждая новость — отдельная статическая страница `articles/SLUG/index.html`.
 - Шаблон: `ARTICLE-TEMPLATE.html`.
 - Инструкция ИИ-редакторам: `AI-EDITOR-INSTRUCTIONS.md`.
+- Проверка перед публикацией и один коммит на публикацию: `PUBLISHING.md`.
 - Редакционный стандарт: `EDITORIAL-RULES.md`.
 - Обязательная юридическая проверка РФ перед публикацией: `LEGAL-PREPUBLICATION-CHECKLIST.md`.
 - Дополнительная проверка бизнес-материалов: `BUSINESS-LEGAL-CHECKLIST.md`. 
